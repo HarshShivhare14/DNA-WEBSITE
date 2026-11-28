@@ -30,22 +30,6 @@ export async function getPublishedServiceBySlug(slug: string) {
   });
 }
 
-export async function listPublishedCaseStudies() {
-  return prisma.caseStudy.findMany({
-    where: { isPublished: true },
-    orderBy: { createdAt: 'desc' },
-    select: {
-      id: true,
-      slug: true,
-      title: true,
-      sector: true,
-      challenge: true,
-      approach: true,
-      outcome: true,
-    },
-  });
-}
-
 export async function listPublishedFaqs() {
   return prisma.faq.findMany({
     where: { isPublished: true },

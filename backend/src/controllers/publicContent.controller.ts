@@ -2,7 +2,6 @@ import type { Request, Response } from 'express';
 import { AppError } from '../middleware/errorHandler';
 import {
   getPublishedServiceBySlug,
-  listPublishedCaseStudies,
   listPublishedFaqs,
   listPublishedServices,
 } from '../services/publicContent.service';
@@ -24,11 +23,6 @@ export async function getServiceBySlug(req: Request, res: Response): Promise<voi
   }
 
   res.status(200).json({ success: true, data: service });
-}
-
-export async function getCaseStudies(_req: Request, res: Response): Promise<void> {
-  const caseStudies = await listPublishedCaseStudies();
-  res.status(200).json({ success: true, data: caseStudies });
 }
 
 export async function getFaqs(_req: Request, res: Response): Promise<void> {

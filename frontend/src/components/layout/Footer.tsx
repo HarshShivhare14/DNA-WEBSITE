@@ -4,17 +4,19 @@ import { BrandLogo, Container } from '@/components/ui';
 import { publicEnv } from '@/lib/env';
 
 const practiceLinks = [
-  { href: '/#medical-claims', label: 'Medical Claim Investigation' },
-  { href: '/#hospital-claims', label: 'Hospital Verification' },
-  { href: '/#motor-claims', label: 'Motor Claim Investigation' },
-  { href: '/#death-claims', label: 'Death Claim Investigation' },
+  { href: '/services/medical-claim-investigation', label: 'Medical Claim Investigation' },
+  { href: '/services/hospital-verification', label: 'Hospital Verification' },
+  { href: '/services/motor-claim-investigation', label: 'Motor Claim Investigation' },
+  { href: '/services/death-claim-investigation', label: 'Death Claim Investigation' },
+  { href: '/services', label: 'All 9 Practice Areas' },
 ];
 
 const firmLinks = [
   { href: '/', label: 'Overview' },
   { href: '/about', label: 'About the Agency' },
-  { href: '/#process', label: 'Investigation Process' },
-  { href: '/#faq', label: 'FAQ' },
+  { href: '/process', label: 'Investigation Process' },
+  { href: '/industries', label: 'Industries We Serve' },
+  { href: '/why-choose-us', label: 'Why Choose Us' },
   { href: '/contact', label: 'Contact Us' },
 ];
 

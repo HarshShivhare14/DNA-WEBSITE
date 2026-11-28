@@ -1,38 +1,28 @@
-import { GsapScrollReveal } from '@/components/animations/GsapScrollReveal';
-import { Card, Container, Heading, Section, SectionHeader, Text } from '@/components/ui';
-import { investigationProcess } from '@/data/homepageContent';
+import { ArrowRight } from 'lucide-react';
+import { ProcessTimeline } from '@/components/sections/process/ProcessTimeline';
+import { ButtonLink, Container, Section, SectionHeader } from '@/components/ui';
+import { investigationTimelineSteps } from '@/data/processIndustriesWhyData';
 
 export function InvestigationProcessSection() {
   return (
     <Section id="process" tone="navy" spacing="default" withGrid>
       <Container>
-        <SectionHeader
-          dark
-          eyebrow="Investigation Process"
-          title="A Structured Four-Stage Verification Workflow"
-          description="Every assignment follows a transparent, repeatable methodology from referral triage to final evidentiary delivery."
-        />
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <SectionHeader
+            dark
+            eyebrow="Investigation Process"
+            title="Nine-Step Structured Verification Workflow"
+            description="Every assignment progresses through clear authorisation, primary-source verification, and objective reporting checkpoints."
+          />
+          <ButtonLink href="/process" variant="outline-light" size="md" className="shrink-0">
+            <span>View Full Methodology</span>
+            <ArrowRight className="h-4 w-4" />
+          </ButtonLink>
+        </div>
 
-        <GsapScrollReveal className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {investigationProcess.map((item) => (
-            <div key={item.step} data-scroll-item>
-              <Card tone="dark" className="flex h-full flex-col justify-between">
-                <div>
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-cyan/35 bg-cyan/10 font-mono text-sm font-bold text-cyan">
-                    {item.step}
-                  </span>
-                  <Heading as="h3" variant="h4" dark className="mt-5">
-                    {item.title}
-                  </Heading>
-                  <Text variant="body" tone="on-dark-muted" className="mt-2.5 text-sm">
-                    {item.description}
-                  </Text>
-                </div>
-                <div className="mt-6 h-px w-full bg-gradient-to-r from-cyan/40 to-transparent" />
-              </Card>
-            </div>
-          ))}
-        </GsapScrollReveal>
+        <div className="mt-14">
+          <ProcessTimeline steps={investigationTimelineSteps} dark />
+        </div>
       </Container>
     </Section>
   );

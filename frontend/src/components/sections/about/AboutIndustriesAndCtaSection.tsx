@@ -1,31 +1,19 @@
-import {
-  ArrowRight,
-  BriefcaseBusiness,
-  Building,
-  Gavel,
-  Landmark,
-  Lock,
-  Shield,
-  Users,
-} from 'lucide-react';
+import { ArrowRight, Lock } from 'lucide-react';
 import { GsapAmbientOrbs } from '@/components/animations/GsapHeroAccent';
 import { GsapScrollReveal } from '@/components/animations/GsapScrollReveal';
-import { MotionHoverCard } from '@/components/animations/MotionReveal';
+import { IndustriesShowcaseGrid } from '@/components/sections/industries/IndustriesShowcaseGrid';
 import {
   Badge,
   ButtonLink,
   Card,
   Container,
   Heading,
-  IconFrame,
   Section,
   SectionHeader,
   Text,
 } from '@/components/ui';
 import { aboutProfileContent } from '@/data/aboutContent';
-import { industriesServed } from '@/data/homepageContent';
-
-const industryIcons = [Building, Shield, Users, Landmark, BriefcaseBusiness, Gavel];
+import { industriesWeServe } from '@/data/processIndustriesWhyData';
 
 export function AboutIndustriesAndCtaSection() {
   const { cta } = aboutProfileContent;
@@ -35,31 +23,20 @@ export function AboutIndustriesAndCtaSection() {
       {/* 10. Industries We Support */}
       <Section id="industries-supported" tone="white" spacing="default">
         <Container>
-          <SectionHeader
-            eyebrow="Industries We Support"
-            title="Serving Risk & Claims Organizations Across Key Sectors"
-            description="Our verification methodologies adapt to the statutory and operational needs of insurance carriers, administrators, and legal teams."
-          />
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeader
+              eyebrow="Industries We Support"
+              title="Serving Authorised Organisations Across Key Sectors"
+              description="Our verification methodologies adapt to the statutory and operational needs of insurance carriers, intermediaries, TPAs, corporate organisations, and authorised institutions."
+            />
+            <ButtonLink href="/industries" variant="outline-dark" size="md" className="shrink-0">
+              <span>Explore Industries</span>
+              <ArrowRight className="h-4 w-4" />
+            </ButtonLink>
+          </div>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {industriesServed.map((industry, idx) => {
-              const Icon = industryIcons[idx % industryIcons.length] ?? Building;
-              return (
-                <MotionHoverCard key={industry.title} delay={idx * 0.05}>
-                  <Card tone="tinted" className="h-full bg-surface/85">
-                    <IconFrame tone="royal">
-                      <Icon className="h-5 w-5" />
-                    </IconFrame>
-                    <Heading as="h3" variant="h4" className="mt-4">
-                      {industry.title}
-                    </Heading>
-                    <Text variant="body" tone="secondary" className="mt-2 text-sm">
-                      {industry.description}
-                    </Text>
-                  </Card>
-                </MotionHoverCard>
-              );
-            })}
+          <div className="mt-12">
+            <IndustriesShowcaseGrid industries={industriesWeServe} showFocusAreas={false} />
           </div>
         </Container>
       </Section>

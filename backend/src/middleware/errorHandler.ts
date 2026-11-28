@@ -1,3 +1,4 @@
+import { Prisma } from '@prisma/client';
 import type { NextFunction, Request, Response } from 'express';
 
 export class AppError extends Error {
@@ -24,6 +25,18 @@ export function notFoundHandler(req: Request, res: Response): void {
   });
 }
 
+function isBodyParserSyntaxError(err: unknown): err is SyntaxError & { status?: number } {
+  return err instanceof SyntaxError && 'status' in err && (err as { status?: number }).status === 400;
+}
+
+function isPayloadTooLargeError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const record = err as { type?: string; status?: number; statusCode?: number };
+  return (
+    record.type === 'entity.too.large' || record.status === 413 || record.statusCode === 413
+  );
+}
+
 export function errorHandler(
   err: unknown,
   _req: Request,
@@ -42,7 +55,53 @@ export function errorHandler(
     return;
   }
 
-  console.error('Unhandled API error:', err);
+  if (isPayloadTooLargeError(err)) {
+    res.status(413).json({
+      success: false,
+      error: {
+        code: 'PAYLOAD_TOO_LARGE',
+        message: 'Request payload exceeds the maximum allowed size.',
+      },
+    });
+    return;
+  }
+
+  if (isBodyParserSyntaxError(err)) {
+    res.status(400).json({
+      success: false,
+      error: {
+        code: 'INVALID_JSON',
+        message: 'Request body contains malformed JSON.',
+      },
+    });
+    return;
+  }
+
+  if (err instanceof Prisma.PrismaClientInitializationError) {
+    console.error('Database initialization error:', err.message);
+    res.status(503).json({
+      success: false,
+      error: {
+        code: 'SERVICE_UNAVAILABLE',
+        message: 'Enquiry storage service is temporarily unavailable. Please try again later.',
+      },
+    });
+    return;
+  }
+
+  if (err instanceof Prisma.PrismaClientKnownRequestError) {
+    console.error(`Database request error [${err.code}]:`, err.message);
+    res.status(500).json({
+      success: false,
+      error: {
+        code: 'DATABASE_ERROR',
+        message: 'Unable to record your enquiry right now. Please try again later.',
+      },
+    });
+    return;
+  }
+
+  console.error('Unhandled API error:', err instanceof Error ? err.message : err);
   res.status(500).json({
     success: false,
     error: {

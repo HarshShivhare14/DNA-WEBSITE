@@ -24,22 +24,6 @@ model InvestigationService {
   @@index([isPublished, sortOrder])
 }
 
-/// Anonymized public case studies illustrating claim investigation capabilities.
-model CaseStudy {
-  id          String   @id @default(cuid())
-  slug        String   @unique
-  title       String
-  sector      String
-  challenge   String
-  approach    String
-  outcome     String
-  isPublished Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  @@index([isPublished])
-}
-
 /// Public frequently asked questions for insurers, legal teams, and corporate clients.
 model Faq {
   id          String   @id @default(cuid())
@@ -54,20 +38,22 @@ model Faq {
   @@index([isPublished, sortOrder])
 }
 
-/// Confidential consultation and claim-referral inquiries submitted via the public website.
-model Inquiry {
-  id               String   @id @default(cuid())
-  fullName         String
-  organization     String?
-  email            String
-  phone            String?
-  serviceInterest  String
-  claimType        String?
-  jurisdiction     String?
-  urgency          String   @default("standard")
-  message          String
-  consentGiven     Boolean  @default(false)
-  createdAt        DateTime @default(now())
+/// Public business enquiries submitted via the Contact Us page.
+model Enquiry {
+  id                    String   @id @default(cuid())
+  referenceNumber       String   @unique
+  serviceInterest       String
+  fullName              String
+  organization          String
+  email                 String
+  phone                 String
+  city                  String
+  message               String
+  consentGiven          Boolean  @default(false)
+  emailNotificationSent Boolean  @default(false)
+  createdAt             DateTime @default(now())
 
   @@index([createdAt])
+  @@index([referenceNumber])
+  @@map("enquiries")
 }

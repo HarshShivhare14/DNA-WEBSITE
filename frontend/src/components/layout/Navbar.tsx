@@ -12,9 +12,9 @@ import { publicEnv } from '@/lib/env';
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
-  { href: '/#process', label: 'Process' },
+  { href: '/process', label: 'Process' },
+  { href: '/industries', label: 'Industries' },
   { href: '/about', label: 'About' },
-  { href: '/#faq', label: 'FAQ' },
 ];
 
 export function Navbar() {

@@ -1,4 +1,5 @@
-import { Building2, CarFront, Check, FileHeart, HeartPulse } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, Building2, CarFront, Check, FileHeart, HeartPulse } from 'lucide-react';
 import { GsapScrollReveal } from '@/components/animations/GsapScrollReveal';
 import {
   Badge,
@@ -17,6 +18,13 @@ const highlightIconMap: Record<SpecializedHighlight['id'], typeof HeartPulse> = 
   hospital: Building2,
   motor: CarFront,
   death: FileHeart,
+};
+
+const highlightSlugMap: Record<SpecializedHighlight['id'], string> = {
+  medical: '/services/medical-claim-investigation',
+  hospital: '/services/hospital-verification',
+  motor: '/services/motor-claim-investigation',
+  death: '/services/death-claim-investigation',
 };
 
 export function SpecializedHighlightsSection() {
@@ -60,9 +68,18 @@ export function SpecializedHighlightsSection() {
                     </ul>
                   </div>
 
-                  <div className="mt-6 rounded-xl border border-royal/15 bg-surface px-4 py-3 text-xs font-medium text-navy">
-                    <span className="font-heading font-bold text-royal">Outcome Focus: </span>
-                    {item.outcomeFocus}
+                  <div className="mt-6 space-y-3">
+                    <div className="rounded-xl border border-royal/15 bg-surface px-4 py-3 text-xs font-medium text-navy">
+                      <span className="font-heading font-bold text-royal">Outcome Focus: </span>
+                      {item.outcomeFocus}
+                    </div>
+                    <Link
+                      href={highlightSlugMap[item.id]}
+                      className="inline-flex items-center gap-1.5 font-heading text-xs font-semibold text-royal transition hover:text-royal-hover"
+                    >
+                      <span>View {item.eyebrow} Scope</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
                   </div>
                 </Card>
               </div>
