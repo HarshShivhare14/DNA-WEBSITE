@@ -31,7 +31,7 @@ export function HomeIndustriesPreviewSection() {
           </ButtonLink>
         </div>
 
-        <GsapScrollReveal className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+        <GsapScrollReveal className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {industriesWeServe.map((sector, idx) => {
             const Icon = sectorIcons[idx % sectorIcons.length] ?? Building2;
             return (

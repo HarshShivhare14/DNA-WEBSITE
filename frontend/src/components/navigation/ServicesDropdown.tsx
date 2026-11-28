@@ -92,7 +92,7 @@ export function ServicesDropdown({
           href="/services"
           onClick={() => setOpen(false)}
           className={cn(
-            'relative rounded-l-lg py-2 pl-3 pr-1 font-heading text-sm font-semibold transition-colors duration-200',
+            'relative rounded-l-lg py-2 pl-2.5 pr-1 font-heading text-[13px] font-semibold transition-colors duration-200 xl:pl-3 xl:text-sm',
             isTransparent
               ? isActive
                 ? 'text-cyan'
@@ -150,7 +150,7 @@ export function ServicesDropdown({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute left-1/2 top-full z-50 mt-2 w-[560px] -translate-x-1/2 rounded-2xl border border-border-subtle bg-white p-5 shadow-[0_28px_64px_-20px_rgba(7,23,43,0.32)]"
+            className="absolute left-1/2 top-full z-50 mt-2 w-[560px] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-2xl border border-border-subtle bg-white p-5 shadow-[0_28px_64px_-20px_rgba(7,23,43,0.32)]"
           >
             <div className="mb-3 flex items-center justify-between border-b border-border-subtle pb-3">
               <div>

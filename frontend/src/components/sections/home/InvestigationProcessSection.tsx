@@ -14,7 +14,7 @@ export function InvestigationProcessSection() {
             title="Nine-Step Structured Verification Workflow"
             description="Every assignment progresses through clear authorisation, primary-source verification, and objective reporting checkpoints."
           />
-          <ButtonLink href="/process" variant="outline-light" size="md" className="shrink-0">
+          <ButtonLink href="/investigation-process" variant="outline-light" size="md" className="shrink-0">
             <span>View Full Methodology</span>
             <ArrowRight className="h-4 w-4" />
           </ButtonLink>

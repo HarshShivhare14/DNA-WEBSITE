@@ -46,3 +46,25 @@ export function buildFaqJsonLd(faqs: FaqEntry[]) {
     })),
   };
 }
+
+export function buildBreadcrumbJsonLd(items: Array<{ label: string; href?: string }>) {
+  const baseUrl = publicEnv.siteUrl.replace(/\/+$/, '');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: baseUrl,
+      },
+      ...items.map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 2,
+        name: item.label,
+        ...(item.href ? { item: `${baseUrl}${item.href}` } : {}),
+      })),
+    ],
+  };
+}
