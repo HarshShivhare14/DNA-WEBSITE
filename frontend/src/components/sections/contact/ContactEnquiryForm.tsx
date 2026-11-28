@@ -150,7 +150,8 @@ export function ContactEnquiryForm({ serviceOptions }: ContactEnquiryFormProps) 
               authorisation requirements and respond via your work contact details.
             </p>
             <div className="rounded-xl border border-border-subtle bg-surface px-4 py-3 font-mono text-xs text-ink-secondary">
-              Reference ID: <span className="font-semibold text-navy">{confirmation.id}</span>
+              Reference Number:{' '}
+              <span className="font-semibold text-navy">{confirmation.referenceNumber}</span>
             </div>
             <div className="pt-2">
               <Button

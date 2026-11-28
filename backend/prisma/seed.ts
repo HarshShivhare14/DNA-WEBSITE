@@ -5,62 +5,62 @@ const prisma = new PrismaClient();
 async function main() {
   const services = [
     {
-      slug: 'insurance-fraud-investigation',
-      title: 'Insurance Fraud Investigation',
+      slug: 'medical-claim-investigation',
+      title: 'Medical Claim Investigation',
       summary:
-        'Objective field verification, timeline reconstruction, and evidentiary reporting for suspected staged, exaggerated, or fabricated claims.',
+        'Authorized verification of patient identity, hospital admissions, IPD/OPD records, treatment timelines, and medical billing.',
       description:
-        'Comprehensive Special Investigation Unit (SIU) support across auto, property, casualty, and commercial lines. Licensed investigators verify scene facts, interview witnesses, validate documentation, and deliver court-ready evidentiary reports.',
-      category: 'SIU & Fraud',
+        'Comprehensive verification conducted strictly under valid client or claimant authorizations across health and personal accident claims.',
+      category: 'Health & Life',
       highlights: [
-        'Recorded witness and claimant statements',
-        'Scene reconstruction and metadata verification',
-        'Admissible evidentiary documentation',
+        'Patient identity and admission verification',
+        'Authorized IPD/OPD and discharge checks',
+        'Itemized medical bill verification',
       ],
       sortOrder: 1,
     },
     {
-      slug: 'surveillance-and-activity-checks',
-      title: 'Surveillance & Activity Verification',
+      slug: 'hospital-verification',
+      title: 'Hospital Verification',
       summary:
-        'Lawful, discreet field observation and activity documentation for bodily injury, disability, and workers’ compensation claims.',
+        'On-site facility inspections confirming hospital infrastructure, clinical capability, and registration details.',
       description:
-        'Discreet, licensed surveillance operations conducted in strict compliance with statutory privacy rules. High-resolution time-stamped visual documentation paired with objective daily activity logs.',
-      category: 'Field Operations',
+        'Physical site checks verifying premises existence, bed strength, ICU/OT availability, and administrative billing practices.',
+      category: 'Health & Life',
       highlights: [
-        'Time-stamped video and photographic documentation',
-        'Compliance-first lawful field protocols',
-        'Objective activity correlation summaries',
+        'Premises and signage verification',
+        'ICU/OT and bed capacity checks',
+        'Treating practitioner credential checks',
       ],
       sortOrder: 2,
     },
     {
-      slug: 'background-and-asset-due-diligence',
-      title: 'Background & Asset Verification',
+      slug: 'motor-claim-investigation',
+      title: 'Motor Claim Investigation',
       summary:
-        'Deep-dive corporate, litigation, and asset intelligence to inform claim valuation, subrogation potential, and litigation strategy.',
+        'Field verification of motor accident circumstances, vehicle damage, driver identity, vehicle documentation, and witnesses.',
       description:
-        'Structured intelligence gathering across public records, corporate registries, regulatory filings, and litigation histories to uncover undisclosed affiliations, prior claims, or recoverable assets.',
-      category: 'Intelligence & Subrogation',
+        'Objective own-damage and third-party claim verification combining workshop inspections with spot canvassing.',
+      category: 'Motor & Field',
       highlights: [
-        'Corporate entity and beneficial ownership mapping',
-        'Prior litigation and regulatory history checks',
-        'Subrogation recoverability assessments',
+        'Accident circumstance verification',
+        'Driver and vehicle document checks',
+        'Witness information corroboration',
       ],
       sortOrder: 3,
     },
     {
-      slug: 'medical-and-disability-verification',
-      title: 'Medical & Disability Claim Audits',
+      slug: 'death-claim-investigation',
+      title: 'Death Claim Investigation',
       summary:
-        'Independent verification of provider credentials, billing consistency, and functional claim representations.',
+        'Respectful, authorized verification of death documentation, hospital information, medical history, and loss circumstances.',
       description:
-        'Detailed verification of treatment facilities, clinic legitimacy, billing patterns, and independent factual corroboration to protect insurers and third-party administrators against systemic abuse.',
-      category: 'SIU & Fraud',
+        'Discreet primary-source verification supporting early-duration life and accidental death claim reviews.',
+      category: 'Health & Life',
       highlights: [
-        'Clinic and provider site inspections',
-        'Documentation authenticity checks',
-        'Pattern and referral network analysis',
+        'Available death documentation checks',
+        'Authorized hospital & medical verification',
+        'Objective circumstance corroboration',
       ],
       sortOrder: 4,
     },
@@ -74,69 +74,29 @@ async function main() {
     });
   }
 
-  const caseStudies = [
-    {
-      slug: 'staged-commercial-fleet-collision-audit',
-      title: 'Multi-Vehicle Commercial Fleet Collision Verification',
-      sector: 'Commercial Auto Insurance',
-      challenge:
-        'Four coordinated injury and cargo loss claims arose from a single low-speed urban intersection incident with conflicting witness statements.',
-      approach:
-        'Investigators conducted scene canvassing, obtained municipal intersection footage, verified repair estimates against impact physics, and interviewed non-party witnesses.',
-      outcome:
-        'Evidentiary discrepancies established pre-existing vehicle damage and inconsistent occupant presence, preventing an estimated $420,000 in improper payouts.',
-    },
-    {
-      slug: 'long-term-disability-activity-corroboration',
-      title: 'Long-Term Disability Functional Activity Review',
-      sector: 'Disability & Workers’ Compensation',
-      challenge:
-        'A claimant reported complete inability to stand or lift more than five pounds while anonymous tips suggested active commercial contracting work.',
-      approach:
-        'Conducted lawful three-day field verification paired with public business registry checks and time-stamped photographic documentation.',
-      outcome:
-        'Delivered an objective, courtroom-admissible report enabling the carrier to resolve the claim through formal review without prolonged litigation.',
-    },
-  ];
-
-  for (const study of caseStudies) {
-    await prisma.caseStudy.upsert({
-      where: { slug: study.slug },
-      update: study,
-      create: study,
+  const existingFaqs = await prisma.faq.count();
+  if (existingFaqs === 0) {
+    await prisma.faq.createMany({
+      data: [
+        {
+          question: 'Who can submit a verification enquiry?',
+          answer:
+            'We work strictly with insurance companies, licensed intermediaries, Third Party Administrators (TPAs), corporate risk teams, and authorised institutions.',
+          category: 'Engagement',
+          sortOrder: 1,
+        },
+        {
+          question: 'Are confidential records accessed only with proper authorisation?',
+          answer:
+            'Yes. Medical, hospital, employment, and personal record checks are conducted strictly pursuant to valid permissions and lawful verification channels.',
+          category: 'Compliance',
+          sortOrder: 2,
+        },
+      ],
     });
   }
 
-  const faqs = [
-    {
-      question: 'Who can retain your claim investigation agency?',
-      answer:
-        'We work directly with insurance carriers, Special Investigation Units (SIU), third-party administrators (TPAs), defense law firms, self-insured corporations, and municipalities.',
-      category: 'Engagement',
-      sortOrder: 1,
-    },
-    {
-      question: 'Are your investigation methods compliant and court-admissible?',
-      answer:
-        'Yes. Every field operation, witness interview, and open-source intelligence review adheres strictly to applicable federal, state, and local privacy laws, chain-of-custody standards, and licensing requirements.',
-      category: 'Compliance',
-      sortOrder: 2,
-    },
-    {
-      question: 'How quickly can an investigation be initiated after an inquiry?',
-      answer:
-        'Standard assignments are scoped within one business day. Urgent preservation, scene canvassing, or time-sensitive surveillance requests receive immediate triage.',
-      category: 'Turnaround',
-      sortOrder: 3,
-    },
-  ];
-
-  const existingFaqs = await prisma.faq.count();
-  if (existingFaqs === 0) {
-    await prisma.faq.createMany({ data: faqs });
-  }
-
-  console.log('Seeded public claim investigation agency content successfully.');
+  console.log('Seeded public claim investigation agency data successfully.');
 }
 
 main()

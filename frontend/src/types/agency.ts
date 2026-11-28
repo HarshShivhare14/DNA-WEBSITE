@@ -32,18 +32,16 @@ export interface InquiryPayload {
   phone: string;
   city: string;
   serviceInterest: string;
-  claimType?: string;
-  jurisdiction?: string;
-  urgency?: 'standard' | 'priority' | 'urgent';
   message: string;
   consentGiven: true;
 }
 
 export interface InquiryConfirmation {
   id: string;
+  referenceNumber: string;
   serviceInterest: string;
-  urgency: string;
   createdAt: string;
+  notificationSent: boolean;
 }
 
 export interface ApiResponse<T> {
