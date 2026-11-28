@@ -12,7 +12,12 @@ const heroPillars = [
 
 export function HeroSection() {
   return (
-    <Section tone="navy-mesh" spacing="spacious" withGrid className="border-b border-navy-border">
+    <Section
+      tone="navy-mesh"
+      spacing="spacious"
+      withGrid
+      className="border-b border-navy-border pt-28 pb-20 sm:pt-40 sm:pb-28"
+    >
       <GsapAmbientOrbs />
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
@@ -35,7 +40,7 @@ export function HeroSection() {
             </Text>
 
             <div data-gsap-stagger className="flex flex-wrap items-center gap-4 pt-1">
-              <ButtonLink href="#services" variant="accent" size="lg">
+              <ButtonLink href="/services" variant="accent" size="lg">
                 <span>Explore Services</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </ButtonLink>

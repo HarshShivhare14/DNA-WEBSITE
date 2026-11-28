@@ -8,16 +8,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '',
     '/about',
     '/services',
-    '/process',
+    '/investigation-process',
     '/industries',
     '/why-choose-us',
     '/contact',
+    '/privacy-policy',
+    '/terms-and-conditions',
   ];
 
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${baseUrl}${route}`,
     changeFrequency: route === '' ? 'weekly' : 'monthly',
-    priority: route === '' ? 1 : route === '/services' || route === '/contact' ? 0.9 : 0.8,
+    priority:
+      route === ''
+        ? 1
+        : route === '/services' || route === '/contact'
+          ? 0.9
+          : route === '/privacy-policy' || route === '/terms-and-conditions'
+            ? 0.5
+            : 0.8,
   }));
 
   const serviceEntries: MetadataRoute.Sitemap = getAllServices().map((service) => ({

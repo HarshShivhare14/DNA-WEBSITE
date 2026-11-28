@@ -1,11 +1,11 @@
-import { Clock, Lock, Mail, MapPin, ShieldCheck } from 'lucide-react';
+import { Clock, Lock, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { Card, Heading, IconFrame, Text } from '@/components/ui';
 import { contactPageContent } from '@/data/contactContent';
 
-const detailIcons = [Mail, Clock, MapPin];
+const detailIcons = [MapPin, Phone, Mail, Clock];
 
 export function ContactDetailsPanel() {
-  const { details, dataMinimizationNotice } = contactPageContent;
+  const { actualOfficeAddress, details, dataMinimizationNotice } = contactPageContent;
 
   return (
     <div className="space-y-6">
@@ -40,6 +40,13 @@ export function ContactDetailsPanel() {
             );
           })}
         </div>
+
+        {actualOfficeAddress && (
+          <div className="rounded-xl border border-border-subtle bg-surface p-4 text-xs text-ink-secondary">
+            <p className="font-heading font-semibold text-navy">Office Location</p>
+            <p className="mt-1">{actualOfficeAddress}</p>
+          </div>
+        )}
       </Card>
 
       <Card tone="dark" interactive={false} className="bg-navy text-white">

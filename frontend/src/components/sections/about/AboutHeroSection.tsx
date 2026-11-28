@@ -1,6 +1,6 @@
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { GsapAmbientOrbs, GsapHeroAccent } from '@/components/animations/GsapHeroAccent';
-import { Badge, ButtonLink, Container, Heading, Section, Text } from '@/components/ui';
+import { Badge, Breadcrumb, ButtonLink, Container, Heading, Section, Text } from '@/components/ui';
 import { aboutProfileContent } from '@/data/aboutContent';
 
 export function AboutHeroSection() {
@@ -11,6 +11,10 @@ export function AboutHeroSection() {
       <GsapAmbientOrbs />
       <Container>
         <GsapHeroAccent className="max-w-3xl space-y-6">
+          <div data-gsap-stagger>
+            <Breadcrumb items={[{ label: 'About' }]} dark />
+          </div>
+
           <div data-gsap-stagger>
             <Badge variant="cyan">
               <ShieldCheck className="h-3.5 w-3.5" />

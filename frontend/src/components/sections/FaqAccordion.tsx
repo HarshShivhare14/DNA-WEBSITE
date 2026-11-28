@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import type { FaqEntry } from '@/data/homepageContent';
 import { cn } from '@/lib/cn';
@@ -48,7 +48,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
             </h3>
             <AnimatePresence initial={false}>
               {isOpen && (
-                <motion.div
+                <m.div
                   id={panelId}
                   role="region"
                   aria-labelledby={buttonId}
@@ -61,7 +61,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                   <p className="border-t border-border-subtle px-6 py-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
                     {item.answer}
                   </p>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>

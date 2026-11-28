@@ -23,6 +23,20 @@ export interface WhyChooseUsItem {
   practiceDetail: string;
 }
 
+export interface IndustryRequirementItem {
+  sector: string;
+  authorisationBasis: string;
+  typicalScope: string;
+  reportFocus: string;
+  recommendedServiceSlug: string;
+  recommendedServiceLabel: string;
+}
+
+export interface ProcessFaqItem {
+  question: string;
+  answer: string;
+}
+
 export const investigationTimelineSteps: ProcessTimelineStep[] = [
   {
     step: '01',
@@ -219,5 +233,75 @@ export const whyChooseUsPillars: WhyChooseUsItem[] = [
       'All medical, employment, and personal record checks strictly respect statutory boundaries and valid permissions.',
     practiceDetail:
       'We never claim or attempt unauthorized access to confidential records outside lawful, authorised channels.',
+  },
+];
+
+export const processFaqs: ProcessFaqItem[] = [
+  {
+    question: 'What happens during the scope and authorisation review stage?',
+    answer:
+      'Before field deployment, we verify conflict-of-interest clearance, confirm the exact factual questions requested by the client, and ensure any required written permissions or policy authorisations are in place.',
+  },
+  {
+    question: 'How is evidence gathered during field or document verification?',
+    answer:
+      'Investigators conduct site visits, institutional checks, and voluntary witness interviews strictly within statutory boundaries. Photographs, observations, and record confirmations are logged with clear dates and context.',
+  },
+  {
+    question: 'Who receives the completed investigation report?',
+    answer:
+      'Reports and supporting exhibits are delivered exclusively to the designated authorised client contact who initiated and holds mandate authority for the assignment.',
+  },
+  {
+    question: 'What if field checks confirm that the claim is completely genuine?',
+    answer:
+      'Our findings review and report preparation remain strictly neutral. Confirmed facts supporting the claim are documented clearly so the client can proceed with prompt claim settlement.',
+  },
+];
+
+export const industrySpecificRequirements: IndustryRequirementItem[] = [
+  {
+    sector: 'Health Insurers & TPAs',
+    authorisationBasis:
+      'Valid claim referral mandate and applicable policyholder/patient consent for institutional verification.',
+    typicalScope:
+      'Hospital premises inspection, authorised IPD/OPD register checks, discharge documentation, and itemized billing corroboration.',
+    reportFocus:
+      'Clear reconciliation of claimed clinical timelines, treating facility infrastructure, and billed tariff variances.',
+    recommendedServiceSlug: '/services/hospital-verification',
+    recommendedServiceLabel: 'Hospital Verification',
+  },
+  {
+    sector: 'Life & Personal Accident Insurers',
+    authorisationBasis:
+      'Authorised early-claim or accidental death referral with policy and statutory filing references.',
+    typicalScope:
+      'Municipal death record confirmation, authorised medical history verification, and respectful circumstance corroboration.',
+    reportFocus:
+      'Sensitive, primary-source confirmation of statutory certificates, medical records, and occupation or incident timelines.',
+    recommendedServiceSlug: '/services/death-claim-investigation',
+    recommendedServiceLabel: 'Death Claim Investigation',
+  },
+  {
+    sector: 'Motor & General Insurance Carriers',
+    authorisationBasis:
+      'Insurer or surveyor referral referencing policy inception, incident notice, and workshop location.',
+    typicalScope:
+      'Accident corridor inspection, vehicle damage correlation, driver identity and license verification, and witness canvassing.',
+    reportFocus:
+      'Objective alignment between physical damage, route/timing plausibility, and verified vehicle/driver records.',
+    recommendedServiceSlug: '/services/motor-claim-investigation',
+    recommendedServiceLabel: 'Motor Claim Investigation',
+  },
+  {
+    sector: 'Intermediaries, Corporations & Authorised Institutions',
+    authorisationBasis:
+      'Written corporate or institutional authorisation defining permitted premises, employment, or document checks.',
+    typicalScope:
+      'Physical address occupancy checks, authorised employment tenure confirmation, and issuing-office document authentication.',
+    reportFocus:
+      'Concise, source-attributed provenance logs built for compliance review, underwriting integrity, or legal counsel.',
+    recommendedServiceSlug: '/services/document-verification',
+    recommendedServiceLabel: 'Document Verification',
   },
 ];

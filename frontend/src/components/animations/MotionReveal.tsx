@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 interface MotionRevealProps {
   children: ReactNode;
@@ -11,7 +11,7 @@ interface MotionRevealProps {
 
 export function MotionReveal({ children, delay = 0, className }: MotionRevealProps) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
@@ -19,7 +19,7 @@ export function MotionReveal({ children, delay = 0, className }: MotionRevealPro
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -31,7 +31,7 @@ interface MotionHoverCardProps {
 
 export function MotionHoverCard({ children, delay = 0, className }: MotionHoverCardProps) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
@@ -44,6 +44,6 @@ export function MotionHoverCard({ children, delay = 0, className }: MotionHoverC
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

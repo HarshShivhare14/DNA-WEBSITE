@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Prisma } from '@prisma/client';
+import express from 'express';
 import request from 'supertest';
 import { createApp } from '../src/app';
+import { createRateLimiter } from '../src/middleware/rateLimiter';
 import { createEnquiryService, type EnquiryRepository } from '../src/services/enquiry.service';
 import { buildEnquiryNotificationEmail } from '../src/templates/enquiryNotification.template';
 import { generateEnquiryReference } from '../src/utils/referenceGenerator';
@@ -254,4 +256,21 @@ test('POST /api/v1/enquiries returns 503 SERVICE_UNAVAILABLE when database canno
   assert.equal(response.status, 503);
   assert.equal(response.body.success, false);
   assert.equal(response.body.error.code, 'SERVICE_UNAVAILABLE');
+});
+
+test('rate limiter returns 429 RATE_LIMIT_EXCEEDED after max requests', async () => {
+  const limitedApp = express();
+  limitedApp.use('/limited', createRateLimiter(2, 'Too many requests.'), (_req, res) => {
+    res.status(200).json({ success: true });
+  });
+
+  const first = await request(limitedApp).get('/limited');
+  const second = await request(limitedApp).get('/limited');
+  const third = await request(limitedApp).get('/limited');
+
+  assert.equal(first.status, 200);
+  assert.equal(second.status, 200);
+  assert.equal(third.status, 429);
+  assert.equal(third.body.success, false);
+  assert.equal(third.body.error.code, 'RATE_LIMIT_EXCEEDED');
 });

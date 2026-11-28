@@ -1,22 +1,26 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import {
-  ArrowLeft,
   ArrowRight,
   Check,
   CheckCircle2,
   ClipboardCheck,
+  FileSpreadsheet,
   FileText,
   Lock,
   ShieldCheck,
 } from 'lucide-react';
 import { GsapAmbientOrbs, GsapHeroAccent } from '@/components/animations/GsapHeroAccent';
 import { GsapScrollReveal } from '@/components/animations/GsapScrollReveal';
-import { MotionHoverCard } from '@/components/animations/MotionReveal';
+import { MotionHoverCard, MotionReveal } from '@/components/animations/MotionReveal';
+import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import {
   Badge,
+  Breadcrumb,
   ButtonLink,
   Card,
   Container,
+  CtaSection,
   Eyebrow,
   Heading,
   IconFrame,
@@ -35,61 +39,95 @@ interface ServiceDetailViewProps {
 export function ServiceDetailView({ service, relatedServices }: ServiceDetailViewProps) {
   return (
     <>
-      {/* 1. Premium Service Hero */}
+      {/* 1. Unique Service Hero with Breadcrumb & Unique Image */}
       <Section tone="navy-mesh" spacing="default" withGrid className="border-b border-navy-border">
         <GsapAmbientOrbs />
         <Container>
-          <GsapHeroAccent className="space-y-6">
-            <div data-gsap-stagger>
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 text-xs font-medium text-slate-300 transition hover:text-cyan"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                <span>All Investigation Services</span>
-              </Link>
-            </div>
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
+            <GsapHeroAccent className="space-y-6 lg:col-span-7">
+              <div data-gsap-stagger>
+                <Breadcrumb
+                  items={[
+                    { label: 'Services', href: '/services' },
+                    { label: service.title },
+                  ]}
+                  dark
+                />
+              </div>
 
-            <div data-gsap-stagger className="flex flex-wrap items-center gap-3">
-              <Badge variant="cyan">
-                <ServiceIcon iconKey={service.icon} className="h-3.5 w-3.5" />
-                <span>{service.category}</span>
-              </Badge>
-              <Badge variant="outline-light">
-                <Lock className="h-3.5 w-3.5 text-cyan" />
-                <span>Authorized &amp; Confidential Protocol</span>
-              </Badge>
-            </div>
+              <div data-gsap-stagger className="flex flex-wrap items-center gap-3">
+                <Badge variant="cyan">
+                  <ServiceIcon iconKey={service.icon} className="h-3.5 w-3.5" />
+                  <span>{service.category}</span>
+                </Badge>
+                <Badge variant="outline-light">
+                  <Lock className="h-3.5 w-3.5 text-cyan" />
+                  <span>Authorised &amp; Confidential Protocol</span>
+                </Badge>
+              </div>
 
-            <Heading as="h1" variant="display" dark data-gsap-stagger className="max-w-4xl">
-              {service.title}
-            </Heading>
+              <Heading as="h1" variant="display" dark data-gsap-stagger>
+                {service.heroHeading}
+              </Heading>
 
-            <Text variant="lead" tone="on-dark-muted" data-gsap-stagger className="max-w-3xl">
-              {service.tagline}
-            </Text>
+              <Text variant="lead" tone="on-dark-muted" data-gsap-stagger>
+                {service.tagline}
+              </Text>
 
-            <div data-gsap-stagger className="flex flex-wrap items-center gap-4 pt-2">
-              <ButtonLink href="/contact" variant="accent" size="lg">
-                <span>Request This Investigation</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </ButtonLink>
-              <ButtonLink href="/services" variant="outline-light" size="lg">
-                <span>Browse All Services</span>
-              </ButtonLink>
-            </div>
-          </GsapHeroAccent>
+              <div data-gsap-stagger className="flex flex-wrap items-center gap-4 pt-2">
+                <ButtonLink href="/contact" variant="accent" size="lg">
+                  <span>Request This Service</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </ButtonLink>
+                <ButtonLink href="/services" variant="outline-light" size="lg">
+                  <span>All 9 Services</span>
+                </ButtonLink>
+              </div>
+            </GsapHeroAccent>
+
+            <MotionReveal delay={0.14} className="lg:col-span-5">
+              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-navy-elevated/90 p-3 shadow-[0_28px_60px_-22px_rgba(0,0,0,0.75)]">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan/70 to-transparent"
+                />
+                <div className="relative overflow-hidden rounded-xl">
+                  <Image
+                    src={service.imageSrc}
+                    alt={service.imageAlt}
+                    width={1280}
+                    height={720}
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="h-auto w-full object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/15 to-transparent"
+                  />
+                  <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-navy/85 px-4 py-2.5 backdrop-blur-md">
+                    <span className="font-heading text-xs font-semibold text-white">
+                      {service.title}
+                    </span>
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-cyan">
+                      {service.shortTitle}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </MotionReveal>
+          </div>
         </Container>
       </Section>
 
-      {/* 2. Service Introduction & 3. Purpose of Investigation */}
+      {/* 2. Detailed Service Introduction & Purpose */}
       <Section tone="white" spacing="default">
         <Container>
           <GsapScrollReveal className="grid gap-12 lg:grid-cols-12 lg:gap-14">
             <div data-scroll-item className="space-y-5 lg:col-span-6">
-              <Eyebrow>Service Introduction</Eyebrow>
+              <Eyebrow>Detailed Service Introduction</Eyebrow>
               <Heading as="h2" variant="h2">
-                Fact-Based Verification for {service.shortTitle}
+                Primary-Source Verification for {service.shortTitle}
               </Heading>
               <Text variant="lead" tone="secondary">
                 {service.introduction}
@@ -100,7 +138,7 @@ export function ServiceDetailView({ service, relatedServices }: ServiceDetailVie
                   <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-royal" />
                   <div>
                     <p className="font-heading text-sm font-semibold text-navy">
-                      Authorization &amp; Confidentiality Stewardship
+                      Authorisation &amp; Confidentiality Stewardship
                     </p>
                     <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
                       {service.authorizationNotice}
@@ -113,7 +151,7 @@ export function ServiceDetailView({ service, relatedServices }: ServiceDetailVie
             <div data-scroll-item className="lg:col-span-6">
               <Card tone="tinted" interactive={false} className="h-full bg-surface/85 p-7 sm:p-8">
                 <div className="flex items-center justify-between gap-4 border-b border-border-subtle pb-4">
-                  <Eyebrow>Purpose of Investigation</Eyebrow>
+                  <Eyebrow>Purpose &amp; Domain Focus</Eyebrow>
                   <IconFrame tone="royal">
                     <ClipboardCheck className="h-5 w-5" />
                   </IconFrame>
@@ -121,27 +159,42 @@ export function ServiceDetailView({ service, relatedServices }: ServiceDetailVie
 
                 <ul className="mt-6 space-y-4">
                   {service.purpose.map((reason) => (
-                    <li key={reason} className="flex items-start gap-3 text-sm text-ink-secondary sm:text-base">
+                    <li
+                      key={reason}
+                      className="flex items-start gap-3 text-sm text-ink-secondary sm:text-base"
+                    >
                       <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-royal" />
                       <span>{reason}</span>
                     </li>
                   ))}
                 </ul>
+
+                <div className="mt-6 rounded-xl border border-border-subtle bg-white p-5">
+                  <p className="font-heading text-xs font-semibold uppercase tracking-wider text-royal">
+                    {service.domainSpotlight.eyebrow}
+                  </p>
+                  <p className="mt-1 font-heading text-base font-bold text-navy">
+                    {service.domainSpotlight.title}
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary sm:text-sm">
+                    {service.domainSpotlight.description}
+                  </p>
+                </div>
               </Card>
             </div>
           </GsapScrollReveal>
         </Container>
       </Section>
 
-      {/* 4. Scope of Verification & 6. Relevant Verification Points */}
+      {/* 3. Scope of Investigation & 4. Verification Points */}
       <Section tone="light" spacing="default" withGrid>
         <Container>
           <GsapScrollReveal className="grid gap-8 lg:grid-cols-12">
             <div data-scroll-item className="lg:col-span-5">
               <Card tone="white" interactive={false} className="h-full">
-                <Eyebrow>Scope of Verification</Eyebrow>
+                <Eyebrow>Scope of Investigation</Eyebrow>
                 <Heading as="h2" variant="h3" className="mt-3">
-                  Boundaries &amp; Operational Coverage
+                  Operational Boundaries &amp; Mandate
                 </Heading>
                 <ul className="mt-6 space-y-4 border-t border-border-subtle pt-5">
                   {service.scope.map((item) => (
@@ -158,9 +211,9 @@ export function ServiceDetailView({ service, relatedServices }: ServiceDetailVie
               <Card tone="white" interactive={false} className="h-full border-t-4 border-t-royal">
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <Eyebrow>Relevant Verification Points</Eyebrow>
+                    <Eyebrow>Verification Points</Eyebrow>
                     <Heading as="h2" variant="h3" className="mt-2">
-                      Key Elements Verified During Review
+                      Key Elements Verified During Assignment
                     </Heading>
                   </div>
                   <IconFrame tone="royal">
@@ -191,8 +244,8 @@ export function ServiceDetailView({ service, relatedServices }: ServiceDetailVie
           <SectionHeader
             dark
             eyebrow="Investigation Methodology"
-            title="How Our Team Executes This Verification"
-            description="Every stage follows documented verification protocols designed for clarity, lawful conduct, and evidentiary reliability."
+            title="Step-by-Step Verification Execution"
+            description="Every stage follows documented protocols designed for clarity, lawful conduct, and evidentiary reliability."
           />
 
           <GsapScrollReveal className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -218,32 +271,64 @@ export function ServiceDetailView({ service, relatedServices }: ServiceDetailVie
         </Container>
       </Section>
 
-      {/* 7. Reporting Process */}
+      {/* 6. Relevant Information & Documentation + 7. Reporting Approach */}
       <Section tone="white" spacing="default">
         <Container>
-          <SectionHeader
-            eyebrow="Reporting Process"
-            title="Structured Deliverables Ready for Claims & Legal Review"
-            description="Observations are compiled into neutral, source-attributed reports separating verified facts from unconfirmed claims."
-          />
-
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {service.reportingProcess.map((item, idx) => (
-              <MotionHoverCard key={item.title} delay={idx * 0.06}>
-                <Card tone="tinted" className="h-full bg-surface/85">
-                  <IconFrame tone="navy">
-                    <FileText className="h-5 w-5 text-cyan" />
+          <GsapScrollReveal className="grid gap-10 lg:grid-cols-12">
+            <div data-scroll-item className="lg:col-span-5">
+              <Card tone="tinted" interactive={false} className="h-full bg-surface/85">
+                <div className="flex items-center justify-between gap-3 border-b border-border-subtle pb-4">
+                  <div>
+                    <Eyebrow>Relevant Documentation</Eyebrow>
+                    <Heading as="h2" variant="h3" className="mt-2">
+                      Information &amp; Records Reviewed
+                    </Heading>
+                  </div>
+                  <IconFrame tone="royal">
+                    <FileSpreadsheet className="h-5 w-5" />
                   </IconFrame>
-                  <Heading as="h3" variant="h4" className="mt-5">
-                    {item.title}
-                  </Heading>
-                  <Text variant="body" tone="secondary" className="mt-2 text-sm">
-                    {item.detail}
-                  </Text>
-                </Card>
-              </MotionHoverCard>
-            ))}
-          </div>
+                </div>
+
+                <ul className="mt-6 space-y-3.5">
+                  {service.relevantDocuments.map((doc) => (
+                    <li
+                      key={doc}
+                      className="flex items-start gap-2.5 text-sm text-ink-secondary"
+                    >
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-royal" />
+                      <span>{doc}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            </div>
+
+            <div data-scroll-item className="space-y-6 lg:col-span-7">
+              <SectionHeader
+                eyebrow="Reporting Approach"
+                title="Objective, Source-Attributed Reporting"
+                description="Findings are compiled neutrally without speculative conclusions, separating primary verified records from unresolved questions."
+              />
+
+              <div className="grid gap-5 sm:grid-cols-3">
+                {service.reportingProcess.map((item) => (
+                  <MotionHoverCard key={item.title}>
+                    <Card tone="white" className="h-full p-5">
+                      <IconFrame tone="navy" className="h-10 w-10">
+                        <FileText className="h-4 w-4 text-cyan" />
+                      </IconFrame>
+                      <Heading as="h3" variant="h4" className="mt-4 text-base">
+                        {item.title}
+                      </Heading>
+                      <Text variant="body" tone="secondary" className="mt-2 text-xs sm:text-sm">
+                        {item.detail}
+                      </Text>
+                    </Card>
+                  </MotionHoverCard>
+                ))}
+              </div>
+            </div>
+          </GsapScrollReveal>
         </Container>
       </Section>
 
@@ -283,7 +368,7 @@ export function ServiceDetailView({ service, relatedServices }: ServiceDetailVie
                       </Text>
                     </div>
                     <span className="mt-5 inline-flex items-center gap-1.5 font-heading text-xs font-semibold text-royal">
-                      <span>Explore Service</span>
+                      <span>Learn More</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                     </span>
                   </Card>
@@ -294,35 +379,39 @@ export function ServiceDetailView({ service, relatedServices }: ServiceDetailVie
         </Container>
       </Section>
 
-      {/* 9. Contact CTA */}
-      <Section tone="navy-mesh" spacing="compact" withGrid>
-        <GsapAmbientOrbs />
+      {/* 9. Service-Specific FAQ */}
+      <Section tone="white" spacing="default">
         <Container>
-          <Card tone="dark" interactive={false} className="p-8 sm:p-12">
-            <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
-              <div className="max-w-2xl space-y-3">
-                <Badge variant="cyan">Confidential Intake</Badge>
-                <Heading as="h2" variant="h2" dark>
-                  Need Support With {service.title}?
-                </Heading>
-                <Text variant="lead" tone="on-dark-muted">
-                  Share your jurisdiction, authorization scope, and verification objectives with our
-                  investigative desk.
-                </Text>
-              </div>
-              <div className="flex flex-wrap items-center gap-4 shrink-0">
-                <ButtonLink href="/contact" variant="accent" size="lg">
-                  <span>Contact Us</span>
-                  <ArrowRight className="h-4 w-4" />
-                </ButtonLink>
-                <ButtonLink href="/services" variant="outline-light" size="lg">
-                  <span>Explore Services</span>
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="space-y-4 lg:col-span-5">
+              <Eyebrow>Service FAQ</Eyebrow>
+              <Heading as="h2" variant="h2">
+                Questions About {service.title}
+              </Heading>
+              <Text variant="body" tone="secondary">
+                Practical guidance on authorisation scope, primary-source checks, and objective
+                reporting boundaries for {service.shortTitle.toLowerCase()}.
+              </Text>
+              <div className="pt-2">
+                <ButtonLink href="/contact" variant="primary" size="md">
+                  <span>Ask Our Intake Desk</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </ButtonLink>
               </div>
             </div>
-          </Card>
+
+            <div className="lg:col-span-7">
+              <FaqAccordion items={service.faqs} />
+            </div>
+          </div>
         </Container>
       </Section>
+
+      {/* 10. Contact CTA */}
+      <CtaSection
+        title={`Need Support With ${service.title}?`}
+        description="Share your jurisdiction, authorisation scope, and verification objectives with our investigative desk."
+      />
     </>
   );
 }

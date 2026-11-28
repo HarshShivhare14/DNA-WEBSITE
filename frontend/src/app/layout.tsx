@@ -9,8 +9,8 @@ import '@fontsource/inter/700.css';
 
 import type { Metadata } from 'next';
 import { MotionProvider } from '@/components/animations/MotionProvider';
-import { Footer } from '@/components/layout/Footer';
-import { Navbar } from '@/components/layout/Navbar';
+import { Footer } from '@/components/footer';
+import { Header } from '@/components/layout/Header';
 import { publicEnv } from '@/lib/env';
 import { buildOrganizationJsonLd } from '@/lib/seo';
 import './globals.css';
@@ -53,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
-        <Navbar />
+        <Header />
         <main id="main-content" className="flex-1">
           <MotionProvider>{children}</MotionProvider>
         </main>

@@ -2,7 +2,8 @@ import type { FaqEntry } from '@/data/homepageContent';
 
 /**
  * Editable company contact details and intake guidance for the Contact Us page.
- * Replace placeholder desk email/phone values with your live corporate channels before production deployment.
+ * Replace placeholder values with your live corporate channels before production deployment.
+ * Set `actualOfficeAddress` to a verified street address only when you want a map placeholder rendered.
  */
 export const contactPageContent = {
   hero: {
@@ -11,25 +12,37 @@ export const contactPageContent = {
     subtitle:
       'Connect with our investigative leadership to discuss assignment scope, authorisation requirements, and jurisdiction coverage.',
   },
-  details: {
-    heading: 'Agency Intake Channels',
+  introduction: {
+    eyebrow: 'Contact Introduction',
+    title: 'Direct Business Intake for Authorised Organisations',
     description:
-      'We work exclusively with insurance carriers, intermediaries, Third Party Administrators, corporate risk teams, and authorised institutions.',
+      'Whether you require medical claim corroboration, hospital verification, motor or accident site enquiries, or document authentication, our intake desk coordinates assignments discreetly for insurers, intermediaries, TPAs, corporate teams, and authorised institutions.',
+  },
+  actualOfficeAddress: null as string | null,
+  details: {
+    heading: 'Company Contact Details',
+    description:
+      'Replace the placeholders below with your verified corporate contact channels prior to publication.',
     items: [
       {
-        label: 'Enquiry Email',
+        label: 'Office Address (Placeholder)',
+        value: 'Suite / Floor, Corporate Business Centre, City, PIN Code',
+        note: 'Primary administrative office placeholder — replace with registered office address.',
+      },
+      {
+        label: 'Phone Number (Placeholder)',
+        value: '+91 (000) 000-0000',
+        note: 'Direct intake desk telephone placeholder during business hours.',
+      },
+      {
+        label: 'Email Address (Placeholder)',
         value: 'enquiries@agency-domain.example',
-        note: 'For general assignment scoping and service enquiries.',
+        note: 'For general assignment scoping and authorised business enquiries.',
       },
       {
         label: 'Intake Desk Hours',
         value: 'Monday – Saturday · Business Hours',
         note: 'Structured review of new referrals within one business day.',
-      },
-      {
-        label: 'Coverage Model',
-        value: 'Regional & Multi-City Field Coordination',
-        note: 'Specify the city or jurisdiction in your enquiry for scoping.',
       },
     ],
   },
@@ -56,7 +69,7 @@ export const contactPageContent = {
     {
       question: 'What happens after I submit the enquiry form?',
       answer:
-        'Your submission is logged securely and routed to an investigative coordinator, who will reply via your work email or phone to confirm scope, authorisation requirements, and next steps.',
+        'Your submission is logged with a unique reference number and routed to an investigative coordinator, who will reply via your work email or phone to confirm scope, authorisation requirements, and next steps.',
     },
   ] satisfies FaqEntry[],
 };

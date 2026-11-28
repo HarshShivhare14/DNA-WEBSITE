@@ -8,9 +8,11 @@ const pillarIcons = [Scale, Lock, Layers, FileCheck2, Eye, ShieldCheck];
 export function WhyChooseUsGrid({
   pillars,
   showDetail = true,
+  cardTone = 'tinted',
 }: {
   pillars: WhyChooseUsItem[];
   showDetail?: boolean;
+  cardTone?: 'white' | 'tinted';
 }) {
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -18,7 +20,14 @@ export function WhyChooseUsGrid({
         const Icon = pillarIcons[idx % pillarIcons.length] ?? ShieldCheck;
         return (
           <MotionHoverCard key={item.id} delay={idx * 0.05}>
-            <Card tone="tinted" className="flex h-full flex-col justify-between bg-surface/85">
+            <Card
+              tone={cardTone}
+              className={
+                cardTone === 'tinted'
+                  ? 'flex h-full flex-col justify-between bg-surface/85'
+                  : 'flex h-full flex-col justify-between'
+              }
+            >
               <div>
                 <IconFrame tone="navy">
                   <Icon className="h-5 w-5 text-cyan" />

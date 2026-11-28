@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { ArrowRight, Check } from 'lucide-react';
+import { m } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 import { Badge, Card, Heading, IconFrame, Text } from '@/components/ui';
 import type { InvestigationServiceDetail, ServiceCategory } from '@/data/servicesData';
 import { cn } from '@/lib/cn';
@@ -32,7 +32,11 @@ export function ServicesCatalogGrid({
 
   return (
     <div className="space-y-10">
-      <div className="flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Service categories">
+      <div
+        className="flex flex-wrap items-center gap-2.5"
+        role="tablist"
+        aria-label="Service categories"
+      >
         {categories.map((category) => {
           const isActive = selectedCategory === category;
           return (
@@ -57,9 +61,8 @@ export function ServicesCatalogGrid({
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {visibleServices.map((service, index) => (
-          <motion.div
+          <m.div
             key={service.slug}
-            layout
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: index * 0.04, ease: [0.22, 1, 0.36, 1] }}
@@ -82,27 +85,28 @@ export function ServicesCatalogGrid({
                   >
                     {service.title}
                   </Heading>
+
                   <Text variant="body" tone="secondary" className="mt-2.5 text-sm">
                     {service.tagline}
                   </Text>
 
-                  <ul className="mt-5 space-y-2 border-t border-border-subtle pt-4 text-xs text-ink-secondary">
-                    {service.verificationPoints.slice(0, 3).map((point) => (
-                      <li key={point} className="flex items-start gap-2">
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-royal" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  {service.purpose[0] && (
+                    <div className="mt-5 rounded-xl border border-border-subtle bg-surface/80 p-3.5 text-xs leading-relaxed text-ink-secondary">
+                      <span className="font-heading font-semibold uppercase tracking-wider text-royal">
+                        Purpose:{' '}
+                      </span>
+                      <span>{service.purpose[0]}</span>
+                    </div>
+                  )}
                 </div>
 
-                <div className="mt-6 flex items-center gap-2 font-heading text-sm font-semibold text-royal">
-                  <span>View Service Scope</span>
+                <div className="mt-6 flex items-center gap-2 border-t border-border-subtle pt-4 font-heading text-sm font-semibold text-royal">
+                  <span>Learn More</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </div>
               </Card>
             </Link>
-          </motion.div>
+          </m.div>
         ))}
       </div>
     </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
@@ -110,7 +110,7 @@ export function ProcessTimeline({ steps, dark = true }: ProcessTimelineProps) {
               </div>
 
               {/* Card Column */}
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
@@ -177,7 +177,7 @@ export function ProcessTimeline({ steps, dark = true }: ProcessTimelineProps) {
                     {item.controlNote}
                   </p>
                 </div>
-              </motion.div>
+              </m.div>
             </li>
           );
         })}

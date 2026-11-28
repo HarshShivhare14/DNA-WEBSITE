@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import {
   AboutAgencySection,
   FaqSection,
-  FinalEnquiryCtaSection,
   HeroSection,
-  IndustriesSection,
-  InvestigationProcessSection,
-  MainServicesSection,
-  SpecializedHighlightsSection,
+  HomeIndustriesPreviewSection,
+  HomeProcessOverviewSection,
+  HomeServicesPreviewSection,
+  HomeWorkingApproachSection,
   WhyChooseUsSection,
 } from '@/components/sections/home';
+import { CtaSection } from '@/components/ui';
 import { homepageFaqs } from '@/data/homepageContent';
 import { publicEnv } from '@/lib/env';
 import { buildFaqJsonLd } from '@/lib/seo';
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${publicEnv.agencyName} | Objective Insurance Claim Investigations`,
     description:
-      'Field-verified medical, hospital, motor, and life claim investigations for insurance carriers, TPAs, and legal counsel.',
+      'Field-verified medical, hospital, motor, and life claim investigations for insurance carriers, TPAs, and authorised institutions.',
     url: '/',
     type: 'website',
   },
@@ -48,15 +48,27 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
+      {/* 1. Premium Hero Section */}
       <HeroSection />
+      {/* 2. Agency Introduction */}
       <AboutAgencySection />
-      <MainServicesSection />
-      <SpecializedHighlightsSection />
-      <InvestigationProcessSection />
+      {/* 3. Brief Overview & 4. Featured Service Cards Linking to Individual URLs */}
+      <HomeServicesPreviewSection />
+      {/* 5. Why Choose Us */}
       <WhyChooseUsSection />
-      <IndustriesSection />
+      {/* 6. Investigation Process Overview */}
+      <HomeProcessOverviewSection />
+      {/* 7. Industries We Serve */}
+      <HomeIndustriesPreviewSection />
+      {/* 8. Professional Working Approach */}
+      <HomeWorkingApproachSection />
+      {/* 9. FAQ */}
       <FaqSection />
-      <FinalEnquiryCtaSection />
+      {/* 10. Final Contact CTA */}
+      <CtaSection
+        title="Ready to Verify a High-Value or Complex Claim?"
+        description="Share your jurisdictional requirements and verification goals with our investigative leadership for prompt, confidential assignment scoping."
+      />
     </>
   );
 }
