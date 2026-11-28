@@ -16,9 +16,19 @@ import { industriesWeServe } from '@/data/processIndustriesWhyData';
 import { publicEnv } from '@/lib/env';
 
 export const metadata: Metadata = {
-  title: `Industries We Serve | ${publicEnv.agencyName}`,
+  title: 'Industries We Serve',
   description:
     'Claim investigation and verification support for insurance companies, insurance intermediaries, Third Party Administrators (TPAs), corporate organisations, and other authorised institutions.',
+  alternates: {
+    canonical: '/industries',
+  },
+  openGraph: {
+    title: `Industries We Serve | ${publicEnv.agencyName}`,
+    description:
+      'Authorised verification support for insurers, intermediaries, TPAs, corporations, and legal institutions.',
+    url: '/industries',
+    type: 'website',
+  },
 };
 
 export default function IndustriesPage() {

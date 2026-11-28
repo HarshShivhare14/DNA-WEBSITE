@@ -67,7 +67,8 @@ export function Navbar() {
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
           {navLinks.map((item) => {
-            const isActive = pathname === item.href;
+            const isActive =
+              item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
             return (
               <Link
                 key={item.href}
@@ -118,7 +119,8 @@ export function Navbar() {
           >
             <Container className="flex flex-col gap-2 py-5">
               {navLinks.map((item) => {
-                const isActive = pathname === item.href;
+                const isActive =
+                  item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
                 return (
                   <Link
                     key={item.href}

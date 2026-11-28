@@ -18,9 +18,19 @@ import { investigationTimelineSteps } from '@/data/processIndustriesWhyData';
 import { publicEnv } from '@/lib/env';
 
 export const metadata: Metadata = {
-  title: `Investigation Process | ${publicEnv.agencyName}`,
+  title: 'Investigation Process',
   description:
     'Explore our nine-stage claim investigation workflow from enquiry intake and authorisation review to lawful evidence collection and objective report delivery.',
+  alternates: {
+    canonical: '/process',
+  },
+  openGraph: {
+    title: `Investigation Process | ${publicEnv.agencyName}`,
+    description:
+      'Nine-stage claim verification methodology from intake and authorisation to objective reporting.',
+    url: '/process',
+    type: 'website',
+  },
 };
 
 const phases = [

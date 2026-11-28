@@ -16,9 +16,19 @@ import { whyChooseUsPillars } from '@/data/processIndustriesWhyData';
 import { publicEnv } from '@/lib/env';
 
 export const metadata: Metadata = {
-  title: `Why Choose Us | ${publicEnv.agencyName}`,
+  title: 'Why Choose Us',
   description:
     'Discover why insurers, TPAs, and authorised organisations trust our professional approach, confidential handling, structured process, objective reporting, attention to detail, and responsible verification practices.',
+  alternates: {
+    canonical: '/why-choose-us',
+  },
+  openGraph: {
+    title: `Why Choose Us | ${publicEnv.agencyName}`,
+    description:
+      'Professional approach, confidential handling, structured process, and objective reporting across every claim file.',
+    url: '/why-choose-us',
+    type: 'website',
+  },
 };
 
 export default function WhyChooseUsPage() {

@@ -17,13 +17,17 @@ import { getAllServices } from '@/data/servicesData';
 import { publicEnv } from '@/lib/env';
 
 export const metadata: Metadata = {
-  title: `Investigation Services | ${publicEnv.agencyName}`,
+  title: 'Investigation Services',
   description:
     'Explore our nine specialized insurance claim investigation services: medical claims, hospital verification, motor claims, accident investigation, death claims, field investigation, address, employment, and document verification.',
+  alternates: {
+    canonical: '/services',
+  },
   openGraph: {
     title: `Investigation & Verification Services | ${publicEnv.agencyName}`,
     description:
       'Authorized, primary-source claim investigation disciplines for insurers, TPAs, and legal counsel.',
+    url: '/services',
     type: 'website',
   },
 };

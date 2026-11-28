@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { ServiceDetailView } from '@/components/sections/services';
 import { getAllServices, getRelatedServices, getServiceBySlug } from '@/data/servicesData';
 import { publicEnv } from '@/lib/env';
+import { buildServiceJsonLd } from '@/lib/seo';
 
 export function generateStaticParams() {
   return getAllServices().map((service) => ({
@@ -20,16 +21,20 @@ export async function generateMetadata({
 
   if (!service) {
     return {
-      title: `Service Not Found | ${publicEnv.agencyName}`,
+      title: 'Service Not Found',
     };
   }
 
   return {
-    title: `${service.title} | ${publicEnv.agencyName}`,
+    title: service.title,
     description: service.tagline,
+    alternates: {
+      canonical: `/services/${service.slug}`,
+    },
     openGraph: {
       title: `${service.title} | ${publicEnv.agencyName}`,
       description: service.tagline,
+      url: `/services/${service.slug}`,
       type: 'article',
     },
   };
@@ -48,6 +53,15 @@ export default async function ServiceDetailPage({
   }
 
   const relatedServices = getRelatedServices(service.relatedSlugs);
+  const serviceJsonLd = buildServiceJsonLd(service);
 
-  return <ServiceDetailView service={service} relatedServices={relatedServices} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+      <ServiceDetailView service={service} relatedServices={relatedServices} />
+    </>
+  );
 }

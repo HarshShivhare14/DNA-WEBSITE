@@ -8,15 +8,20 @@ import { Badge, Container, Eyebrow, Heading, Section, Text } from '@/components/
 import { contactPageContent } from '@/data/contactContent';
 import { getAllServices } from '@/data/servicesData';
 import { publicEnv } from '@/lib/env';
+import { buildFaqJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: `Contact Us | ${publicEnv.agencyName}`,
+  title: 'Contact Us',
   description:
     'Submit a confidential business enquiry to our Claim Investigation Agency for medical, hospital, motor, death, field, address, employment, or document verification.',
+  alternates: {
+    canonical: '/contact',
+  },
   openGraph: {
     title: `Contact ${publicEnv.agencyName} | Confidential Business Enquiry`,
     description:
       'Connect with our intake desk to scope authorised claim investigation and verification assignments.',
+    url: '/contact',
     type: 'website',
   },
 };
@@ -27,9 +32,14 @@ export default function ContactPage() {
     slug: service.slug,
     title: service.title,
   }));
+  const faqJsonLd = buildFaqJsonLd(faqs);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       {/* 1. Premium Contact Hero */}
       <Section tone="navy-mesh" spacing="compact" withGrid className="border-b border-navy-border">
         <GsapAmbientOrbs />
