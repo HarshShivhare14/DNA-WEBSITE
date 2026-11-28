@@ -1,0 +1,9 @@
+export { AboutAgencySection } from './AboutAgencySection';
+export { FaqSection } from './FaqSection';
+export { FinalEnquiryCtaSection } from './FinalEnquiryCtaSection';
+export { HeroSection } from './HeroSection';
+export { IndustriesSection } from './IndustriesSection';
+export { InvestigationProcessSection } from './InvestigationProcessSection';
+export { MainServicesSection } from './MainServicesSection';
+export { SpecializedHighlightsSection } from './SpecializedHighlightsSection';
+export { WhyChooseUsSection } from './WhyChooseUsSection';
