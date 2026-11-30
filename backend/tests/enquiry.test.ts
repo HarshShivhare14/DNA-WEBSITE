@@ -68,7 +68,7 @@ test('sanitization and reference generator produce clean, safe values', () => {
 
 test('email notification template escapes injected HTML safely', () => {
   const email = buildEnquiryNotificationEmail({
-    agencyName: 'Meridian Claim Investigations',
+    agencyName: 'DNA Professional Investigation Agency',
     referenceNumber: 'ENQ-20261128-AB12CD',
     serviceInterest: 'Medical Claim Investigation',
     fullName: '<img src=x onerror=alert(1)>',

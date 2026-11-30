@@ -14,7 +14,7 @@ export function HeroSection() {
   return (
     <Section
       tone="navy-mesh"
-      spacing="spacious"
+      spacing="none"
       withGrid
       className="border-b border-navy-border pt-28 pb-20 sm:pt-40 sm:pb-28"
     >
@@ -82,14 +82,14 @@ export function HeroSection() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent"
                 />
-                <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-navy/85 px-4 py-3 backdrop-blur-md">
-                  <div className="flex items-center gap-2.5">
+                <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-navy/85 px-3 py-2 backdrop-blur-md sm:inset-x-4 sm:bottom-4 sm:gap-3 sm:px-4 sm:py-3">
+                  <div className="flex min-w-0 items-center gap-2">
                     <ShieldCheck className="h-4 w-4 shrink-0 text-cyan" />
-                    <span className="font-heading text-xs font-semibold text-white">
+                    <span className="truncate font-heading text-xs font-semibold text-white">
                       Lawful Field Verification Protocol
                     </span>
                   </div>
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-cyan">
+                  <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-cyan sm:text-[11px]">
                     SIU Ready
                   </span>
                 </div>

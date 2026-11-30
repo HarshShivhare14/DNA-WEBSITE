@@ -21,7 +21,7 @@ const envSchema = z.object({
     .string()
     .min(1)
     .default('postgresql://postgres:postgres@localhost:5432/dna_agency?schema=public'),
-  AGENCY_NAME: z.string().min(1).default('Meridian Claim Investigations'),
+  AGENCY_NAME: z.string().min(1).default('DNA Professional Investigation Agency'),
   AGENCY_NOTIFICATION_EMAIL: z.string().email().default('enquiries@agency-domain.example'),
   SMTP_HOST: z.string().optional().default(''),
   SMTP_PORT: z.coerce.number().int().positive().default(587),

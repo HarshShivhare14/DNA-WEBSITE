@@ -20,12 +20,11 @@ export function GsapHeroAccent({ children, className }: GsapHeroAccentProps) {
 
     const ctx = gsap.context(() => {
       gsap.from('[data-gsap-stagger]', {
-        y: 22,
-        opacity: 0,
-        duration: 0.72,
-        stagger: 0.09,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
+        y: 10,
+        duration: 0.48,
+        stagger: 0.06,
+        ease: 'power2.out',
+        clearProps: 'transform',
       });
     }, el);
 

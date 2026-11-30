@@ -86,13 +86,18 @@ export function ServicesDropdown({
       className="relative"
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
+      onBlur={(event) => {
+        if (wrapperRef.current && !wrapperRef.current.contains(event.relatedTarget as Node)) {
+          setOpen(false);
+        }
+      }}
     >
       <div className="inline-flex items-center">
         <Link
           href="/services"
           onClick={() => setOpen(false)}
           className={cn(
-            'relative rounded-l-lg py-2 pl-2.5 pr-1 font-heading text-[13px] font-semibold transition-colors duration-200 xl:pl-3 xl:text-sm',
+            'relative rounded-l-lg py-2 pl-2 pr-1 font-heading text-[13px] font-semibold transition-colors duration-200 xl:pl-3 xl:text-sm',
             isTransparent
               ? isActive
                 ? 'text-cyan'

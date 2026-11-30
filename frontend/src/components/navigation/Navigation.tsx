@@ -35,7 +35,7 @@ export function Navigation({ pathname, items, isTransparent }: NavigationProps) 
             href={item.href}
             aria-current={isActive ? 'page' : undefined}
             className={cn(
-              'relative whitespace-nowrap rounded-lg px-2.5 py-2 font-heading text-[13px] font-semibold transition-colors duration-200 xl:px-3 xl:text-sm',
+              'relative whitespace-nowrap rounded-lg px-2 py-2 font-heading text-[13px] font-semibold transition-colors duration-200 xl:px-3 xl:text-sm',
               isTransparent
                 ? isActive
                   ? 'text-cyan'

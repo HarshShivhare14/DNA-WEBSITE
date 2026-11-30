@@ -8,11 +8,11 @@ interface BrandLogoProps {
 
 export function BrandLogo({ agencyName, dark = false, className }: BrandLogoProps) {
   return (
-    <span className={cn('inline-flex items-center gap-3', className)}>
+    <span className={cn('inline-flex items-center gap-2.5 sm:gap-3', className)}>
       <span
         aria-hidden="true"
         className={cn(
-          'relative flex h-9 w-9 items-center justify-center rounded-lg border shadow-xs',
+          'relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border shadow-xs',
           dark
             ? 'border-cyan/35 bg-navy-elevated text-cyan'
             : 'border-royal/20 bg-navy text-white'
@@ -33,10 +33,10 @@ export function BrandLogo({ agencyName, dark = false, className }: BrandLogoProp
           />
         </svg>
       </span>
-      <span className="flex flex-col leading-none">
+      <span className="flex min-w-0 flex-col leading-none">
         <span
           className={cn(
-            'font-heading text-sm font-bold tracking-tight sm:text-base',
+            'font-heading text-xs font-bold leading-tight tracking-tight sm:text-[13px] xl:text-sm',
             dark ? 'text-white' : 'text-navy'
           )}
         >
@@ -44,11 +44,11 @@ export function BrandLogo({ agencyName, dark = false, className }: BrandLogoProp
         </span>
         <span
           className={cn(
-            'mt-1 text-[10px] font-medium uppercase tracking-[0.18em]',
+            'mt-0.5 text-[9.5px] font-medium uppercase tracking-[0.14em] sm:text-[10px]',
             dark ? 'text-slate-400' : 'text-ink-muted'
           )}
         >
-          Claim Investigation Agency
+          Independent Claim Verification
         </span>
       </span>
     </span>

@@ -35,9 +35,13 @@ export function HomeIndustriesPreviewSection() {
           {industriesWeServe.map((sector, idx) => {
             const Icon = sectorIcons[idx % sectorIcons.length] ?? Building2;
             return (
-              <div key={sector.id} data-scroll-item>
+              <div
+                key={sector.id}
+                data-scroll-item
+                className={idx === industriesWeServe.length - 1 ? 'sm:col-span-2 lg:col-span-1' : undefined}
+              >
                 <Link href="/industries" className="group block h-full">
-                  <Card tone="tinted" className="flex h-full flex-col justify-between bg-surface/85 p-5">
+                  <Card tone="tinted" padding="compact" className="flex h-full flex-col justify-between bg-surface/85">
                     <div>
                       <IconFrame tone="royal" className="h-10 w-10">
                         <Icon className="h-4 w-4" />

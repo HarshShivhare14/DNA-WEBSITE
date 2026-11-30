@@ -33,7 +33,7 @@ export function CtaSection({
       <Container>
         <GsapScrollReveal>
           <div data-scroll-item>
-            <Card tone="dark" interactive={false} className="p-8 sm:p-12">
+            <Card tone="dark" padding="spacious" interactive={false}>
               <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
                 <div className="max-w-2xl space-y-3">
                   <Badge variant="cyan">

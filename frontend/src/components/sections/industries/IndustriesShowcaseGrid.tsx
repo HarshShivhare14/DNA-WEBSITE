@@ -23,7 +23,7 @@ export function IndustriesShowcaseGrid({
             delay={idx * 0.05}
             className={idx === industries.length - 1 ? 'md:col-span-2 lg:col-span-1' : undefined}
           >
-            <Card tone="white" className="group flex h-full flex-col overflow-hidden p-0">
+            <Card tone="white" padding="none" className="group flex h-full flex-col overflow-hidden">
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-navy">
                 <Image
                   src={industry.imageSrc}
@@ -37,11 +37,11 @@ export function IndustriesShowcaseGrid({
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/20 to-transparent"
                 />
-                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-3">
-                  <IconFrame tone="cyan" className="h-9 w-9 bg-navy/85 backdrop-blur-sm">
+                <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 sm:inset-x-4 sm:gap-3">
+                  <IconFrame tone="cyan" className="h-9 w-9 shrink-0 bg-navy/85 backdrop-blur-sm">
                     <Icon className="h-4 w-4" />
                   </IconFrame>
-                  <span className="rounded-full border border-white/20 bg-navy/75 px-3 py-1 font-heading text-[11px] font-semibold text-slate-100 backdrop-blur-sm">
+                  <span className="max-w-[calc(100%-3rem)] truncate rounded-full border border-white/20 bg-navy/75 px-3 py-1 font-heading text-[11px] font-semibold text-slate-100 backdrop-blur-sm">
                     {industry.subtitle}
                   </span>
                 </div>

@@ -37,7 +37,7 @@ export function PageHero({
   children,
 }: PageHeroProps) {
   return (
-    <Section tone="navy-mesh" spacing="compact" withGrid className="border-b border-navy-border py-14 sm:py-20">
+    <Section tone="navy-mesh" spacing="none" withGrid className="border-b border-navy-border py-14 sm:py-20">
       <GsapAmbientOrbs />
       <Container size={size}>
         <GsapHeroAccent className="max-w-3xl space-y-5">

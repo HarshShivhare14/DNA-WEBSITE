@@ -12,9 +12,9 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       <MotionConfig reducedMotion="user">
         <m.div
           key={pathname}
-          initial={{ opacity: 0.92, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0.96 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
         >
           {children}
         </m.div>

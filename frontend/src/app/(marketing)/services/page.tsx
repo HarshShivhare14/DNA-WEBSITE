@@ -124,7 +124,7 @@ export default function ServicesPage() {
             <GsapScrollReveal className="grid gap-4 lg:col-span-7">
               {approach.steps.map((step, idx) => (
                 <div key={step.title} data-scroll-item>
-                  <Card tone="tinted" className="bg-surface/85 p-5 sm:p-6">
+                  <Card tone="tinted" padding="compact" className="bg-surface/85 sm:p-6">
                     <div className="flex items-start gap-4">
                       <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-royal/10 font-mono text-xs font-bold text-royal">
                         0{idx + 1}
@@ -209,9 +209,13 @@ export default function ServicesPage() {
             {industriesWeServe.map((sector, idx) => {
               const Icon = sectorIcons[idx % sectorIcons.length] ?? Building2;
               return (
-                <MotionHoverCard key={sector.id} delay={idx * 0.05}>
+                <MotionHoverCard
+                  key={sector.id}
+                  delay={idx * 0.05}
+                  className={idx === industriesWeServe.length - 1 ? 'sm:col-span-2 lg:col-span-1' : undefined}
+                >
                   <Link href="/industries" className="group block h-full">
-                    <Card tone="white" className="flex h-full flex-col justify-between p-5">
+                    <Card tone="white" padding="compact" className="flex h-full flex-col justify-between">
                       <div>
                         <IconFrame tone="royal" className="h-10 w-10">
                           <Icon className="h-4 w-4" />

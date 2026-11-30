@@ -12,7 +12,8 @@ import { publicEnv } from '@/lib/env';
 export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openOnPath, setOpenOnPath] = useState<string | null>(null);
+  const mobileOpen = openOnPath === pathname;
 
   const isHomeHero = pathname === '/';
   const isTransparent = isHomeHero && !scrolled && !mobileOpen;
@@ -27,7 +28,7 @@ export function Header() {
   useEffect(() => {
     if (!mobileOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMobileOpen(false);
+      if (event.key === 'Escape') setOpenOnPath(null);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -63,8 +64,8 @@ export function Header() {
         </Container>
       </div>
 
-      <Container className="flex h-18 items-center justify-between gap-4">
-        <Link href="/" className="shrink-0 rounded-lg focus-visible:outline-cyan">
+      <Container className="flex h-18 items-center justify-between gap-3 lg:px-6 xl:gap-4 xl:px-12">
+        <Link href="/" className="min-w-0 rounded-lg focus-visible:outline-cyan">
           <BrandLogo agencyName={publicEnv.agencyName} dark={isTransparent} />
         </Link>
 
@@ -90,7 +91,7 @@ export function Header() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          onClick={() => setMobileOpen((prev) => !prev)}
+          onClick={() => setOpenOnPath((prev) => (prev === pathname ? null : pathname))}
           className={cn(
             'inline-flex h-10 w-10 items-center justify-center rounded-lg border transition lg:hidden',
             isTransparent
@@ -103,11 +104,12 @@ export function Header() {
       </Container>
 
       <MobileMenu
+        key={pathname}
         id="mobile-navigation"
         open={mobileOpen}
         pathname={pathname}
         navItems={primaryNavLinks}
-        onClose={() => setMobileOpen(false)}
+        onClose={() => setOpenOnPath(null)}
       />
     </header>
   );

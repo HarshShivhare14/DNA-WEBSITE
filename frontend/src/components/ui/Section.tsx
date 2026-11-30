@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
 type SectionTone = 'white' | 'light' | 'navy' | 'navy-mesh';
-type SectionSpacing = 'compact' | 'default' | 'spacious';
+type SectionSpacing = 'none' | 'compact' | 'default' | 'spacious';
 
 interface SectionProps {
   id?: string;
@@ -21,6 +21,7 @@ const toneClasses: Record<SectionTone, string> = {
 };
 
 const spacingClasses: Record<SectionSpacing, string> = {
+  none: '',
   compact: 'py-12 sm:py-16',
   default: 'py-16 sm:py-24 lg:py-28',
   spacious: 'py-20 sm:py-28 lg:py-36',
@@ -39,7 +40,13 @@ export function Section({
   return (
     <section
       id={id}
-      className={cn('relative overflow-hidden', toneClasses[tone], spacingClasses[spacing], className)}
+      className={cn(
+        'relative overflow-hidden',
+        id && 'scroll-mt-28',
+        toneClasses[tone],
+        spacingClasses[spacing],
+        className
+      )}
     >
       {withGrid && (
         <div
@@ -50,7 +57,7 @@ export function Section({
           )}
         />
       )}
-      <div className="relative z-10">{children}</div>
+      <div className="relative z-10 w-full">{children}</div>
     </section>
   );
 }

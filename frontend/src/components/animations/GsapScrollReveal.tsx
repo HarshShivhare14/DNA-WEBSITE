@@ -33,22 +33,41 @@ export function GsapScrollReveal({
       const items = el.querySelectorAll('[data-scroll-item]');
       if (items.length === 0) return;
 
+      const isInitiallyVisible = el.getBoundingClientRect().top < window.innerHeight * 0.92;
+      if (isInitiallyVisible) {
+        gsap.from(items, {
+          y: 12,
+          duration: 0.45,
+          stagger,
+          ease: 'power2.out',
+          clearProps: 'transform',
+        });
+        return;
+      }
+
       gsap.from(items, {
-        y: 24,
+        y: 20,
         opacity: 0,
-        duration: 0.65,
+        duration: 0.55,
         stagger,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: el,
-          start: 'top 84%',
+          start: 'top 95%',
           once: true,
         },
       });
     }, el);
 
-    return () => ctx.revert();
+    const refreshId = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 320);
+
+    return () => {
+      window.clearTimeout(refreshId);
+      ctx.revert();
+    };
   }, [stagger]);
 
   return (

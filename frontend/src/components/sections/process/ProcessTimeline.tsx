@@ -113,7 +113,7 @@ export function ProcessTimeline({ steps, dark = true }: ProcessTimelineProps) {
               <m.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.45, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ y: -3 }}
                 className={cn(

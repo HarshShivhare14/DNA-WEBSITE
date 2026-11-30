@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form';
 import {
   AlertCircle,
   CheckCircle2,
+  ChevronDown,
   Loader2,
   Lock,
   RotateCcw,
@@ -204,21 +205,27 @@ export function ContactEnquiryForm({ serviceOptions }: ContactEnquiryFormProps) 
         <label htmlFor="enquiry-service" className="block text-sm font-medium text-navy">
           Investigation Service <span className="text-red-600">*</span>
         </label>
-        <select
-          id="enquiry-service"
-          disabled={isSubmitting}
-          aria-invalid={Boolean(errors.serviceInterest)}
-          aria-describedby={errors.serviceInterest ? 'enquiry-service-error' : undefined}
-          className={getInputClasses(Boolean(errors.serviceInterest))}
-          {...register('serviceInterest')}
-        >
-          {serviceOptions.map((option) => (
-            <option key={option.slug} value={option.title}>
-              {option.title}
-            </option>
-          ))}
-          <option value="General / Multi-Service Enquiry">General / Multi-Service Enquiry</option>
-        </select>
+        <div className="relative">
+          <select
+            id="enquiry-service"
+            disabled={isSubmitting}
+            aria-invalid={Boolean(errors.serviceInterest)}
+            aria-describedby={errors.serviceInterest ? 'enquiry-service-error' : undefined}
+            className={cn(getInputClasses(Boolean(errors.serviceInterest)), 'appearance-none pr-10 cursor-pointer')}
+            {...register('serviceInterest')}
+          >
+            {serviceOptions.map((option) => (
+              <option key={option.slug} value={option.title}>
+                {option.title}
+              </option>
+            ))}
+            <option value="General / Multi-Service Enquiry">General / Multi-Service Enquiry</option>
+          </select>
+          <ChevronDown
+            aria-hidden="true"
+            className="pointer-events-none absolute right-3.5 top-1/2 mt-0.5 h-4 w-4 -translate-y-1/2 text-ink-muted"
+          />
+        </div>
         <FieldError id="enquiry-service-error" message={errors.serviceInterest?.message} />
       </div>
 
@@ -346,7 +353,7 @@ export function ContactEnquiryForm({ serviceOptions }: ContactEnquiryFormProps) 
             disabled={isSubmitting}
             aria-invalid={Boolean(errors.consentGiven)}
             aria-describedby={errors.consentGiven ? 'enquiry-consent-error' : undefined}
-            className="mt-0.5 h-4 w-4 rounded border-border-subtle text-royal focus:ring-royal"
+            className="mt-0.5 h-4 w-4 shrink-0 rounded border-border-subtle accent-royal focus:ring-royal"
             {...register('consentGiven')}
           />
           <span>

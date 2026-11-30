@@ -53,7 +53,7 @@ export function LegalDocumentView({
               <span>{reviewNotice}</span>
             </div>
 
-            <Card tone="white" interactive={false} className="p-6">
+            <Card tone="white" padding="default" interactive={false}>
               <p className="font-heading text-xs font-semibold uppercase tracking-wider text-ink-muted">
                 Document Sections
               </p>
@@ -75,10 +75,11 @@ export function LegalDocumentView({
               <Card
                 key={section.id}
                 tone="white"
+                padding="lg"
                 interactive={false}
-                className="scroll-mt-28 space-y-3 p-6 sm:p-8"
+                className="space-y-3"
               >
-                <div id={section.id}>
+                <div id={section.id} className="scroll-mt-32">
                   <Heading as="h2" variant="h3">
                     {section.heading}
                   </Heading>

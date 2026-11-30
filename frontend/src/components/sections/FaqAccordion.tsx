@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { AnimatePresence, m } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import type { FaqEntry } from '@/data/homepageContent';
@@ -12,13 +12,14 @@ interface FaqAccordionProps {
 
 export function FaqAccordion({ items }: FaqAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const accordionId = useId();
 
   return (
     <div className="space-y-3.5">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
-        const panelId = `faq-panel-${idx}`;
-        const buttonId = `faq-button-${idx}`;
+        const panelId = `${accordionId}-panel-${idx}`;
+        const buttonId = `${accordionId}-button-${idx}`;
 
         return (
           <div

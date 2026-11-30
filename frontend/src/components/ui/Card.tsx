@@ -2,10 +2,12 @@ import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
 type CardTone = 'white' | 'tinted' | 'dark';
+type CardPadding = 'none' | 'compact' | 'default' | 'lg' | 'spacious';
 
 interface CardProps {
   children: ReactNode;
   tone?: CardTone;
+  padding?: CardPadding;
   interactive?: boolean;
   className?: string;
 }
@@ -16,16 +18,26 @@ const cardToneStyles: Record<CardTone, string> = {
   dark: 'bg-navy-elevated/90 border border-white/10 text-white backdrop-blur-md',
 };
 
+const cardPaddingStyles: Record<CardPadding, string> = {
+  none: 'p-0',
+  compact: 'p-5',
+  default: 'p-6 sm:p-7',
+  lg: 'p-6 sm:p-8',
+  spacious: 'p-8 sm:p-12',
+};
+
 export function Card({
   children,
   tone = 'white',
+  padding = 'default',
   interactive = true,
   className,
 }: CardProps) {
   return (
     <div
       className={cn(
-        'rounded-[var(--radius-card)] p-6 sm:p-7',
+        'rounded-[var(--radius-card)]',
+        cardPaddingStyles[padding],
         cardToneStyles[tone],
         interactive &&
           (tone === 'dark'

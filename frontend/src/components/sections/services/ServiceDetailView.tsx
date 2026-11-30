@@ -105,12 +105,12 @@ export function ServiceDetailView({ service, relatedServices }: ServiceDetailVie
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/15 to-transparent"
                   />
-                  <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-navy/85 px-4 py-2.5 backdrop-blur-md">
-                    <span className="font-heading text-xs font-semibold text-white">
+                  <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-navy/85 px-3 py-2 backdrop-blur-md sm:inset-x-4 sm:bottom-4 sm:gap-3 sm:px-4 sm:py-2.5">
+                    <span className="truncate font-heading text-xs font-semibold text-white">
                       {service.title}
                     </span>
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-cyan">
-                      {service.shortTitle}
+                    <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-cyan sm:text-[11px]">
+                      {service.category}
                     </span>
                   </div>
                 </div>
@@ -149,7 +149,7 @@ export function ServiceDetailView({ service, relatedServices }: ServiceDetailVie
             </div>
 
             <div data-scroll-item className="lg:col-span-6">
-              <Card tone="tinted" interactive={false} className="h-full bg-surface/85 p-7 sm:p-8">
+              <Card tone="tinted" padding="lg" interactive={false} className="h-full bg-surface/85">
                 <div className="flex items-center justify-between gap-4 border-b border-border-subtle pb-4">
                   <Eyebrow>Purpose &amp; Domain Focus</Eyebrow>
                   <IconFrame tone="royal">
@@ -313,7 +313,7 @@ export function ServiceDetailView({ service, relatedServices }: ServiceDetailVie
               <div className="grid gap-5 sm:grid-cols-3">
                 {service.reportingProcess.map((item) => (
                   <MotionHoverCard key={item.title}>
-                    <Card tone="white" className="h-full p-5">
+                    <Card tone="white" padding="compact" className="h-full">
                       <IconFrame tone="navy" className="h-10 w-10">
                         <FileText className="h-4 w-4 text-cyan" />
                       </IconFrame>

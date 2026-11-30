@@ -10,7 +10,7 @@ export function FinalEnquiryCtaSection() {
       <Container>
         <GsapScrollReveal>
           <div data-scroll-item>
-            <Card tone="dark" interactive={false} className="p-8 sm:p-12 lg:p-14">
+            <Card tone="dark" padding="spacious" interactive={false} className="lg:p-14">
               <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
                 <div className="max-w-2xl space-y-4">
                   <Badge variant="cyan">

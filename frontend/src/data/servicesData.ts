@@ -883,8 +883,8 @@ export const investigationServices: InvestigationServiceDetail[] = [
     heroHeading: 'Consent-Based Employment & Income Verification for Disability & Life Claims',
     category: 'Verification & Records',
     icon: 'employment',
-    imageSrc: '/images/industry-corporate.jpg',
-    imageAlt: 'Modern corporate office tower atrium representing consent-based employment verification',
+    imageSrc: '/images/service-employment.jpg',
+    imageAlt: 'Modern corporate records verification corridor and office reception representing consent-based employment verification',
     tagline:
       'Verification of employer legitimacy, employment tenure, role duties, attendance timelines, and income documentation with proper consent and authorisation.',
     introduction:
@@ -999,8 +999,8 @@ export const investigationServices: InvestigationServiceDetail[] = [
     heroHeading: 'Primary-Source Authenticity & Consistency Checks for Claim Documents',
     category: 'Verification & Records',
     icon: 'document',
-    imageSrc: '/images/about-agency.jpg',
-    imageAlt: 'Archival folders and executive desk representing primary-source document verification',
+    imageSrc: '/images/service-document.jpg',
+    imageAlt: 'Archival ledger and verification folders under desk lighting representing primary-source document authentication',
     tagline:
       'Primary-source authenticity and internal consistency checks of submitted certificates, bills, official filings, and supporting claim exhibits.',
     introduction:
