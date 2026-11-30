@@ -32,9 +32,9 @@ export function MobileMenu({ id, open, pathname, navItems, onClose }: MobileMenu
           animate={{ opacity: 1, height: 'auto' }}
           exit={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          className="overflow-hidden border-t border-border-subtle bg-white text-navy shadow-lg lg:hidden"
+          className="mt-2.5 overflow-hidden rounded-3xl border border-slate-200/90 bg-white/97 text-navy shadow-[0_24px_56px_-18px_rgba(7,23,43,0.28)] backdrop-blur-xl lg:hidden"
         >
-          <Container className="flex max-h-[calc(100vh-5rem)] flex-col gap-1.5 overflow-y-auto py-5">
+          <Container className="flex max-h-[calc(100vh-7rem)] flex-col gap-1.5 overflow-y-auto py-5">
             {navItems.map((item) => {
               const isActive =
                 item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
@@ -48,8 +48,10 @@ export function MobileMenu({ id, open, pathname, navItems, onClose }: MobileMenu
                         onClick={onClose}
                         aria-current={pathname === '/services' ? 'page' : undefined}
                         className={cn(
-                          'flex-1 rounded-lg px-3 py-2.5 font-heading text-sm font-semibold transition',
-                          isActive ? 'bg-surface text-royal' : 'text-ink-secondary hover:bg-surface'
+                          'flex-1 rounded-xl px-3.5 py-2.5 font-heading text-sm font-semibold transition',
+                          isActive
+                            ? 'bg-gradient-to-r from-royal to-[#1D4ED8] text-white shadow-sm'
+                            : 'text-ink-secondary hover:bg-surface hover:text-navy'
                         )}
                       >
                         {item.label}
@@ -113,8 +115,10 @@ export function MobileMenu({ id, open, pathname, navItems, onClose }: MobileMenu
                   onClick={onClose}
                   aria-current={isActive ? 'page' : undefined}
                   className={cn(
-                    'rounded-lg px-3 py-2.5 font-heading text-sm font-semibold transition',
-                    isActive ? 'bg-surface text-royal' : 'text-ink-secondary hover:bg-surface'
+                    'rounded-xl px-3.5 py-2.5 font-heading text-sm font-semibold transition',
+                    isActive
+                      ? 'bg-gradient-to-r from-royal to-[#1D4ED8] text-white shadow-sm'
+                      : 'text-ink-secondary hover:bg-surface hover:text-navy'
                   )}
                 >
                   {item.label}

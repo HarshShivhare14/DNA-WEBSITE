@@ -10,8 +10,9 @@ import {
   Lock,
   ShieldCheck,
 } from 'lucide-react';
-import { GsapAmbientOrbs, GsapHeroAccent } from '@/components/animations/GsapHeroAccent';
+import { GsapHeroAccent } from '@/components/animations/GsapHeroAccent';
 import { GsapScrollReveal } from '@/components/animations/GsapScrollReveal';
+import { HeroWaveBackdrop } from '@/components/animations/HeroWaveBackdrop';
 import { MotionHoverCard, MotionReveal } from '@/components/animations/MotionReveal';
 import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import {
@@ -40,8 +41,13 @@ export function ServiceDetailView({ service, relatedServices }: ServiceDetailVie
   return (
     <>
       {/* 1. Unique Service Hero with Breadcrumb & Unique Image */}
-      <Section tone="navy-mesh" spacing="default" withGrid className="border-b border-navy-border">
-        <GsapAmbientOrbs />
+      <Section
+        tone="pearl-wave"
+        spacing="none"
+        withGrid
+        className="border-b border-slate-200/80 pt-28 pb-14 sm:pt-36 sm:pb-20"
+      >
+        <HeroWaveBackdrop />
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
             <GsapHeroAccent className="space-y-6 lg:col-span-7">
@@ -51,45 +57,58 @@ export function ServiceDetailView({ service, relatedServices }: ServiceDetailVie
                     { label: 'Services', href: '/services' },
                     { label: service.title },
                   ]}
-                  dark
+                  dark={false}
                 />
               </div>
 
               <div data-gsap-stagger className="flex flex-wrap items-center gap-3">
-                <Badge variant="cyan">
+                <Badge variant="royal" className="bg-white/85 shadow-2xs backdrop-blur-sm">
                   <ServiceIcon iconKey={service.icon} className="h-3.5 w-3.5" />
                   <span>{service.category}</span>
                 </Badge>
-                <Badge variant="outline-light">
-                  <Lock className="h-3.5 w-3.5 text-cyan" />
+                <Badge variant="light" className="bg-white/80 backdrop-blur-sm">
+                  <Lock className="h-3.5 w-3.5 text-royal" />
                   <span>Authorised &amp; Confidential Protocol</span>
                 </Badge>
               </div>
 
-              <Heading as="h1" variant="display" dark data-gsap-stagger>
+              <Heading as="h1" variant="display" dark={false} data-gsap-stagger>
                 {service.heroHeading}
               </Heading>
 
-              <Text variant="lead" tone="on-dark-muted" data-gsap-stagger>
+              <Text variant="lead" tone="secondary" data-gsap-stagger>
                 {service.tagline}
               </Text>
 
               <div data-gsap-stagger className="flex flex-wrap items-center gap-4 pt-2">
-                <ButtonLink href="/contact" variant="accent" size="lg">
+                <ButtonLink
+                  href="/contact"
+                  variant="secondary"
+                  size="lg"
+                  shape="pill"
+                  className="bg-navy text-white shadow-[0_14px_30px_-12px_rgba(7,23,43,0.55)] hover:bg-royal"
+                >
+                  <span className="h-2 w-2 rounded-full bg-cyan shadow-[0_0_8px_#00C8FF]" />
                   <span>Request This Service</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </ButtonLink>
-                <ButtonLink href="/services" variant="outline-light" size="lg">
+                <ButtonLink
+                  href="/services"
+                  variant="outline-dark"
+                  size="lg"
+                  shape="pill"
+                  className="bg-white/80 backdrop-blur-sm"
+                >
                   <span>All 9 Services</span>
                 </ButtonLink>
               </div>
             </GsapHeroAccent>
 
-            <MotionReveal delay={0.14} className="lg:col-span-5">
-              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-navy-elevated/90 p-3 shadow-[0_28px_60px_-22px_rgba(0,0,0,0.75)]">
+            <MotionReveal delay={0.12} className="lg:col-span-5">
+              <div className="relative overflow-hidden rounded-2xl border border-white bg-white/85 p-3 shadow-[0_28px_60px_-22px_rgba(21,94,239,0.22)] backdrop-blur-md">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan/70 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-royal/60 to-transparent"
                 />
                 <div className="relative overflow-hidden rounded-xl">
                   <Image

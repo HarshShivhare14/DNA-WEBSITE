@@ -11,20 +11,47 @@ import { cn } from '@/lib/cn';
 interface ServicesDropdownProps {
   pathname: string;
   isActive: boolean;
-  isTransparent: boolean;
 }
 
 export function ServicesDropdown({
   pathname,
   isActive,
-  isTransparent,
 }: ServicesDropdownProps) {
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuItemsRef = useRef<Array<HTMLAnchorElement | null>>([]);
+  const closeTimeoutRef = useRef<number | null>(null);
   const menuId = useId();
   const services = getAllServices();
+
+  function cancelClose() {
+    if (closeTimeoutRef.current !== null) {
+      window.clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+  }
+
+  function openMenu() {
+    cancelClose();
+    setOpen(true);
+  }
+
+  function scheduleClose() {
+    cancelClose();
+    closeTimeoutRef.current = window.setTimeout(() => {
+      setOpen(false);
+      closeTimeoutRef.current = null;
+    }, 120);
+  }
+
+  useEffect(() => {
+    return () => {
+      if (closeTimeoutRef.current !== null) {
+        window.clearTimeout(closeTimeoutRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -84,39 +111,25 @@ export function ServicesDropdown({
     <div
       ref={wrapperRef}
       className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
+      onMouseEnter={openMenu}
+      onMouseLeave={scheduleClose}
       onBlur={(event) => {
         if (wrapperRef.current && !wrapperRef.current.contains(event.relatedTarget as Node)) {
+          cancelClose();
           setOpen(false);
         }
       }}
     >
-      <div className="inline-flex items-center">
+      <div className="relative inline-flex items-center">
         <Link
           href="/services"
           onClick={() => setOpen(false)}
           className={cn(
-            'relative rounded-l-lg py-2 pl-2 pr-1 font-heading text-[13px] font-semibold transition-colors duration-200 xl:pl-3 xl:text-sm',
-            isTransparent
-              ? isActive
-                ? 'text-cyan'
-                : 'text-slate-100 hover:text-white'
-              : isActive
-                ? 'text-royal'
-                : 'text-ink-secondary hover:text-navy'
+            'whitespace-nowrap py-2 pr-1 font-heading text-[11px] uppercase tracking-[0.08em] transition-colors duration-200 xl:text-xs',
+            isActive ? 'font-bold text-navy' : 'font-semibold text-slate-600 hover:text-royal'
           )}
         >
           Services
-          {isActive && (
-            <span
-              aria-hidden="true"
-              className={cn(
-                'absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full',
-                isTransparent ? 'bg-cyan' : 'bg-royal'
-              )}
-            />
-          )}
         </Link>
 
         <button
@@ -129,40 +142,42 @@ export function ServicesDropdown({
           onClick={() => setOpen((prev) => !prev)}
           onKeyDown={handleTriggerKeyDown}
           className={cn(
-            'rounded-r-lg py-2 pr-2.5 pl-1 transition-colors cursor-pointer',
-            isTransparent
-              ? isActive
-                ? 'text-cyan'
-                : 'text-slate-200 hover:text-white'
-              : isActive
-                ? 'text-royal'
-                : 'text-ink-secondary hover:text-navy'
+            'py-2 pl-0.5 transition-colors cursor-pointer',
+            isActive ? 'text-royal' : 'text-slate-500 hover:text-royal'
           )}
         >
           <ChevronDown
             className={cn('h-3.5 w-3.5 transition-transform duration-200', open && 'rotate-180')}
           />
         </button>
+
+        {isActive && (
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-full bg-royal"
+          />
+        )}
       </div>
 
       <AnimatePresence>
         {open && (
-          <m.div
-            id={menuId}
-            role="menu"
-            aria-label="Investigation Services"
-            initial={{ opacity: 0, y: 10, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.98 }}
-            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute left-1/2 top-full z-50 mt-2 w-[560px] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-2xl border border-border-subtle bg-white p-5 shadow-[0_28px_64px_-20px_rgba(7,23,43,0.32)]"
-          >
-            <div className="mb-3 flex items-center justify-between border-b border-border-subtle pb-3">
+          <div className="absolute left-1/2 top-full z-50 w-[580px] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-3">
+            <m.div
+              id={menuId}
+              role="menu"
+              aria-label="Investigation Services"
+              initial={{ opacity: 0, y: 8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 6, scale: 0.98 }}
+              transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_28px_64px_-18px_rgba(7,23,43,0.38)]"
+            >
+            <div className="flex items-center justify-between gap-4 bg-gradient-to-r from-navy via-[#0D2547] to-[#123466] px-5 py-4 text-white">
               <div>
-                <p className="font-heading text-xs font-bold uppercase tracking-[0.14em] text-royal">
+                <p className="font-heading text-xs font-bold uppercase tracking-[0.15em] text-cyan">
                   Claim Investigation Services
                 </p>
-                <p className="mt-0.5 text-xs text-ink-muted">
+                <p className="mt-0.5 text-xs text-slate-300">
                   Select a practice area to inspect verification scope and methodology.
                 </p>
               </div>
@@ -174,14 +189,14 @@ export function ServicesDropdown({
                 role="menuitem"
                 onClick={() => setOpen(false)}
                 onKeyDown={(e) => handleMenuItemKeyDown(services.length, e)}
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-surface px-3 py-1.5 font-heading text-xs font-semibold text-royal transition hover:bg-royal hover:text-white"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-cyan px-3.5 py-1.5 font-heading text-xs font-bold text-navy transition hover:bg-[#38D6FF]"
               >
                 <span>All 9 Services</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 gap-1.5">
+            <div className="grid grid-cols-2 gap-1.5 p-4">
               {services.map((service, idx) => {
                 const servicePath = `/services/${service.slug}`;
                 const isServiceActive = pathname === servicePath;
@@ -197,18 +212,18 @@ export function ServicesDropdown({
                     onClick={() => setOpen(false)}
                     onKeyDown={(e) => handleMenuItemKeyDown(idx, e)}
                     className={cn(
-                      'flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-medium transition-colors',
+                      'group flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-xs font-medium transition-all duration-150',
                       isServiceActive
-                        ? 'bg-royal/10 font-semibold text-royal'
-                        : 'text-navy hover:bg-surface hover:text-royal'
+                        ? 'border-royal/30 bg-royal/8 font-semibold text-royal shadow-2xs'
+                        : 'border-transparent text-navy hover:border-border-subtle hover:bg-surface hover:text-royal'
                     )}
                   >
                     <span
                       className={cn(
-                        'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border',
+                        'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors',
                         isServiceActive
-                          ? 'border-royal/30 bg-white text-royal'
-                          : 'border-border-subtle bg-surface text-royal'
+                          ? 'border-royal bg-royal text-white'
+                          : 'border-border-subtle bg-surface text-royal group-hover:border-royal/30 group-hover:bg-white'
                       )}
                     >
                       <ServiceIcon iconKey={service.icon} className="h-3.5 w-3.5" />
@@ -218,7 +233,13 @@ export function ServicesDropdown({
                 );
               })}
             </div>
-          </m.div>
+
+            <div className="flex items-center justify-between border-t border-border-subtle bg-surface/80 px-5 py-2.5 text-[11px] font-medium text-ink-muted">
+              <span>Authorised Primary-Source Verification</span>
+              <span className="font-mono text-royal">9 Specialized Practices</span>
+            </div>
+            </m.div>
+          </div>
         )}
       </AnimatePresence>
     </div>

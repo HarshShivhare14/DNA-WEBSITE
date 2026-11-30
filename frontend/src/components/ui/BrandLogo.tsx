@@ -12,10 +12,10 @@ export function BrandLogo({ agencyName, dark = false, className }: BrandLogoProp
       <span
         aria-hidden="true"
         className={cn(
-          'relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border shadow-xs',
+          'relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-all duration-200',
           dark
-            ? 'border-cyan/35 bg-navy-elevated text-cyan'
-            : 'border-royal/20 bg-navy text-white'
+            ? 'border-cyan/40 bg-gradient-to-br from-navy-elevated to-royal/30 text-cyan shadow-[0_6px_18px_-6px_rgba(0,200,255,0.45)]'
+            : 'border-royal/25 bg-gradient-to-br from-navy via-[#0D274C] to-[#133A72] text-white shadow-[0_8px_18px_-8px_rgba(7,23,43,0.55)]'
         )}
       >
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
@@ -27,16 +27,16 @@ export function BrandLogo({ agencyName, dark = false, className }: BrandLogoProp
           <path
             d="M9 12.2L11.1 14.3L15.3 9.9"
             stroke="#00C8FF"
-            strokeWidth="1.9"
+            strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
         </svg>
       </span>
-      <span className="flex min-w-0 flex-col leading-none">
+      <span className="flex min-w-0 flex-col leading-none lg:max-w-[165px] xl:max-w-none">
         <span
           className={cn(
-            'font-heading text-xs font-bold leading-tight tracking-tight sm:text-[13px] xl:text-sm',
+            'font-heading text-xs font-extrabold leading-tight tracking-tight sm:text-[13px] xl:text-sm',
             dark ? 'text-white' : 'text-navy'
           )}
         >
@@ -44,8 +44,8 @@ export function BrandLogo({ agencyName, dark = false, className }: BrandLogoProp
         </span>
         <span
           className={cn(
-            'mt-0.5 text-[9.5px] font-medium uppercase tracking-[0.14em] sm:text-[10px]',
-            dark ? 'text-slate-400' : 'text-ink-muted'
+            'mt-0.5 font-heading text-[9.5px] font-semibold uppercase tracking-[0.15em] sm:text-[10px]',
+            dark ? 'text-cyan' : 'text-royal'
           )}
         >
           Independent Claim Verification

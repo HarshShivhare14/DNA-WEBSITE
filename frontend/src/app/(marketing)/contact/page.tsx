@@ -41,6 +41,28 @@ export default function ContactPage() {
   }));
   const faqJsonLd = buildFaqJsonLd(faqs);
 
+  const contactAside = (
+    <div className="rounded-2xl border border-white/15 bg-navy-elevated/90 p-6 text-white shadow-[0_24px_50px_-20px_rgba(0,0,0,0.6)] backdrop-blur-md">
+      <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+        <span className="font-heading text-xs font-bold uppercase tracking-[0.14em] text-cyan">
+          Intake Readiness Checklist
+        </span>
+        <Lock className="h-4 w-4 text-cyan" />
+      </div>
+      <ul className="mt-4 space-y-2.5 text-xs text-slate-200">
+        {[
+          'Specify claim line & required verification discipline',
+          'Mention target city or regional jurisdiction',
+          'Omit sensitive patient / claimant PII at initial scoping',
+        ].map((step) => (
+          <li key={step} className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5">
+            {step}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+
   return (
     <>
       <script
@@ -55,6 +77,7 @@ export default function ContactPage() {
         eyebrowIcon={<Lock className="h-3.5 w-3.5" />}
         title={hero.headline}
         description={hero.subtitle}
+        aside={contactAside}
       />
 
       {/* 2. Contact Introduction, Company Details & Business Enquiry Form */}

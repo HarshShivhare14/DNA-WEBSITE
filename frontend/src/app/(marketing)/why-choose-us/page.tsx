@@ -28,6 +28,28 @@ export const metadata: Metadata = {
 };
 
 export default function WhyChooseUsPage() {
+  const whyAside = (
+    <div className="rounded-2xl border border-white/15 bg-navy-elevated/90 p-6 text-white shadow-[0_24px_50px_-20px_rgba(0,0,0,0.6)] backdrop-blur-md">
+      <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+        <span className="font-heading text-xs font-bold uppercase tracking-[0.14em] text-cyan">
+          Core Practice Pillars
+        </span>
+        <ShieldCheck className="h-4 w-4 text-cyan" />
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs">
+        {whyChooseUsPillars.map((pillar, index) => (
+          <div
+            key={pillar.id}
+            className="rounded-xl border border-white/10 bg-white/5 px-3 py-2.5"
+          >
+            <span className="font-mono text-[10px] text-cyan">0{index + 1}</span>
+            <p className="mt-0.5 font-heading font-semibold text-white">{pillar.title}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
   return (
     <>
       <PageHero
@@ -42,6 +64,7 @@ export default function WhyChooseUsPage() {
           href: '/investigation-process',
           variant: 'outline-light',
         }}
+        aside={whyAside}
       />
 
       <Section tone="white" spacing="default">

@@ -40,7 +40,7 @@ export function LegalDocumentView({
         description={summary}
         size="narrow"
       >
-        <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-xs text-slate-300">
+        <span className="rounded-full border border-royal/20 bg-white/85 px-3 py-1 font-mono text-xs text-navy shadow-2xs backdrop-blur-sm">
           {effectiveDate}
         </span>
       </PageHero>

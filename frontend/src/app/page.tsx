@@ -9,6 +9,7 @@ import {
   HomeWorkingApproachSection,
   WhyChooseUsSection,
 } from '@/components/sections/home';
+import { InsurerPortfolioSection } from '@/components/sections/industries/InsurerPortfolioSection';
 import { CtaSection } from '@/components/ui';
 import { homepageFaqs } from '@/data/homepageContent';
 import { publicEnv } from '@/lib/env';
@@ -60,6 +61,8 @@ export default function HomePage() {
       <HomeProcessOverviewSection />
       {/* 7. Industries We Serve */}
       <HomeIndustriesPreviewSection />
+      {/* 7b. Insurers & TPAs Whose Claims We Investigate */}
+      <InsurerPortfolioSection tone="navy" compactHeader />
       {/* 8. Professional Working Approach */}
       <HomeWorkingApproachSection />
       {/* 9. FAQ */}

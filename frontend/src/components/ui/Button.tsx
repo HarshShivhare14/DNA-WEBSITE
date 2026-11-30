@@ -11,9 +11,15 @@ type ButtonVariant =
   | 'ghost';
 
 type ButtonSize = 'sm' | 'md' | 'lg';
+type ButtonShape = 'default' | 'pill';
 
 const baseClasses =
-  'group inline-flex items-center justify-center gap-2.5 rounded-[var(--radius-control)] font-heading font-semibold tracking-[-0.01em] transition-all duration-250 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan disabled:pointer-events-none disabled:opacity-55 cursor-pointer';
+  'group inline-flex items-center justify-center gap-2.5 font-heading font-semibold tracking-[-0.01em] transition-all duration-250 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan disabled:pointer-events-none disabled:opacity-55 cursor-pointer';
+
+const shapeClasses: Record<ButtonShape, string> = {
+  default: 'rounded-[var(--radius-control)]',
+  pill: 'rounded-full',
+};
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
@@ -38,19 +44,21 @@ const sizeClasses: Record<ButtonSize, string> = {
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
+  shape?: ButtonShape;
   children: ReactNode;
 }
 
 export function Button({
   variant = 'primary',
   size = 'md',
+  shape = 'default',
   className,
   children,
   ...props
 }: ButtonProps) {
   return (
     <button
-      className={cn(baseClasses, variantClasses[variant], sizeClasses[size], className)}
+      className={cn(baseClasses, shapeClasses[shape], variantClasses[variant], sizeClasses[size], className)}
       {...props}
     >
       {children}
@@ -62,6 +70,7 @@ interface ButtonLinkProps {
   href: string;
   variant?: ButtonVariant;
   size?: ButtonSize;
+  shape?: ButtonShape;
   children: ReactNode;
   className?: string;
 }
@@ -70,13 +79,14 @@ export function ButtonLink({
   href,
   variant = 'primary',
   size = 'md',
+  shape = 'default',
   children,
   className,
 }: ButtonLinkProps) {
   return (
     <Link
       href={href}
-      className={cn(baseClasses, variantClasses[variant], sizeClasses[size], className)}
+      className={cn(baseClasses, shapeClasses[shape], variantClasses[variant], sizeClasses[size], className)}
     >
       {children}
     </Link>

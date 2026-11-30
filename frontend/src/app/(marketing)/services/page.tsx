@@ -61,6 +61,29 @@ export default function ServicesPage() {
   const { approach } = aboutProfileContent;
   const faqJsonLd = buildFaqJsonLd(servicesOverviewFaqs);
 
+  const servicesAside = (
+    <div className="rounded-2xl border border-white/15 bg-navy-elevated/90 p-6 text-white shadow-[0_24px_50px_-20px_rgba(0,0,0,0.6)] backdrop-blur-md">
+      <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+        <span className="font-heading text-xs font-bold uppercase tracking-[0.14em] text-cyan">
+          Practice Architecture
+        </span>
+        <ShieldCheck className="h-4 w-4 text-cyan" />
+      </div>
+      <div className="mt-4 space-y-3 text-xs">
+        {[
+          { group: 'Health & Life Claims', detail: 'Medical, Hospital & Death Claim Verification' },
+          { group: 'Motor & Field Lines', detail: 'Motor, Accident Spot & General Field Inquiries' },
+          { group: 'Verification & Records', detail: 'Address, Employment & Document Checks' },
+        ].map((item) => (
+          <div key={item.group} className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5">
+            <p className="font-heading font-semibold text-white">{item.group}</p>
+            <p className="mt-0.5 text-slate-300">{item.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
   return (
     <>
       <script
@@ -81,6 +104,7 @@ export default function ServicesPage() {
           href: '/investigation-process',
           variant: 'outline-light',
         }}
+        aside={servicesAside}
       />
 
       {/* 2. Nine Premium Service Cards (Overview + Learn More Links) */}

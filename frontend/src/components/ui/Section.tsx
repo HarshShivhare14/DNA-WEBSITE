@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
-type SectionTone = 'white' | 'light' | 'navy' | 'navy-mesh';
+type SectionTone = 'white' | 'light' | 'navy' | 'navy-mesh' | 'pearl-wave';
 type SectionSpacing = 'none' | 'compact' | 'default' | 'spacious';
 
 interface SectionProps {
@@ -18,6 +18,7 @@ const toneClasses: Record<SectionTone, string> = {
   light: 'bg-surface text-ink',
   navy: 'bg-navy text-white',
   'navy-mesh': 'bg-navy-mesh text-white',
+  'pearl-wave': 'bg-pearl-wave text-navy',
 };
 
 const spacingClasses: Record<SectionSpacing, string> = {

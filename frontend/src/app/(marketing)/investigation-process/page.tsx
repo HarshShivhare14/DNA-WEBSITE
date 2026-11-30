@@ -63,6 +63,25 @@ const phases = [
 export default function InvestigationProcessPage() {
   const faqJsonLd = buildFaqJsonLd(processFaqs);
 
+  const processAside = (
+    <div className="rounded-2xl border border-white/15 bg-navy-elevated/90 p-6 text-white shadow-[0_24px_50px_-20px_rgba(0,0,0,0.6)] backdrop-blur-md">
+      <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+        <span className="font-heading text-xs font-bold uppercase tracking-[0.14em] text-cyan">
+          Workflow Summary
+        </span>
+        <ClipboardCheck className="h-4 w-4 text-cyan" />
+      </div>
+      <div className="mt-4 space-y-3 text-xs">
+        {phases.map((p) => (
+          <div key={p.phase} className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5">
+            <p className="font-mono text-[11px] font-semibold text-cyan">{p.phase}</p>
+            <p className="mt-0.5 font-heading font-semibold text-white">{p.title}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
   return (
     <>
       <script
@@ -78,6 +97,7 @@ export default function InvestigationProcessPage() {
         description="From enquiry receipt and authorisation review to lawful field verification and objective report delivery, every assignment follows a disciplined operational sequence."
         primaryAction={{ label: 'Submit an Enquiry', href: '/contact', variant: 'accent' }}
         secondaryAction={{ label: 'Explore Services', href: '/services', variant: 'outline-light' }}
+        aside={processAside}
       />
 
       <Section tone="light" spacing="compact">

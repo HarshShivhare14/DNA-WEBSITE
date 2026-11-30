@@ -8,7 +8,7 @@ import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 
 import type { Metadata } from 'next';
-import { MotionProvider } from '@/components/animations/MotionProvider';
+import { MotionProvider, MotionRootProvider } from '@/components/animations/MotionProvider';
 import { Footer } from '@/components/footer';
 import { Header } from '@/components/layout/Header';
 import { publicEnv } from '@/lib/env';
@@ -53,11 +53,13 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
-        <Header />
-        <main id="main-content" className="flex-1">
-          <MotionProvider>{children}</MotionProvider>
-        </main>
-        <Footer />
+        <MotionRootProvider>
+          <Header />
+          <main id="main-content" className="flex-1">
+            <MotionProvider>{children}</MotionProvider>
+          </main>
+          <Footer />
+        </MotionRootProvider>
       </body>
     </html>
   );

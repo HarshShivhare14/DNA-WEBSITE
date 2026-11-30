@@ -37,6 +37,87 @@ export interface ProcessFaqItem {
   answer: string;
 }
 
+export interface InvestigatedCompanyItem {
+  id: string;
+  name: string;
+  shortCode: string;
+  sector: 'TPA / Health Claims' | 'General Insurance' | 'Health Insurance' | 'Life Insurance';
+  scopeNote: string;
+}
+
+export const investigatedCompanies: InvestigatedCompanyItem[] = [
+  {
+    id: 'vidal',
+    name: 'Vidal Health TPA',
+    shortCode: 'VH',
+    sector: 'TPA / Health Claims',
+    scopeNote: 'Authorised IPD/OPD, hospital infrastructure & cashless bill verification',
+  },
+  {
+    id: 'tata-aig',
+    name: 'TATA AIG Insurance',
+    shortCode: 'TA',
+    sector: 'General Insurance',
+    scopeNote: 'Motor OD/TP, accident scene, medical & field claim verification',
+  },
+  {
+    id: 'star-health',
+    name: 'Star Health Insurance',
+    shortCode: 'SH',
+    sector: 'Health Insurance',
+    scopeNote: 'Hospital existence, clinical record & billing corroboration',
+  },
+  {
+    id: 'sbi-general',
+    name: 'SBI General Insurance',
+    shortCode: 'SB',
+    sector: 'General Insurance',
+    scopeNote: 'Motor, personal accident, health & document authenticity checks',
+  },
+  {
+    id: 'magma-general',
+    name: 'Magma General Insurance Limited',
+    shortCode: 'MG',
+    sector: 'General Insurance',
+    scopeNote: 'Vehicle damage correlation, driver & spot verification inquiries',
+  },
+  {
+    id: 'kotak-life',
+    name: 'Kotak Life Insurance',
+    shortCode: 'KL',
+    sector: 'Life Insurance',
+    scopeNote: 'Sensitive death claim, municipal record & nominee fact-finding',
+  },
+  {
+    id: 'indusind-general',
+    name: 'IndusInd General Insurance Company Limited',
+    shortCode: 'IG',
+    sector: 'General Insurance',
+    scopeNote: 'Motor, health, address & primary-source field investigations',
+  },
+  {
+    id: 'iffco-tokio',
+    name: 'IFFCO-TOKIO General Insurance Company Limited',
+    shortCode: 'IT',
+    sector: 'General Insurance',
+    scopeNote: 'Accident corridor canvassing, hospital & policy claim verification',
+  },
+  {
+    id: 'chola-ms',
+    name: 'Chola MS GIC',
+    shortCode: 'CM',
+    sector: 'General Insurance',
+    scopeNote: 'Motor claim verification, witness statements & hospital checks',
+  },
+  {
+    id: 'care-health',
+    name: 'Care Health Insurance',
+    shortCode: 'CH',
+    sector: 'Health Insurance',
+    scopeNote: 'Medical claim corroboration, hospital audits & document verification',
+  },
+];
+
 export const investigationTimelineSteps: ProcessTimelineStep[] = [
   {
     step: '01',

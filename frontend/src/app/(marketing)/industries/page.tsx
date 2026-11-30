@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
-import { Building2 } from 'lucide-react';
+import { Building2, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { IndustriesShowcaseGrid } from '@/components/sections/industries/IndustriesShowcaseGrid';
 import { IndustryRequirementsSection } from '@/components/sections/industries/IndustryRequirementsSection';
+import { InsurerPortfolioSection } from '@/components/sections/industries/InsurerPortfolioSection';
 import {
   Container,
   CtaSection,
@@ -9,7 +10,7 @@ import {
   Section,
   SectionHeader,
 } from '@/components/ui';
-import { industriesWeServe } from '@/data/processIndustriesWhyData';
+import { industriesWeServe, investigatedCompanies } from '@/data/processIndustriesWhyData';
 import { publicEnv } from '@/lib/env';
 
 export const metadata: Metadata = {
@@ -29,6 +30,41 @@ export const metadata: Metadata = {
 };
 
 export default function IndustriesPage() {
+  const heroAside = (
+    <div className="rounded-2xl border border-white/15 bg-navy-elevated/90 p-6 text-white shadow-[0_24px_50px_-20px_rgba(0,0,0,0.6)] backdrop-blur-md">
+      <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+        <span className="font-heading text-xs font-bold uppercase tracking-[0.14em] text-cyan">
+          Active Sector Coverage
+        </span>
+        <ShieldCheck className="h-4 w-4 text-cyan" />
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-3">
+        <div className="rounded-xl border border-white/10 bg-white/5 p-3.5">
+          <p className="font-heading text-2xl font-extrabold text-white">
+            {investigatedCompanies.length}
+          </p>
+          <p className="mt-0.5 text-xs text-slate-300">Insurer &amp; TPA Portfolios</p>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-white/5 p-3.5">
+          <p className="font-heading text-2xl font-extrabold text-white">
+            {industriesWeServe.length}
+          </p>
+          <p className="mt-0.5 text-xs text-slate-300">Authorised Sectors</p>
+        </div>
+      </div>
+      <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs text-slate-300">
+        <li className="flex items-center gap-2">
+          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-cyan" />
+          <span>Health, General, Life &amp; TPA Claims Disciplines</span>
+        </li>
+        <li className="flex items-center gap-2">
+          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-cyan" />
+          <span>Multi-City Field &amp; Institutional Verification</span>
+        </li>
+      </ul>
+    </div>
+  );
+
   return (
     <>
       <PageHero
@@ -43,7 +79,10 @@ export default function IndustriesPage() {
           variant: 'accent',
         }}
         secondaryAction={{ label: 'Explore Services', href: '/services', variant: 'outline-light' }}
+        aside={heroAside}
       />
+
+      <InsurerPortfolioSection tone="white" />
 
       <Section tone="light" spacing="default">
         <Container>
