@@ -1,9 +1,0 @@
-export { AccidentInvestigationContent } from './AccidentInvestigationPage';
-export { AddressVerificationContent } from './AddressVerificationPage';
-export { DeathClaimInvestigationContent } from './DeathClaimPage';
-export { DocumentVerificationContent } from './DocumentVerificationPage';
-export { EmploymentVerificationContent } from './EmploymentVerificationPage';
-export { FieldInvestigationContent } from './FieldInvestigationPage';
-export { HospitalVerificationContent } from './HospitalVerificationPage';
-export { MedicalClaimInvestigationContent } from './MedicalClaimPage';
-export { MotorClaimInvestigationContent } from './MotorClaimPage';

@@ -1,19 +1,9 @@
-import '@fontsource/manrope/500.css';
-import '@fontsource/manrope/600.css';
-import '@fontsource/manrope/700.css';
-import '@fontsource/manrope/800.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/inter/700.css';
-
-import type { Metadata } from 'next';
-import { MotionProvider, MotionRootProvider } from '@/components/animations/MotionProvider';
-import { Footer } from '@/components/footer';
-import { Header } from '@/components/layout/Header';
-import { publicEnv } from '@/lib/env';
-import { buildOrganizationJsonLd } from '@/lib/seo';
-import './globals.css';
+import type { Metadata } from "next";
+import "./globals.css";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { AppLayoutWrapper } from "@/components/layout/AppLayoutWrapper";
+import { publicEnv } from "@/lib/env";
+import { buildOrganizationJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicEnv.siteUrl),
@@ -22,30 +12,37 @@ export const metadata: Metadata = {
     template: `%s | ${publicEnv.agencyName}`,
   },
   description:
-    'Independent insurance claim investigation and verification agency delivering medical, hospital, motor, death, and field verification services.',
+    "Independent insurance claim investigation and verification agency delivering medical, hospital, motor, death, and field verification services.",
   robots: {
     index: true,
     follow: true,
   },
   openGraph: {
     siteName: publicEnv.agencyName,
-    type: 'website',
-    locale: 'en_US',
+    type: "website",
+    locale: "en_US",
   },
   twitter: {
-    card: 'summary_large_image',
+    card: "summary_large_image",
+  },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   const orgJsonLd = buildOrganizationJsonLd();
 
   return (
-    <html lang="en" data-scroll-behavior="smooth" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-white text-ink">
+    <html lang="en" className="font-sans antialiased" suppressHydrationWarning>
+      <body className="flex flex-col min-h-screen" suppressHydrationWarning>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:font-heading focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#0B1D3A] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
         >
           Skip to main content
         </a>
@@ -53,13 +50,19 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
-        <MotionRootProvider>
-          <Header />
-          <main id="main-content" className="flex-1">
-            <MotionProvider>{children}</MotionProvider>
-          </main>
-          <Footer />
-        </MotionRootProvider>
+        <SmoothScroll>
+          {/* Ambient Atmospheric Glow Elements */}
+          <div
+            aria-hidden="true"
+            className="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none -z-10"
+          >
+            <div className="absolute top-[-18%] left-[-8%] w-[520px] h-[520px] rounded-full bg-[#5B7CF0]/8 blur-[110px]" />
+            <div className="absolute top-[12%] right-[-6%] w-[600px] h-[600px] rounded-full border-[1.5px] border-[#2FE0D0]/20 blur-[1px]" />
+            <div className="absolute top-[34%] right-[8%] w-[460px] h-[400px] rounded-[80px] bg-[#2FE0D0]/7 blur-[80px] rotate-12" />
+          </div>
+
+          <AppLayoutWrapper>{children}</AppLayoutWrapper>
+        </SmoothScroll>
       </body>
     </html>
   );

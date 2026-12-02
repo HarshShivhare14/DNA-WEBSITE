@@ -1,5 +1,5 @@
-import { redirect } from 'next/navigation';
+import { permanentRedirect } from "next/navigation";
 
-export default function LegacyProcessRedirect() {
-  redirect('/investigation-process');
+export default function LegacyProcessRedirectPage() {
+  permanentRedirect("/investigation-process");
 }

@@ -1,39 +1,37 @@
-import type { MetadataRoute } from 'next';
-import { getAllServices } from '@/data/servicesData';
-import { publicEnv } from '@/lib/env';
+import type { MetadataRoute } from "next";
+import { getAllServices } from "@/data/dna/servicesData";
+import { publicEnv } from "@/lib/env";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = publicEnv.siteUrl.replace(/\/+$/, '');
+  const baseUrl = publicEnv.siteUrl.replace(/\/+$/, "");
+  const now = new Date();
+
   const staticRoutes = [
-    '',
-    '/about',
-    '/services',
-    '/investigation-process',
-    '/industries',
-    '/why-choose-us',
-    '/contact',
-    '/privacy-policy',
-    '/terms-and-conditions',
+    { path: "", priority: 1.0, changeFrequency: "weekly" as const },
+    { path: "/about", priority: 0.9, changeFrequency: "monthly" as const },
+    { path: "/services", priority: 0.95, changeFrequency: "weekly" as const },
+    { path: "/investigation-process", priority: 0.85, changeFrequency: "monthly" as const },
+    { path: "/industries", priority: 0.85, changeFrequency: "monthly" as const },
+    { path: "/why-choose-us", priority: 0.8, changeFrequency: "monthly" as const },
+    { path: "/contact", priority: 0.9, changeFrequency: "monthly" as const },
+    { path: "/privacy-policy", priority: 0.4, changeFrequency: "yearly" as const },
+    { path: "/terms-and-conditions", priority: 0.4, changeFrequency: "yearly" as const },
   ];
 
-  const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    changeFrequency: route === '' ? 'weekly' : 'monthly',
-    priority:
-      route === ''
-        ? 1
-        : route === '/services' || route === '/contact'
-          ? 0.9
-          : route === '/privacy-policy' || route === '/terms-and-conditions'
-            ? 0.5
-            : 0.8,
-  }));
-
-  const serviceEntries: MetadataRoute.Sitemap = getAllServices().map((service) => ({
+  const serviceRoutes = getAllServices().map((service) => ({
     url: `${baseUrl}/services/${service.slug}`,
-    changeFrequency: 'monthly',
+    lastModified: now,
+    changeFrequency: "monthly" as const,
     priority: 0.85,
   }));
 
-  return [...staticEntries, ...serviceEntries];
+  return [
+    ...staticRoutes.map((route) => ({
+      url: `${baseUrl}${route.path}`,
+      lastModified: now,
+      changeFrequency: route.changeFrequency,
+      priority: route.priority,
+    })),
+    ...serviceRoutes,
+  ];
 }

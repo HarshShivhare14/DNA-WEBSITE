@@ -12,6 +12,7 @@
 
 # testing
 /coverage
+secure-itsoftla360-frontend-env
 
 # next.js
 /.next/

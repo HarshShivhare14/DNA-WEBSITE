@@ -1,4 +1,10 @@
 {
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp",
+      "unrs-resolver"
+    ]
+  },
   "name": "frontend",
   "version": "0.1.0",
   "private": true,
@@ -10,26 +16,36 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@fontsource/inter": "^5.3.0",
-    "@fontsource/manrope": "^5.3.0",
-    "@hookform/resolvers": "^7.0.9",
-    "framer-motion": "^14.14.0",
+    "@next/third-parties": "^16.4.5",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.6.1",
+    "@tanstack/react-query": "^5.102.6",
+    "@tanstack/react-query-devtools": "^5.102.6",
+    "@wrksz/themes": "^1.1.0",
+    "clsx": "^2.1.1",
+    "dotenv": "^17.4.2",
+    "framer-motion": "^12.42.2",
     "gsap": "^3.15.1",
-    "lucide-react": "^1.83.0",
-    "next": "16.4.6",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "react-hook-form": "^7.92.0",
-    "zod": "^4.6.7"
+    "lenis": "^1.3.26",
+    "lucide-react": "^1.27.0",
+    "next": "16.2.12",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-icons": "^5.7.0",
+    "swiper": "^14.3.0",
+    "tailwind-merge": "^3.6.0",
+    "three": "^0.185.1",
+    "zod": "^4.6.5"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
+    "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.185.1",
     "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "tailwindcss": "4.3.3",
+    "eslint-config-next": "16.2.12",
+    "tailwindcss": "^4",
     "typescript": "^5"
   }
 }
