@@ -46,9 +46,9 @@ export function DnaPageHero({
       <div className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         <div className={aside ? "grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center" : "max-w-3xl"}>
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+            initial={shouldReduceMotion ? false : { opacity: 0.85, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: DIGI_EASE }}
+            transition={{ duration: 0.24, ease: DIGI_EASE }}
             className={aside ? "lg:col-span-7 space-y-5" : "space-y-5"}
           >
             <DnaBreadcrumb items={breadcrumbs} />
@@ -99,9 +99,9 @@ export function DnaPageHero({
 
           {aside && (
             <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              initial={shouldReduceMotion ? false : { opacity: 0.85, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.15, ease: DIGI_EASE }}
+              transition={{ duration: 0.28, delay: 0.04, ease: DIGI_EASE }}
               className="lg:col-span-5"
             >
               {aside}

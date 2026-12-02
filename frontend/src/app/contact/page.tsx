@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Clock3, Lock, Mail, MapPin, Phone, ShieldAlert } from "lucide-react";
-import { DnaPageHero } from "@/components/dna/DnaPageHero";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, Clock3, Mail, MapPin, Phone, ShieldAlert, ShieldCheck } from "lucide-react";
+import { DnaContactHero } from "@/components/dna/DnaContactHero";
 import { DnaContactForm } from "@/components/dna/DnaContactForm";
 import { DnaFaqAccordion } from "@/components/dna/DnaFaqAccordion";
 import CityLandscapeSection from "@/components/CityLandscapeSection";
@@ -47,17 +48,18 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      {/* 1. Contact Hero */}
-      <DnaPageHero
-        breadcrumbs={[{ label: "Contact Us" }]}
+      {/* 1. Reference-Style Contact Video Hero + 3 Frosted Floating Cards */}
+      <DnaContactHero
         eyebrow={contactPageContent.hero.eyebrow}
-        eyebrowIcon={<Lock className="h-3.5 w-3.5" />}
-        title={contactPageContent.hero.headline}
-        description={contactPageContent.hero.subtitle}
+        headline={contactPageContent.hero.headline}
+        subtitle={contactPageContent.hero.subtitle}
       />
 
-      {/* 2. Intake Form & Contact Channels */}
-      <section className="py-16 md:py-24 px-5 sm:px-8 lg:px-12 bg-white">
+      {/* 2. Confidential Intake Form & Authorised Channel Guidance */}
+      <section
+        id="send-us-message"
+        className="scroll-mt-28 py-16 md:py-24 px-5 sm:px-8 lg:px-12 bg-white border-t border-[#E6EEF9]"
+      >
         <div className="max-w-[1280px] mx-auto grid gap-10 lg:grid-cols-12 items-start">
           {/* Left Column: Intake Guidance & Placeholder Details */}
           <div className="lg:col-span-5 space-y-6">
@@ -65,27 +67,27 @@ export default function ContactPage() {
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#5B7CF0] mb-2">
                 {contactPageContent.introduction.eyebrow}
               </p>
-              <h2 className="text-2xl md:text-3xl font-medium text-[#0B1D3A] leading-tight">
+              <h2 className="font-editorial-serif font-serif text-3xl md:text-4xl font-bold text-[#0B1D3A] leading-tight">
                 {contactPageContent.introduction.title}
               </h2>
-              <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
                 {contactPageContent.introduction.description}
               </p>
             </div>
 
-            <div className="rounded-[1.75rem] border border-amber-200 bg-amber-50/70 p-6 space-y-2">
+            <div className="rounded-[1.75rem] border border-amber-200 bg-amber-50/75 p-6 space-y-2">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800">
                 <ShieldAlert className="h-4 w-4 shrink-0" />
                 <span>{contactPageContent.dataMinimizationNotice.title}</span>
               </div>
-              <p className="text-xs text-amber-900/90 leading-relaxed">
+              <p className="text-xs sm:text-sm text-amber-900/90 leading-relaxed">
                 {contactPageContent.dataMinimizationNotice.body}
               </p>
             </div>
 
             <div className="rounded-[2rem] border border-[#DCE6F5] bg-[#F8FBFF] p-7 space-y-5">
               <div>
-                <h3 className="text-lg font-medium text-[#0B1D3A]">
+                <h3 className="text-lg font-bold text-[#0B1D3A]">
                   {contactPageContent.details.heading}
                 </h3>
                 <p className="mt-1 text-xs text-slate-500">
@@ -93,7 +95,7 @@ export default function ContactPage() {
                 </p>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-3.5">
                 {contactPageContent.details.items.map((item, idx) => {
                   const Icon = detailIcons[idx % detailIcons.length];
                   return (
@@ -115,6 +117,30 @@ export default function ContactPage() {
                   );
                 })}
               </div>
+
+              <div className="rounded-xl border border-[#CBDDF5] bg-white p-4 space-y-2">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B1D3A]">
+                  <ShieldCheck className="h-4 w-4 text-[#2563EB]" />
+                  <span>Before Sending an Assignment</span>
+                </div>
+                <ul className="space-y-1.5 text-xs text-slate-600">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
+                    <span>Unique reference ID generated automatically</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
+                    <span>Conflict-of-interest check prior to file review</span>
+                  </li>
+                </ul>
+                <Link
+                  href="/privacy-policy"
+                  className="inline-flex items-center gap-1.5 pt-1 text-xs font-bold text-[#2563EB] hover:text-[#0B1D3A]"
+                >
+                  <span>Read Data Governance Policy</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
             </div>
           </div>
 
@@ -132,7 +158,7 @@ export default function ContactPage() {
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#5B7CF0] mb-2">
               Intake Questions
             </p>
-            <h2 className="text-3xl md:text-4xl font-medium text-[#0B1D3A]">
+            <h2 className="font-editorial-serif font-serif text-3xl md:text-4xl font-bold text-[#0B1D3A]">
               How Confidential Enquiries Are Handled
             </h2>
           </div>

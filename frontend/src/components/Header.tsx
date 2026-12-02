@@ -2,25 +2,28 @@
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { getAllServices } from "@/data/dna/servicesData";
 import { publicEnv } from "@/lib/env";
 import { cn } from "@/lib/cn";
 import { ServiceIcon } from "@/components/dna/ServiceIcon";
+import { DnaBrandLogo } from "@/components/dna/DnaBrandLogo";
 
 const NAV_LINKS = [
   { name: "HOME", href: "/" },
-  { name: "ABOUT US", href: "/about" },
+  { name: "ABOUT", href: "/about" },
   { name: "SERVICES", href: "/services", hasDropdown: true },
-  { name: "INVESTIGATION PROCESS", href: "/investigation-process" },
+  { name: "PROCESS", href: "/investigation-process" },
   { name: "INDUSTRIES", href: "/industries" },
   { name: "CONTACT US", href: "/contact" },
 ];
 
 export default function Header() {
   const pathname = usePathname() || "/";
+  const router = useRouter();
+  const hasPrefetchedServicesRef = useRef(false);
   const [scrolled, setScrolled] = useState(false);
   const [openOnPath, setOpenOnPath] = useState<string | null>(null);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -100,6 +103,13 @@ export default function Header() {
     if (closeTimeoutRef.current !== null) {
       window.clearTimeout(closeTimeoutRef.current);
       closeTimeoutRef.current = null;
+    }
+    if (!hasPrefetchedServicesRef.current) {
+      hasPrefetchedServicesRef.current = true;
+      router.prefetch("/services");
+      services.forEach((service) => {
+        router.prefetch(`/services/${service.slug}`);
+      });
     }
     setServicesOpen(true);
   }

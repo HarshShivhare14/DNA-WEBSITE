@@ -42,9 +42,9 @@ export function DnaServiceDetailView({
         <div className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+              initial={shouldReduceMotion ? false : { opacity: 0.85, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, ease: DIGI_EASE }}
+              transition={{ duration: 0.24, ease: DIGI_EASE }}
               className="space-y-6 lg:col-span-7"
             >
               <DnaBreadcrumb
@@ -95,9 +95,9 @@ export function DnaServiceDetailView({
             </motion.div>
 
             <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97, y: 18 }}
+              initial={shouldReduceMotion ? false : { opacity: 0.85, scale: 0.98, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.12, ease: DIGI_EASE }}
+              transition={{ duration: 0.28, delay: 0.04, ease: DIGI_EASE }}
               className="lg:col-span-5"
             >
               <div className="relative overflow-hidden rounded-3xl border-4 border-white bg-white shadow-[0_25px_60px_rgba(11,29,58,0.14)]">
