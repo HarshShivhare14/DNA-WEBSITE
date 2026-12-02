@@ -35,7 +35,10 @@ export default function HeroVideoBackground({
   }, [shouldReduceMotion]);
 
   return (
-    <div className={className} aria-hidden="true">
+    <div
+      className={`${className} bg-gradient-to-br from-[#DAE6FF] via-[#F2F6FF] to-[#FFF4EC]`}
+      aria-hidden="true"
+    >
       <video
         ref={videoRef}
         autoPlay

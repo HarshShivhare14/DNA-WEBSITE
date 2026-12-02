@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Building2, CheckCircle2, ShieldCheck } from "lucide-react";
 import { DnaPageHero } from "@/components/dna/DnaPageHero";
+import DnaVerticalsShowcaseSection from "@/components/dna/DnaVerticalsShowcaseSection";
 import { InsurerPortfolioSection } from "@/components/dna/InsurerPortfolioSection";
 import { RevealHeading } from "@/components/common/RevealAnimation";
 import CityLandscapeSection from "@/components/CityLandscapeSection";
@@ -50,7 +51,10 @@ export default function IndustriesPage() {
         secondaryAction={{ label: "View All 9 Services", href: "/services" }}
       />
 
-      {/* 2. All 10 Active Empanelled Companies */}
+      {/* 2. Interactive Expanding Verticals Showcase */}
+      <DnaVerticalsShowcaseSection />
+
+      {/* 3. All 10 Active Empanelled Companies */}
       <InsurerPortfolioSection variant="light" showIndustriesLink={false} />
 
       {/* 3. Five Institutional Sectors */}

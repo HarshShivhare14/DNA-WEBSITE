@@ -27,7 +27,7 @@ export default function Header() {
   const [mobileServicesExpanded, setMobileServicesExpanded] = useState(
     pathname.startsWith("/services")
   );
-  const [optimisticHref, setOptimisticHref] = useState<string | null>(null);
+  const [navTransition, setNavTransition] = useState<{ from: string; to: string } | null>(null);
 
   const mobileMenuOpen = openOnPath === pathname;
   const dropdownWrapperRef = useRef<HTMLDivElement>(null);
@@ -36,6 +36,26 @@ export default function Header() {
   const closeTimeoutRef = useRef<number | null>(null);
   const dropdownId = useId();
   const services = getAllServices();
+
+  const beginNav = (href: string) => {
+    setNavTransition(href === pathname ? null : { from: pathname, to: href });
+  };
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenOnPath(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -122,7 +142,8 @@ export default function Header() {
     }
   }
 
-  const currentPath = optimisticHref || pathname;
+  const currentPath =
+    navTransition && navTransition.from === pathname ? navTransition.to : pathname;
   const isLinkActive = (href: string) => {
     if (href === "/") return currentPath === "/";
     return currentPath === href || currentPath.startsWith(`${href}/`);
@@ -134,27 +155,27 @@ export default function Header() {
       <header className="fixed top-3 sm:top-5 inset-x-0 z-50 flex justify-center px-3 sm:px-6 pointer-events-none transition-all duration-300">
         <div
           className={cn(
-            "pointer-events-auto w-full max-w-[1180px] rounded-full border bg-white/95 backdrop-blur-md px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 transition-all duration-300",
+            "pointer-events-auto w-full max-w-[1280px] rounded-full border bg-white/95 backdrop-blur-md px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 transition-all duration-300",
             scrolled
               ? "shadow-[0_10px_35px_rgba(11,29,58,0.12)] border-black/[0.12]"
               : "shadow-[0_6px_24px_rgba(11,29,58,0.06)] border-black/[0.08]"
           )}
         >
-          {/* Brand Logo */}
+          {/* Brand Logo (Single-line agency name only) */}
           <Link
             href="/"
             onClick={() => {
-              setOptimisticHref("/");
+              beginNav("/");
               setServicesOpen(false);
               setOpenOnPath(null);
             }}
-            className="flex items-center gap-2.5 group min-w-0 shrink focus-visible:outline-none"
+            className="flex items-center gap-2.5 group min-w-0 shrink-0 max-w-[calc(100%-3rem)] min-[1140px]:max-w-none focus-visible:outline-none"
           >
             <span
               aria-hidden="true"
-              className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-[#0B1D3A] text-white border border-[#5B7CF0]/30 shadow-xs transition-transform duration-200 group-hover:scale-105"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#0B1D3A] text-white border border-[#5B7CF0]/30 shadow-xs transition-transform duration-200 group-hover:scale-105"
             >
-              <svg viewBox="0 0 24 24" className="h-4 w-4 sm:h-5 sm:w-5" fill="none">
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none">
                 <path
                   d="M12 2.5L19.5 6V12.2C19.5 16.9 16.3 20.6 12 21.8C7.7 20.6 4.5 16.9 4.5 12.2V6L12 2.5Z"
                   stroke="currentColor"
@@ -169,18 +190,16 @@ export default function Header() {
                 />
               </svg>
             </span>
-            <span className="flex flex-col leading-none min-w-0 lg:max-w-[155px] xl:max-w-none">
-              <span className="font-black text-xs sm:text-[13px] xl:text-sm tracking-tight text-[#0B1D3A] leading-tight truncate sm:whitespace-normal">
-                {publicEnv.agencyName}
-              </span>
-              <span className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#5B7CF0] hidden sm:block">
-                Independent Claim Verification
-              </span>
+            <span className="font-extrabold text-[12px] sm:text-[13.5px] 2xl:text-[14px] tracking-tight text-[#0B1D3A] truncate sm:whitespace-nowrap">
+              {publicEnv.agencyName}
             </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-4 xl:gap-6">
+          <nav
+            aria-label="Primary navigation"
+            className="hidden min-[1140px]:flex items-center gap-4 2xl:gap-5"
+          >
             {NAV_LINKS.map((link) => {
               const active = isLinkActive(link.href);
 
@@ -205,7 +224,7 @@ export default function Header() {
                       <Link
                         href={link.href}
                         onClick={() => {
-                          setOptimisticHref(link.href);
+                          beginNav(link.href);
                           setServicesOpen(false);
                         }}
                         aria-current={active ? "page" : undefined}
@@ -275,7 +294,7 @@ export default function Header() {
                                 href="/services"
                                 role="menuitem"
                                 onClick={() => {
-                                  setOptimisticHref("/services");
+                                  beginNav("/services");
                                   setServicesOpen(false);
                                 }}
                                 onKeyDown={(e) => handleMenuItemKeyDown(services.length, e)}
@@ -299,7 +318,7 @@ export default function Header() {
                                     href={serviceHref}
                                     role="menuitem"
                                     onClick={() => {
-                                      setOptimisticHref(serviceHref);
+                                      beginNav(serviceHref);
                                       setServicesOpen(false);
                                     }}
                                     onKeyDown={(e) => handleMenuItemKeyDown(idx, e)}
@@ -339,7 +358,7 @@ export default function Header() {
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   onClick={() => {
-                    setOptimisticHref(link.href);
+                    beginNav(link.href);
                     setServicesOpen(false);
                     setOpenOnPath(null);
                   }}
@@ -362,10 +381,10 @@ export default function Header() {
           </nav>
 
           {/* Desktop Right CTA (Halden Dot-to-Arrow Pill) */}
-          <div className="hidden lg:flex items-center gap-4 shrink-0">
+          <div className="hidden min-[1140px]:flex items-center gap-4 shrink-0">
             <Link
               href="/contact"
-              onClick={() => setOptimisticHref("/contact")}
+              onClick={() => beginNav("/contact")}
               className="group relative flex items-center gap-2 bg-[#0B1D3A] text-white px-5 py-2 rounded-full text-xs font-semibold shadow-xs hover:bg-[#1D2F4F] transition-all duration-200 whitespace-nowrap"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[#2FE0D0] transition-all duration-200 group-hover:scale-0 group-hover:opacity-0 group-hover:w-0" />
@@ -377,10 +396,10 @@ export default function Header() {
             </Link>
           </div>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile & Tablet Menu Toggle */}
           <button
             type="button"
-            className="lg:hidden text-[#0B1D3A] p-1.5 rounded-full hover:bg-slate-100 transition-colors shrink-0 cursor-pointer"
+            className="min-[1140px]:hidden text-[#0B1D3A] p-1.5 rounded-full hover:bg-slate-100 transition-colors shrink-0 cursor-pointer"
             onClick={() =>
               setOpenOnPath((prev) => (prev === pathname ? null : pathname))
             }
@@ -393,7 +412,7 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Mobile Menu Dropdown */}
+      {/* Mobile & Tablet Menu Dropdown */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -402,7 +421,7 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-x-4 top-20 z-40 max-h-[calc(100vh-6rem)] overflow-y-auto bg-white/95 backdrop-blur-md rounded-3xl border border-black/[0.08] shadow-2xl p-6 flex flex-col gap-3 lg:hidden"
+            className="fixed inset-x-4 top-20 z-40 max-h-[calc(100vh-6rem)] overflow-y-auto bg-white/95 backdrop-blur-md rounded-3xl border border-black/[0.08] shadow-2xl p-6 flex flex-col gap-3 min-[1140px]:hidden"
           >
             <div className="flex flex-col gap-1.5">
               {NAV_LINKS.map((link) => {
@@ -415,7 +434,7 @@ export default function Header() {
                         <Link
                           href={link.href}
                           onClick={() => {
-                            setOptimisticHref(link.href);
+                            beginNav(link.href);
                             setOpenOnPath(null);
                           }}
                           className={cn(
@@ -432,7 +451,7 @@ export default function Header() {
                           aria-expanded={mobileServicesExpanded}
                           aria-label="Toggle individual investigation services"
                           onClick={() => setMobileServicesExpanded((prev) => !prev)}
-                          className="rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50"
+                          className="rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 cursor-pointer"
                         >
                           <ChevronDown
                             size={16}
@@ -453,7 +472,7 @@ export default function Header() {
                                 key={service.slug}
                                 href={serviceHref}
                                 onClick={() => {
-                                  setOptimisticHref(serviceHref);
+                                  beginNav(serviceHref);
                                   setOpenOnPath(null);
                                 }}
                                 className={cn(
@@ -478,7 +497,7 @@ export default function Header() {
                     key={link.name}
                     href={link.href}
                     onClick={() => {
-                      setOptimisticHref(link.href);
+                      beginNav(link.href);
                       setOpenOnPath(null);
                     }}
                     className={cn(
@@ -497,7 +516,10 @@ export default function Header() {
             <div className="pt-3 border-t border-slate-100">
               <Link
                 href="/contact"
-                onClick={() => setOpenOnPath(null)}
+                onClick={() => {
+                  beginNav("/contact");
+                  setOpenOnPath(null);
+                }}
                 className="w-full text-center py-3 rounded-full bg-[#0B1D3A] text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-sm"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#2FE0D0]" />

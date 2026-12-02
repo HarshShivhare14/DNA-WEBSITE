@@ -207,16 +207,17 @@ export default function TheOpportunitySection() {
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
           onClick={handleNext}
-          className="relative w-full h-[260px] sm:h-[295px] md:h-[320px] lg:h-[335px] overflow-hidden rounded-2xl sm:rounded-3xl shadow-[0_16px_44px_rgba(11,29,58,0.12)] border border-slate-100 select-none group cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#5B7CF0]/40"
+          className="relative w-full h-[310px] sm:h-[305px] md:h-[320px] lg:h-[335px] overflow-hidden rounded-2xl sm:rounded-3xl shadow-[0_16px_44px_rgba(11,29,58,0.12)] border border-slate-100 select-none group cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#5B7CF0]/40"
           title="Click to advance to the next stage"
         >
           <div
             onTransitionEnd={handleTransitionEnd}
             style={{
               transform: `translateY(-${currentSlide * 100}%)`,
-              transition: isTransitioning
-                ? "transform 500ms cubic-bezier(0.25, 1, 0.5, 1)"
-                : "none",
+              transition:
+                !shouldReduceMotion && isTransitioning
+                  ? "transform 500ms cubic-bezier(0.25, 1, 0.5, 1)"
+                  : "none",
             }}
             className="flex flex-col w-full h-full will-change-transform"
           >
@@ -237,7 +238,7 @@ export default function TheOpportunitySection() {
                     isNavy ? "bg-[#0B1D3A] text-white" : "bg-[#E8F4FD] text-[#0B1D3A]"
                   }`}
                 >
-                  <div className="w-full mx-auto px-5 sm:px-7 md:px-9 lg:px-12 flex items-center h-full py-3 sm:py-4">
+                  <div className="w-full mx-auto px-5 sm:px-7 sm:pr-14 md:px-9 md:pr-16 lg:px-12 lg:pr-16 flex items-center h-full py-4 pb-8 sm:py-4">
                     <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-center w-full">
                       <div className="md:col-span-2 flex items-center justify-start">
                         <span

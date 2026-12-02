@@ -32,6 +32,7 @@ export default function WorkflowSection() {
   const interactionTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const shouldReduceMotion = useReducedMotion();
   const isInView = useInView(sectionRef, { amount: 0.15, once: false });
+  const hasEnteredView = useInView(sectionRef, { amount: 0.05, once: true });
 
   const scrollToCardIndex = (index: number, smooth = true) => {
     const container = scrollRef.current;
@@ -362,7 +363,7 @@ export default function WorkflowSection() {
   return (
     <section
       ref={sectionRef}
-      className="pt-12 sm:pt-16 md:pt-20 lg:pt-24 pb-10 sm:pb-12 md:pb-14 bg-white transition-colors duration-300 relative"
+      className="pt-12 sm:pt-16 md:pt-20 lg:pt-24 pb-10 sm:pb-12 md:pb-14 bg-white transition-colors duration-300 relative overflow-x-clip"
     >
       <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center text-center w-full max-w-4xl lg:max-w-5xl mx-auto mb-8 sm:mb-10 px-2 sm:px-4">
@@ -389,8 +390,8 @@ export default function WorkflowSection() {
         <motion.div
           ref={scrollRef}
           variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
+          initial={shouldReduceMotion ? "visible" : "hidden"}
+          animate={hasEnteredView || shouldReduceMotion ? "visible" : "hidden"}
           onScroll={handleScroll}
           onMouseEnter={() => {
             isHoveredRef.current = true;

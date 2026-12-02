@@ -7,6 +7,7 @@ import DarkSplitSection from "./home/components/DarkSplitSection";
 import WorkflowSection from "./home/components/WorkflowSection";
 import SaasBusinessModelSection from "./home/components/SaasBusinessModelSection";
 import TheOpportunitySection from "./home/components/TheOpportunitySection";
+import DnaVerticalsShowcaseSection from "@/components/dna/DnaVerticalsShowcaseSection";
 import { InsurerPortfolioSection } from "@/components/dna/InsurerPortfolioSection";
 import HomeFaqSection from "./home/components/HomeFaqSection";
 import CityLandscapeSection from "@/components/CityLandscapeSection";
@@ -34,6 +35,7 @@ export default function LightModeHome() {
         <DarkSplitSection />
         <WorkflowSection />
         <SaasBusinessModelSection />
+        <DnaVerticalsShowcaseSection />
         <TheOpportunitySection />
         <InsurerPortfolioSection variant="dark" showIndustriesLink />
         <HomeFaqSection />

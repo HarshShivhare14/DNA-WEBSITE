@@ -49,6 +49,16 @@ export function DnaContactForm({ serviceOptions }: DnaContactFormProps) {
   const [serverError, setServerError] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<InquiryConfirmation | null>(null);
 
+  function updateField<K extends keyof EnquiryFormValues>(key: K, value: EnquiryFormValues[K]) {
+    setValues((prev) => ({ ...prev, [key]: value }));
+    if (fieldErrors[key]) {
+      setFieldErrors((prev) => ({ ...prev, [key]: undefined }));
+    }
+    if (serverError) {
+      setServerError(null);
+    }
+  }
+
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (isPending || confirmation) return;
@@ -189,7 +199,7 @@ export function DnaContactForm({ serviceOptions }: DnaContactFormProps) {
             id="enquiry-service"
             disabled={isPending}
             value={values.serviceInterest}
-            onChange={(e) => setValues((prev) => ({ ...prev, serviceInterest: e.target.value }))}
+            onChange={(e) => updateField("serviceInterest", e.target.value)}
             className={cn(inputStyle(Boolean(fieldErrors.serviceInterest)), "appearance-none pr-10 cursor-pointer")}
           >
             {serviceOptions.map((option) => (
@@ -222,7 +232,7 @@ export function DnaContactForm({ serviceOptions }: DnaContactFormProps) {
             disabled={isPending}
             placeholder="Your full name"
             value={values.fullName}
-            onChange={(e) => setValues((prev) => ({ ...prev, fullName: e.target.value }))}
+            onChange={(e) => updateField("fullName", e.target.value)}
             className={inputStyle(Boolean(fieldErrors.fullName))}
           />
           {fieldErrors.fullName && (
@@ -242,7 +252,7 @@ export function DnaContactForm({ serviceOptions }: DnaContactFormProps) {
             disabled={isPending}
             placeholder="Insurer, TPA, or Organisation"
             value={values.organization}
-            onChange={(e) => setValues((prev) => ({ ...prev, organization: e.target.value }))}
+            onChange={(e) => updateField("organization", e.target.value)}
             className={inputStyle(Boolean(fieldErrors.organization))}
           />
           {fieldErrors.organization && (
@@ -264,7 +274,7 @@ export function DnaContactForm({ serviceOptions }: DnaContactFormProps) {
             disabled={isPending}
             placeholder="name@organisation.com"
             value={values.email}
-            onChange={(e) => setValues((prev) => ({ ...prev, email: e.target.value }))}
+            onChange={(e) => updateField("email", e.target.value)}
             className={inputStyle(Boolean(fieldErrors.email))}
           />
           {fieldErrors.email && (
@@ -284,7 +294,7 @@ export function DnaContactForm({ serviceOptions }: DnaContactFormProps) {
             disabled={isPending}
             placeholder="+91 98000 00000"
             value={values.phone}
-            onChange={(e) => setValues((prev) => ({ ...prev, phone: e.target.value }))}
+            onChange={(e) => updateField("phone", e.target.value)}
             className={inputStyle(Boolean(fieldErrors.phone))}
           />
           {fieldErrors.phone && (
@@ -305,7 +315,7 @@ export function DnaContactForm({ serviceOptions }: DnaContactFormProps) {
           disabled={isPending}
           placeholder="City or district where verification is required"
           value={values.city}
-          onChange={(e) => setValues((prev) => ({ ...prev, city: e.target.value }))}
+          onChange={(e) => updateField("city", e.target.value)}
           className={inputStyle(Boolean(fieldErrors.city))}
         />
         {fieldErrors.city && (
@@ -325,7 +335,7 @@ export function DnaContactForm({ serviceOptions }: DnaContactFormProps) {
           disabled={isPending}
           placeholder="Briefly outline the verification scope, claim category, and preferred timeline without sensitive personal or medical records."
           value={values.message}
-          onChange={(e) => setValues((prev) => ({ ...prev, message: e.target.value }))}
+          onChange={(e) => updateField("message", e.target.value)}
           className={inputStyle(Boolean(fieldErrors.message))}
         />
         {fieldErrors.message && (
@@ -342,7 +352,7 @@ export function DnaContactForm({ serviceOptions }: DnaContactFormProps) {
             type="checkbox"
             disabled={isPending}
             checked={values.consentGiven}
-            onChange={(e) => setValues((prev) => ({ ...prev, consentGiven: e.target.checked }))}
+            onChange={(e) => updateField("consentGiven", e.target.checked)}
             className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-[#0B1D3A]"
           />
           <span>
