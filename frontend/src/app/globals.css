@@ -37,7 +37,7 @@
   body {
     background-color: #f9fafb;
     color: #0f172a;
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     transition: color 300ms ease, background-color 300ms ease;

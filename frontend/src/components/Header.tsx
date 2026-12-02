@@ -165,50 +165,30 @@ export default function Header() {
       <header className="fixed top-3 sm:top-5 inset-x-0 z-50 flex justify-center px-3 sm:px-6 pointer-events-none transition-all duration-300">
         <div
           className={cn(
-            "pointer-events-auto w-full max-w-[1280px] rounded-full border bg-white/95 backdrop-blur-md px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 transition-all duration-300",
+            "pointer-events-auto w-full max-w-[1160px] rounded-full border bg-white/95 backdrop-blur-md px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 transition-all duration-300",
             scrolled
               ? "shadow-[0_10px_35px_rgba(11,29,58,0.12)] border-black/[0.12]"
               : "shadow-[0_6px_24px_rgba(11,29,58,0.06)] border-black/[0.08]"
           )}
         >
-          {/* Brand Logo (Single-line agency name only) */}
+          {/* Geometric Typographic Logo */}
           <Link
             href="/"
+            aria-label={publicEnv.agencyName}
             onClick={() => {
               beginNav("/");
               setServicesOpen(false);
               setOpenOnPath(null);
             }}
-            className="flex items-center gap-2.5 group min-w-0 shrink-0 max-w-[calc(100%-3rem)] min-[1140px]:max-w-none focus-visible:outline-none"
+            className="flex items-center group min-w-0 shrink-0 max-w-[calc(100%-3rem)] xl:max-w-none focus-visible:outline-none"
           >
-            <span
-              aria-hidden="true"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#0B1D3A] text-white border border-[#5B7CF0]/30 shadow-xs transition-transform duration-200 group-hover:scale-105"
-            >
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none">
-                <path
-                  d="M12 2.5L19.5 6V12.2C19.5 16.9 16.3 20.6 12 21.8C7.7 20.6 4.5 16.9 4.5 12.2V6L12 2.5Z"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                />
-                <path
-                  d="M9 12.2L11.1 14.3L15.3 9.9"
-                  stroke="#2FE0D0"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-            <span className="font-extrabold text-[12px] sm:text-[13.5px] 2xl:text-[14px] tracking-tight text-[#0B1D3A] truncate sm:whitespace-nowrap">
-              {publicEnv.agencyName}
-            </span>
+            <DnaBrandLogo />
           </Link>
 
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary navigation"
-            className="hidden min-[1140px]:flex items-center gap-4 2xl:gap-5"
+            className="hidden xl:flex items-center gap-4.5 2xl:gap-6"
           >
             {NAV_LINKS.map((link) => {
               const active = isLinkActive(link.href);
@@ -390,15 +370,28 @@ export default function Header() {
             })}
           </nav>
 
-          {/* Desktop Right CTA (Halden Dot-to-Arrow Pill) */}
-          <div className="hidden min-[1140px]:flex items-center gap-4 shrink-0">
+          {/* Desktop Right Actions (Reference Dual Action: Subtle Link + Navy Pill CTA) */}
+          <div className="hidden xl:flex items-center gap-4 shrink-0">
+            <Link
+              href="/why-choose-us"
+              onClick={() => beginNav("/why-choose-us")}
+              className={cn(
+                "text-xs font-semibold transition-colors whitespace-nowrap",
+                isLinkActive("/why-choose-us")
+                  ? "text-[#2563EB]"
+                  : "text-[#0B1D3A] hover:text-[#5B7CF0]"
+              )}
+            >
+              Why Us
+            </Link>
+
             <Link
               href="/contact"
               onClick={() => beginNav("/contact")}
               className="group relative flex items-center gap-2 bg-[#0B1D3A] text-white px-5 py-2 rounded-full text-xs font-semibold shadow-xs hover:bg-[#1D2F4F] transition-all duration-200 whitespace-nowrap"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[#2FE0D0] transition-all duration-200 group-hover:scale-0 group-hover:opacity-0 group-hover:w-0" />
-              <span>Request an Enquiry</span>
+              <span>Request Enquiry</span>
               <ArrowRight
                 size={13}
                 className="w-0 scale-0 opacity-0 -ml-1 transition-all duration-200 text-[#2FE0D0] group-hover:w-3.5 group-hover:scale-100 group-hover:opacity-100 group-hover:ml-0"
@@ -409,7 +402,7 @@ export default function Header() {
           {/* Mobile & Tablet Menu Toggle */}
           <button
             type="button"
-            className="min-[1140px]:hidden text-[#0B1D3A] p-1.5 rounded-full hover:bg-slate-100 transition-colors shrink-0 cursor-pointer"
+            className="xl:hidden text-[#0B1D3A] p-1.5 rounded-full hover:bg-slate-100 transition-colors shrink-0 cursor-pointer"
             onClick={() =>
               setOpenOnPath((prev) => (prev === pathname ? null : pathname))
             }
@@ -431,7 +424,7 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-x-4 top-20 z-40 max-h-[calc(100vh-6rem)] overflow-y-auto bg-white/95 backdrop-blur-md rounded-3xl border border-black/[0.08] shadow-2xl p-6 flex flex-col gap-3 min-[1140px]:hidden"
+            className="fixed inset-x-4 top-20 z-40 max-h-[calc(100vh-6rem)] overflow-y-auto bg-white/95 backdrop-blur-md rounded-3xl border border-black/[0.08] shadow-2xl p-6 flex flex-col gap-3 xl:hidden"
           >
             <div className="flex flex-col gap-1.5">
               {NAV_LINKS.map((link) => {

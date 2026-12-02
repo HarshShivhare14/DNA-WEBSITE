@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ChevronRight, Clock, Lock, Mail, Phone } from "lucide-react";
 import { getAllServices } from "@/data/dna/servicesData";
 import { publicEnv } from "@/lib/env";
+import { DnaBrandLogo } from "@/components/dna/DnaBrandLogo";
 
 export default function Footer() {
   const services = getAllServices();
@@ -17,34 +18,8 @@ export default function Footer() {
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-0 mb-12">
           {/* Brand Column */}
           <div className="lg:w-[32%] lg:pr-10 lg:border-r border-slate-200/80 shrink-0">
-            <Link href="/" className="inline-flex items-center gap-3 mb-5 w-fit group">
-              <span
-                aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0B1D3A] text-white border border-[#5B7CF0]/30 shadow-xs"
-              >
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
-                  <path
-                    d="M12 2.5L19.5 6V12.2C19.5 16.9 16.3 20.6 12 21.8C7.7 20.6 4.5 16.9 4.5 12.2V6L12 2.5Z"
-                    stroke="currentColor"
-                    strokeWidth="1.75"
-                  />
-                  <path
-                    d="M9 12.2L11.1 14.3L15.3 9.9"
-                    stroke="#2FE0D0"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
-              <span className="flex flex-col leading-none">
-                <span className="font-black text-sm tracking-tight text-[#0B1D3A]">
-                  {publicEnv.agencyName}
-                </span>
-                <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#5B7CF0]">
-                  Independent Claim Verification
-                </span>
-              </span>
+            <Link href="/" aria-label={publicEnv.agencyName} className="inline-flex items-center mb-5 w-fit group">
+              <DnaBrandLogo />
             </Link>
 
             <p className="text-[#1D2F4F]/75 text-xs sm:text-sm leading-relaxed mb-6 pr-2">

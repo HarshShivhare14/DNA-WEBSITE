@@ -28,7 +28,7 @@ export default function LightModeHome() {
   }, []);
 
   return (
-    <main className="min-h-screen relative flex flex-col font-sans selection:bg-[#2FE0D0]/25 selection:text-[#0B1D3A] overflow-x-hidden transition-opacity duration-300 bg-white">
+    <main className="min-h-screen relative flex flex-col font-sans selection:bg-[#2FE0D0]/25 selection:text-[#0B1D3A] overflow-x-clip transition-opacity duration-300 bg-white">
       <div className="flex-grow">
         <HeroSection />
         <ScrollStatementSection />
