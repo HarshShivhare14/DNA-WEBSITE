@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, CheckCircle2, Clock3, ShieldAlert, ShieldCheck } from "lucide-react";
 import { DnaContactHero } from "@/components/dna/DnaContactHero";
 import { DnaContactForm } from "@/components/dna/DnaContactForm";
 import { DnaFaqAccordion } from "@/components/dna/DnaFaqAccordion";
@@ -34,10 +32,9 @@ export default function ContactPage() {
     { label: "Contact Us", href: "/contact" },
   ]);
   const faqJsonLd = buildFaqJsonLd(contactPageContent.faqs);
-  const deskHours = contactPageContent.details.items[3];
 
   return (
-    <main className="min-h-screen flex flex-col bg-white font-sans">
+    <main className="min-h-screen relative flex flex-col font-sans selection:bg-[#2FE0D0]/30 selection:text-[#0B1D3A] overflow-x-clip bg-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -47,99 +44,23 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      {/* 1. Reference-Style Contact Video Hero + 3 Channel Cards */}
-      <DnaContactHero
-        eyebrow={contactPageContent.hero.eyebrow}
-        subtitle={contactPageContent.hero.subtitle}
-      />
+      {/* 1. Reference GetInTouch Video Hero + 3 Frosted Cards */}
+      <DnaContactHero subtitle={contactPageContent.hero.subtitle} />
 
-      {/* 2. Confidential Intake Form & Authorised Channel Guidance */}
+      {/* 2. Full-Width Reference Send Us Message Pill Form Section */}
       <section
         id="send-us-message"
-        className="scroll-mt-28 py-14 md:py-20 px-5 sm:px-8 lg:px-12 bg-white border-t border-[#E6EEF9]"
+        className="scroll-mt-28 py-14 sm:py-20 bg-white relative z-10"
       >
-        <div className="max-w-[1280px] mx-auto grid gap-10 lg:grid-cols-12 items-start">
-          {/* Left Column: Intake Guidance & Protocol Checklist */}
-          <div className="lg:col-span-5 space-y-6">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#5B7CF0] mb-2">
-                {contactPageContent.introduction.eyebrow}
-              </p>
-              <h2 className="font-editorial-serif font-serif text-3xl md:text-4xl font-bold text-[#0B1D3A] leading-tight">
-                {contactPageContent.introduction.title}
-              </h2>
-              <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-                {contactPageContent.introduction.description}
-              </p>
-            </div>
-
-            {deskHours && (
-              <div className="rounded-2xl border border-[#DCE6F5] bg-[#F8FBFF] p-5 flex items-start gap-3.5">
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF5FC] text-[#2563EB]">
-                  <Clock3 className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#5B7CF0]">
-                    {deskHours.label}
-                  </p>
-                  <p className="text-sm font-semibold text-[#0B1D3A] mt-0.5">{deskHours.value}</p>
-                  <p className="text-xs text-slate-500 mt-0.5 leading-snug">{deskHours.note}</p>
-                </div>
-              </div>
-            )}
-
-            <div className="rounded-[1.75rem] border border-amber-200 bg-amber-50/75 p-6 space-y-2">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800">
-                <ShieldAlert className="h-4 w-4 shrink-0" />
-                <span>{contactPageContent.dataMinimizationNotice.title}</span>
-              </div>
-              <p className="text-xs sm:text-sm text-amber-900/90 leading-relaxed">
-                {contactPageContent.dataMinimizationNotice.body}
-              </p>
-            </div>
-
-            <div className="rounded-[2rem] border border-[#DCE6F5] bg-[#F8FBFF] p-6 space-y-4">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B1D3A]">
-                <ShieldCheck className="h-4 w-4 text-[#2563EB]" />
-                <span>Before Submitting an Assignment Enquiry</span>
-              </div>
-              <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-[#2563EB] shrink-0 mt-0.5" />
-                  <span>Unique intake reference number generated automatically upon submission</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-[#2563EB] shrink-0 mt-0.5" />
-                  <span>Conflict-of-interest screening conducted prior to formal file acceptance</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-[#2563EB] shrink-0 mt-0.5" />
-                  <span>Protected records accepted offline only after client authorisation confirmation</span>
-                </li>
-              </ul>
-              <div className="pt-2 border-t border-[#E6EEF9]">
-                <Link
-                  href="/privacy-policy"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2563EB] hover:text-[#0B1D3A]"
-                >
-                  <span>Read Data Governance Policy</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Validated Business Enquiry Form */}
-          <div className="lg:col-span-7">
-            <DnaContactForm serviceOptions={serviceOptions} />
-          </div>
+        <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+          <DnaContactForm serviceOptions={serviceOptions} />
         </div>
       </section>
 
       {/* 3. Intake FAQs */}
-      <section className="py-16 md:py-24 px-5 sm:px-8 lg:px-12 bg-[#F4F8FD] border-t border-[#E6EEF9]">
+      <section className="py-16 md:py-20 px-5 sm:px-8 lg:px-12 bg-[#F4F8FD] border-t border-[#E6EEF9]">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
+          <div className="text-center mb-10">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#5B7CF0] mb-2">
               Intake Questions
             </p>
@@ -159,6 +80,11 @@ export default function ContactPage() {
         primaryLabel="Browse All Services"
         primaryHref="/services"
       />
+
+      {/* Global Halden Cyan Bowl Glow */}
+      <div className="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[340px] bg-[#2FE0D0]/10 rounded-[100%] blur-[90px]" />
+      </div>
     </main>
   );
 }
