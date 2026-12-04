@@ -32,14 +32,14 @@ export function DnaServiceDetailView({
 
   return (
     <main className="min-h-screen flex flex-col bg-white font-sans">
-      {/* 1. Service Hero */}
-      <section className="relative w-full pt-32 pb-16 sm:pt-40 sm:pb-24 overflow-hidden">
+      {/* 1. Service Hero Matching Home Full-Screen Proportions */}
+      <section className="relative w-full min-h-[85vh] lg:min-h-[90vh] pt-32 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden flex flex-col justify-center">
         <HeroVideoBackground
-          overlayClassName="absolute inset-0 bg-white/15 sm:bg-white/10 pointer-events-none"
-          bottomFadeClassName="absolute inset-x-0 bottom-0 h-28 sm:h-36 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none"
+          overlayClassName="absolute inset-0 bg-white/10 sm:bg-white/5 pointer-events-none"
+          bottomFadeClassName="absolute inset-x-0 bottom-0 h-32 sm:h-36 bg-gradient-to-t from-white via-white/70 to-transparent pointer-events-none"
         />
 
-        <div className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+        <div className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 lg:px-12 relative z-10 my-auto">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0.85, y: 8 }}

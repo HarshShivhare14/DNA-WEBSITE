@@ -10,10 +10,10 @@ export default function HeroSection() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative w-full min-h-[88vh] lg:min-h-[92vh] pt-32 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden flex flex-col justify-center selection:bg-[#2FE0D0]/30 selection:text-[#0B1D3A]">
+    <section className="relative w-full min-h-[85vh] lg:min-h-[90vh] pt-32 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden flex flex-col justify-center selection:bg-[#2FE0D0]/30 selection:text-[#0B1D3A]">
       <HeroVideoBackground
-        overlayClassName="hidden"
-        bottomFadeClassName="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white via-white/75 to-transparent pointer-events-none"
+        overlayClassName="absolute inset-0 bg-white/10 sm:bg-white/5 pointer-events-none"
+        bottomFadeClassName="absolute inset-x-0 bottom-0 h-32 sm:h-36 bg-gradient-to-t from-white via-white/70 to-transparent pointer-events-none"
       />
 
       <div className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 lg:px-12 relative z-10 my-auto">
@@ -25,10 +25,10 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           >
-            <h1 className="font-editorial-serif font-serif text-4xl sm:text-5xl md:text-[3.75rem] lg:text-[4.35rem] xl:text-[4.85rem] text-[#0B1D3A] tracking-[-0.02em] leading-[1.12] sm:leading-[1.08] text-left">
+            <h1 className="font-editorial-serif font-serif text-4xl sm:text-5xl md:text-[3.5rem] lg:text-[3.85rem] xl:text-[4.35rem] text-[#0B1D3A] tracking-[-0.02em] leading-[1.12] sm:leading-[1.08] text-left">
               <span className="font-normal block">Objective Claim</span>
               <span className="font-normal block">Investigations</span>
-              <span className="font-bold block whitespace-nowrap sm:whitespace-normal">
+              <span className="font-bold block sm:whitespace-nowrap">
                 Anchored in Evidence
               </span>
             </h1>

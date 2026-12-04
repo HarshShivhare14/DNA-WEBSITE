@@ -48,7 +48,7 @@ export default function HeroVideoBackground({
         preload="auto"
         disablePictureInPicture
         controls={false}
-        className={`w-full h-full object-cover object-center ${videoScale}`}
+        className={`w-full h-full object-cover object-[center_22%] ${videoScale}`}
       >
         {/* Local static asset for zero latency and offline resilience */}
         <source src="/videos/hero-fluid-bg.mp4" type="video/mp4" />

@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import HeroVideoBackground from "@/components/common/HeroVideoBackground";
 import { DnaBreadcrumb } from "@/components/dna/DnaBreadcrumb";
+import { DnaLeadershipSection } from "@/components/dna/DnaLeadershipSection";
 import { InsurerPortfolioSection } from "@/components/dna/InsurerPortfolioSection";
 import CityLandscapeSection from "@/components/CityLandscapeSection";
 import {
@@ -124,17 +125,19 @@ export function DnaAboutView() {
 
   return (
     <main className="min-h-screen relative flex flex-col font-sans selection:bg-[#2FE0D0]/30 selection:text-[#0B1D3A] overflow-x-hidden bg-white">
-      {/* 1. Reference Editorial Video Hero + 6 Halden Stat Cards */}
-      <section className="relative w-full min-h-[86vh] lg:min-h-[90vh] pt-32 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden flex flex-col justify-center">
+      {/* 1. Reference Editorial Video Hero Matching Home Proportions */}
+      <section className="relative w-full min-h-[85vh] lg:min-h-[90vh] pt-32 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden flex flex-col justify-center">
         <HeroVideoBackground
-          overlayClassName="hidden"
-          bottomFadeClassName="absolute inset-x-0 bottom-0 h-28 sm:h-36 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none"
+          overlayClassName="absolute inset-0 bg-white/10 sm:bg-white/5 pointer-events-none"
+          bottomFadeClassName="absolute inset-x-0 bottom-0 h-32 sm:h-36 bg-gradient-to-t from-white via-white/70 to-transparent pointer-events-none"
         />
 
         <div className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 lg:px-12 relative z-10 my-auto">
-          <DnaBreadcrumb items={[{ label: "About Us" }]} />
+          <div className="mb-4">
+            <DnaBreadcrumb items={[{ label: "About Us" }]} />
+          </div>
 
-          <div className="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-start">
             {/* LEFT: MAIN EDITORIAL SERIF HEADLINE */}
             <motion.div
               className="lg:col-span-6 flex flex-col justify-start text-left"
@@ -147,16 +150,16 @@ export function DnaAboutView() {
                 <span>{aboutProfileContent.hero.eyebrow}</span>
               </div>
 
-              <h1 className="font-editorial-serif font-serif text-4xl sm:text-5xl md:text-[3.75rem] lg:text-[4.35rem] xl:text-[4.75rem] text-[#0B1D3A] tracking-[-0.02em] leading-[1.1] text-left">
+              <h1 className="font-editorial-serif font-serif text-4xl sm:text-5xl md:text-[3.5rem] lg:text-[3.85rem] xl:text-[4.35rem] text-[#0B1D3A] tracking-[-0.02em] leading-[1.1] text-left">
                 <span className="font-normal block">Independent Claim</span>
                 <span className="font-normal block">Verification Built on</span>
-                <span className="font-bold block">Factual Precision</span>
+                <span className="font-bold block sm:whitespace-nowrap">Factual Precision</span>
               </h1>
             </motion.div>
 
             {/* RIGHT: AGENCY SUMMARY & CTAS */}
             <motion.div
-              className="lg:col-span-6 flex flex-col justify-start text-left pt-2 sm:pt-4 lg:pt-[155px] xl:pt-[175px]"
+              className="lg:col-span-6 flex flex-col justify-start text-left pt-2 sm:pt-4 lg:pt-[165px] xl:pt-[185px]"
               initial={shouldReduceMotion ? false : { opacity: 0.85, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.38, delay: 0.05, ease: DIGI_EASE }}
@@ -180,7 +183,7 @@ export function DnaAboutView() {
 
                 <Link
                   href="/services"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-7 sm:py-4 rounded-full border border-[#0B1D3A]/25 bg-white/70 text-sm font-semibold text-[#0B1D3A] hover:bg-white transition-colors backdrop-blur-xs cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-7 sm:py-4 rounded-full border border-[#0B1D3A]/25 text-sm font-semibold text-[#0B1D3A] hover:bg-white/80 transition-colors backdrop-blur-xs cursor-pointer"
                 >
                   <span>Explore 9 Services</span>
                   <ChevronRight size={15} className="text-[#0B1D3A]/60" />
@@ -188,14 +191,18 @@ export function DnaAboutView() {
               </div>
             </motion.div>
           </div>
+        </div>
+      </section>
 
-          {/* 6 Halden Minimal Hover-Glow Cards (100% Verifiable Scope Figures) */}
+      {/* 1.5 Six Halden Minimal Hover-Glow Cards */}
+      <section className="py-10 sm:py-12 px-5 sm:px-8 lg:px-12 bg-white border-b border-slate-100">
+        <div className="max-w-[1280px] mx-auto">
           <motion.div
             variants={shouldReduceMotion ? undefined : statsContainerVariants}
             initial={shouldReduceMotion ? false : "hidden"}
             whileInView="visible"
             viewport={{ once: true, amount: "some" }}
-            className="mt-14 sm:mt-16 lg:mt-20 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6"
+            className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6"
           >
             <StatCard
               icon={<Layers className="w-5 h-5 text-[#2563EB]" />}
@@ -237,7 +244,10 @@ export function DnaAboutView() {
         </div>
       </section>
 
-      {/* 2. Arched Editorial Showcase (Matching OurJourneyExpansion Aesthetic) */}
+      {/* 2. Agency Leadership (CEO & MD Arched Showcase) */}
+      <DnaLeadershipSection />
+
+      {/* 3. Arched Editorial Showcase (Matching OurJourneyExpansion Aesthetic) */}
       <section
         id="agency-mandate"
         className="relative w-full py-20 sm:py-24 lg:py-28 overflow-hidden bg-[#F8FAFC] border-t border-b border-slate-100"

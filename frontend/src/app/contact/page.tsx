@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Clock3, Mail, MapPin, Phone, ShieldAlert, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock3, ShieldAlert, ShieldCheck } from "lucide-react";
 import { DnaContactHero } from "@/components/dna/DnaContactHero";
 import { DnaContactForm } from "@/components/dna/DnaContactForm";
 import { DnaFaqAccordion } from "@/components/dna/DnaFaqAccordion";
@@ -34,8 +34,7 @@ export default function ContactPage() {
     { label: "Contact Us", href: "/contact" },
   ]);
   const faqJsonLd = buildFaqJsonLd(contactPageContent.faqs);
-
-  const detailIcons = [MapPin, Phone, Mail, Clock3];
+  const deskHours = contactPageContent.details.items[3];
 
   return (
     <main className="min-h-screen flex flex-col bg-white font-sans">
@@ -48,20 +47,19 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      {/* 1. Reference-Style Contact Video Hero + 3 Frosted Floating Cards */}
+      {/* 1. Reference-Style Contact Video Hero + 3 Channel Cards */}
       <DnaContactHero
         eyebrow={contactPageContent.hero.eyebrow}
-        headline={contactPageContent.hero.headline}
         subtitle={contactPageContent.hero.subtitle}
       />
 
       {/* 2. Confidential Intake Form & Authorised Channel Guidance */}
       <section
         id="send-us-message"
-        className="scroll-mt-28 py-16 md:py-24 px-5 sm:px-8 lg:px-12 bg-white border-t border-[#E6EEF9]"
+        className="scroll-mt-28 py-14 md:py-20 px-5 sm:px-8 lg:px-12 bg-white border-t border-[#E6EEF9]"
       >
         <div className="max-w-[1280px] mx-auto grid gap-10 lg:grid-cols-12 items-start">
-          {/* Left Column: Intake Guidance & Placeholder Details */}
+          {/* Left Column: Intake Guidance & Protocol Checklist */}
           <div className="lg:col-span-5 space-y-6">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#5B7CF0] mb-2">
@@ -75,6 +73,21 @@ export default function ContactPage() {
               </p>
             </div>
 
+            {deskHours && (
+              <div className="rounded-2xl border border-[#DCE6F5] bg-[#F8FBFF] p-5 flex items-start gap-3.5">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF5FC] text-[#2563EB]">
+                  <Clock3 className="h-5 w-5" />
+                </span>
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#5B7CF0]">
+                    {deskHours.label}
+                  </p>
+                  <p className="text-sm font-semibold text-[#0B1D3A] mt-0.5">{deskHours.value}</p>
+                  <p className="text-xs text-slate-500 mt-0.5 leading-snug">{deskHours.note}</p>
+                </div>
+              </div>
+            )}
+
             <div className="rounded-[1.75rem] border border-amber-200 bg-amber-50/75 p-6 space-y-2">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800">
                 <ShieldAlert className="h-4 w-4 shrink-0" />
@@ -85,57 +98,29 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <div className="rounded-[2rem] border border-[#DCE6F5] bg-[#F8FBFF] p-7 space-y-5">
-              <div>
-                <h3 className="text-lg font-bold text-[#0B1D3A]">
-                  {contactPageContent.details.heading}
-                </h3>
-                <p className="mt-1 text-xs text-slate-500">
-                  {contactPageContent.details.description}
-                </p>
+            <div className="rounded-[2rem] border border-[#DCE6F5] bg-[#F8FBFF] p-6 space-y-4">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B1D3A]">
+                <ShieldCheck className="h-4 w-4 text-[#2563EB]" />
+                <span>Before Submitting an Assignment Enquiry</span>
               </div>
-
-              <div className="space-y-3.5">
-                {contactPageContent.details.items.map((item, idx) => {
-                  const Icon = detailIcons[idx % detailIcons.length];
-                  return (
-                    <div
-                      key={item.label}
-                      className="rounded-xl border border-[#E6EEF9] bg-white p-4 flex items-start gap-3.5"
-                    >
-                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EEF5FC] text-[#2563EB]">
-                        <Icon className="h-4 w-4" />
-                      </span>
-                      <div>
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#5B7CF0]">
-                          {item.label}
-                        </p>
-                        <p className="text-sm font-semibold text-[#0B1D3A] mt-0.5">{item.value}</p>
-                        <p className="text-xs text-slate-500 mt-0.5 leading-snug">{item.note}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className="rounded-xl border border-[#CBDDF5] bg-white p-4 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B1D3A]">
-                  <ShieldCheck className="h-4 w-4 text-[#2563EB]" />
-                  <span>Before Sending an Assignment</span>
-                </div>
-                <ul className="space-y-1.5 text-xs text-slate-600">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
-                    <span>Unique reference ID generated automatically</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
-                    <span>Conflict-of-interest check prior to file review</span>
-                  </li>
-                </ul>
+              <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 text-[#2563EB] shrink-0 mt-0.5" />
+                  <span>Unique intake reference number generated automatically upon submission</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 text-[#2563EB] shrink-0 mt-0.5" />
+                  <span>Conflict-of-interest screening conducted prior to formal file acceptance</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 text-[#2563EB] shrink-0 mt-0.5" />
+                  <span>Protected records accepted offline only after client authorisation confirmation</span>
+                </li>
+              </ul>
+              <div className="pt-2 border-t border-[#E6EEF9]">
                 <Link
                   href="/privacy-policy"
-                  className="inline-flex items-center gap-1.5 pt-1 text-xs font-bold text-[#2563EB] hover:text-[#0B1D3A]"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2563EB] hover:text-[#0B1D3A]"
                 >
                   <span>Read Data Governance Policy</span>
                   <ArrowRight className="h-3.5 w-3.5" />

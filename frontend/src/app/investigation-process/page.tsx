@@ -40,50 +40,52 @@ export default function InvestigationProcessPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      {/* 1. Hero */}
+      {/* 1. Hero (Full-Screen Editorial Video Hero Matching Home) */}
       <DnaPageHero
         breadcrumbs={[{ label: "Investigation Process" }]}
         eyebrow="Methodology & Governance"
         eyebrowIcon={<ClipboardCheck className="h-3.5 w-3.5" />}
-        title="Nine Structured Stages From Intake to Evidentiary Handover."
+        title="Nine Structured Stages From Intake to Handover."
         description="Every claim investigation follows a documented governance sequence so claims adjusters, SIU teams, and counsel receive neutral, source-attributed reports without ambiguity."
         primaryAction={{ label: "Initiate Confidential Enquiry", href: "/contact" }}
         secondaryAction={{ label: "Browse All 9 Services", href: "/services" }}
-        aside={
-          <div className="rounded-[2rem] border border-[#DCE6F5] bg-white/90 p-7 shadow-[0_20px_50px_rgba(11,29,58,0.08)] backdrop-blur-md space-y-4">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#2563EB]">
-              <ShieldCheck className="h-4 w-4" />
-              <span>Three Control Phases</span>
-            </div>
-            <div className="space-y-3">
-              {[
-                {
-                  phase: "Phase I · Steps 01–03",
-                  label: "Intake, Conflict Screening & Authorisation",
-                },
-                {
-                  phase: "Phase II · Steps 04–07",
-                  label: "Field Deployment, Corroboration & Exhibit Logging",
-                },
-                {
-                  phase: "Phase III · Steps 08–09",
-                  label: "Internal Quality Audit & Exclusive Client Handover",
-                },
-              ].map((item) => (
-                <div
-                  key={item.phase}
-                  className="rounded-xl border border-[#E6EEF9] bg-[#F8FBFF] px-4 py-3"
-                >
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
-                    {item.phase}
-                  </p>
-                  <p className="text-sm font-medium text-[#0B1D3A] mt-0.5">{item.label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        }
       />
+
+      {/* 1.5 Three Control Phases Strip */}
+      <section className="py-10 px-5 sm:px-8 lg:px-12 bg-white border-b border-[#E6EEF9]">
+        <div className="max-w-[1280px] mx-auto">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#2563EB] mb-4">
+            <ShieldCheck className="h-4 w-4" />
+            <span>Three Control Phases Across All Assignments</span>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {[
+              {
+                phase: "Phase I · Steps 01–03",
+                label: "Intake, Conflict Screening & Authorisation",
+              },
+              {
+                phase: "Phase II · Steps 04–07",
+                label: "Field Deployment, Corroboration & Exhibit Logging",
+              },
+              {
+                phase: "Phase III · Steps 08–09",
+                label: "Internal Quality Audit & Exclusive Client Handover",
+              },
+            ].map((item) => (
+              <div
+                key={item.phase}
+                className="rounded-2xl border border-[#DCE6F5] bg-[#F8FBFF] px-5 py-4"
+              >
+                <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
+                  {item.phase}
+                </p>
+                <p className="text-sm font-semibold text-[#0B1D3A] mt-1">{item.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* 2. Interactive 9-Stage Timeline */}
       <section className="py-16 md:py-24 px-5 sm:px-8 lg:px-12 bg-white">
