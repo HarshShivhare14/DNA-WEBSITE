@@ -20,7 +20,6 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import HeroVideoBackground from "@/components/common/HeroVideoBackground";
-import { DnaBreadcrumb } from "@/components/dna/DnaBreadcrumb";
 import { DnaLeadershipSection } from "@/components/dna/DnaLeadershipSection";
 import { InsurerPortfolioSection } from "@/components/dna/InsurerPortfolioSection";
 import CityLandscapeSection from "@/components/CityLandscapeSection";
@@ -133,10 +132,6 @@ export function DnaAboutView() {
         />
 
         <div className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 lg:px-12 relative z-10 my-auto">
-          <div className="mb-4">
-            <DnaBreadcrumb items={[{ label: "About Us" }]} />
-          </div>
-
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-start">
             {/* LEFT: MAIN EDITORIAL SERIF HEADLINE */}
             <motion.div
@@ -145,11 +140,6 @@ export function DnaAboutView() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: DIGI_EASE }}
             >
-              <div className="mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-white/85 border border-[#CBDDF5] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#2563EB] shadow-2xs backdrop-blur-sm">
-                <ShieldCheck className="h-3.5 w-3.5" />
-                <span>{aboutProfileContent.hero.eyebrow}</span>
-              </div>
-
               <h1 className="font-editorial-serif font-serif text-4xl sm:text-5xl md:text-[3.5rem] lg:text-[3.85rem] xl:text-[4.35rem] text-[#0B1D3A] tracking-[-0.02em] leading-[1.1] text-left">
                 <span className="font-normal block">Independent Claim</span>
                 <span className="font-normal block">Verification Built on</span>

@@ -5,11 +5,20 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
-import { getAllServices } from "@/data/dna/servicesData";
+import { getAllServices, type ServiceCategory } from "@/data/dna/servicesData";
 import { publicEnv } from "@/lib/env";
 import { cn } from "@/lib/cn";
 import { ServiceIcon } from "@/components/dna/ServiceIcon";
 import { DnaBrandLogo } from "@/components/dna/DnaBrandLogo";
+
+const SERVICE_CATEGORY_COLUMNS: Array<{
+  category: ServiceCategory;
+  subtitle: string;
+}> = [
+  { category: "Health & Life", subtitle: "Clinical & Policy Verification" },
+  { category: "Motor & Field", subtitle: "On-Site & Incident Enquiries" },
+  { category: "Verification & Records", subtitle: "Identity & Registry Audits" },
+];
 
 const NAV_LINKS = [
   { name: "HOME", href: "/" },
@@ -27,6 +36,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [openOnPath, setOpenOnPath] = useState<string | null>(null);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [hoveredServiceSlug, setHoveredServiceSlug] = useState<string | null>(null);
   const [mobileServicesExpanded, setMobileServicesExpanded] = useState(
     pathname.startsWith("/services")
   );
@@ -121,7 +131,7 @@ export default function Header() {
     closeTimeoutRef.current = window.setTimeout(() => {
       setServicesOpen(false);
       closeTimeoutRef.current = null;
-    }, 120);
+    }, 180);
   }
 
   function handleTriggerKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>) {
@@ -254,28 +264,33 @@ export default function Header() {
                       )}
                     </div>
 
-                    {/* Services Dropdown Panel */}
+                    {/* Symmetric 3-Column Categorized Services Mega-Dropdown */}
                     <AnimatePresence>
                       {servicesOpen && (
-                        <div className="absolute left-1/2 top-full z-50 w-[560px] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-3">
+                        <div className="absolute left-1/2 top-full z-50 w-[820px] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-3">
                           <motion.div
                             id={dropdownId}
                             role="menu"
                             aria-label="Claim Investigation Services"
-                            initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                            initial={{ opacity: 0, y: 10, scale: 0.98 }}
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                            className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_24px_60px_-15px_rgba(11,29,58,0.28)]"
+                            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                            onMouseLeave={() => setHoveredServiceSlug(null)}
+                            className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-[0_28px_70px_-15px_rgba(11,29,58,0.28)]"
                           >
-                            <div className="flex items-center justify-between gap-4 bg-[#0B1D3A] px-5 py-4 text-white">
-                              <div>
-                                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#2FE0D0]">
-                                  Claim Investigation Services
-                                </p>
-                                <p className="mt-0.5 text-xs text-slate-300">
-                                  Select a discipline to inspect verification scope and reporting.
-                                </p>
+                            {/* Top Dark Navy Header Bar */}
+                            <div className="flex items-center justify-between gap-4 bg-[#0B1D3A] px-6 py-4 text-white">
+                              <div className="flex items-center gap-3">
+                                <span className="inline-flex h-2 w-2 rounded-full bg-[#2FE0D0] animate-pulse shrink-0" />
+                                <div>
+                                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#2FE0D0]">
+                                    9 Claim Investigation Disciplines
+                                  </p>
+                                  <p className="mt-0.5 text-xs text-slate-300">
+                                    Select a specialized verification line to inspect field scope and reporting.
+                                  </p>
+                                </div>
                               </div>
                               <Link
                                 ref={(el) => {
@@ -288,52 +303,135 @@ export default function Header() {
                                   setServicesOpen(false);
                                 }}
                                 onKeyDown={(e) => handleMenuItemKeyDown(services.length, e)}
-                                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-[#0B1D3A] transition hover:bg-[#2FE0D0]"
+                                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-[#0B1D3A] transition hover:bg-[#2FE0D0]"
                               >
                                 <span>All 9 Services</span>
                                 <ArrowRight size={13} />
                               </Link>
                             </div>
 
-                            <div className="grid grid-cols-2 gap-1.5 p-4">
-                              {services.map((service, idx) => {
-                                const serviceHref = `/services/${service.slug}`;
-                                const serviceActive = currentPath === serviceHref;
+                            {/* Symmetric 3-Column Body */}
+                            <div className="grid grid-cols-3 gap-5 p-5 bg-white">
+                              {SERVICE_CATEGORY_COLUMNS.map((group) => {
+                                const groupServices = services.filter(
+                                  (item) => item.category === group.category
+                                );
                                 return (
-                                  <Link
-                                    key={service.slug}
-                                    ref={(el) => {
-                                      menuItemsRef.current[idx] = el;
-                                    }}
-                                    href={serviceHref}
-                                    role="menuitem"
-                                    onClick={() => {
-                                      beginNav(serviceHref);
-                                      setServicesOpen(false);
-                                    }}
-                                    onKeyDown={(e) => handleMenuItemKeyDown(idx, e)}
-                                    className={cn(
-                                      "group flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-xs font-medium transition-all",
-                                      serviceActive
-                                        ? "border-[#5B7CF0]/30 bg-[#EAF3FD] font-semibold text-[#0B1D3A]"
-                                        : "border-transparent text-[#1D2F4F] hover:border-slate-200 hover:bg-slate-50 hover:text-[#0B1D3A]"
-                                    )}
-                                  >
-                                    <span
-                                      className={cn(
-                                        "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors",
-                                        serviceActive
-                                          ? "border-[#5B7CF0] bg-[#5B7CF0] text-white"
-                                          : "border-slate-200 bg-slate-50 text-[#5B7CF0] group-hover:bg-white"
-                                      )}
-                                    >
-                                      <ServiceIcon iconKey={service.icon} className="h-3.5 w-3.5" />
-                                    </span>
-                                    <span className="leading-snug">{service.title}</span>
-                                  </Link>
+                                  <div key={group.category} className="flex flex-col">
+                                    <div className="mb-2.5 border-b border-slate-100 pb-2 px-1.5">
+                                      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#2563EB]">
+                                        {group.category}
+                                      </p>
+                                      <p className="text-[10.5px] text-slate-400 font-medium mt-0.5">
+                                        {group.subtitle}
+                                      </p>
+                                    </div>
+
+                                    <div className="space-y-1">
+                                      {groupServices.map((service) => {
+                                        const flatIdx = services.findIndex(
+                                          (s) => s.slug === service.slug
+                                        );
+                                        const serviceHref = `/services/${service.slug}`;
+                                        const serviceActive = currentPath === serviceHref;
+                                        return (
+                                          <Link
+                                            key={service.slug}
+                                            ref={(el) => {
+                                              if (flatIdx >= 0) {
+                                                menuItemsRef.current[flatIdx] = el;
+                                              }
+                                            }}
+                                            href={serviceHref}
+                                            role="menuitem"
+                                            onMouseEnter={() => setHoveredServiceSlug(service.slug)}
+                                            onFocus={() => setHoveredServiceSlug(service.slug)}
+                                            onClick={() => {
+                                              beginNav(serviceHref);
+                                              setServicesOpen(false);
+                                            }}
+                                            onKeyDown={(e) => handleMenuItemKeyDown(flatIdx, e)}
+                                            className={cn(
+                                              "group flex items-center justify-between gap-2 rounded-2xl border px-3 py-2.5 transition-all",
+                                              serviceActive
+                                                ? "border-[#5B7CF0]/35 bg-[#EAF3FD] text-[#0B1D3A]"
+                                                : "border-transparent text-[#1D2F4F] hover:border-slate-200/80 hover:bg-[#F8FBFF] hover:text-[#0B1D3A]"
+                                            )}
+                                          >
+                                            <div className="flex items-center gap-2.5 min-w-0">
+                                              <span
+                                                className={cn(
+                                                  "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition-all duration-200",
+                                                  serviceActive
+                                                    ? "border-[#5B7CF0] bg-[#2563EB] text-white"
+                                                    : "border-slate-200 bg-slate-50 text-[#2563EB] group-hover:border-[#2563EB] group-hover:bg-[#0B1D3A] group-hover:text-[#2FE0D0]"
+                                                )}
+                                              >
+                                                <ServiceIcon
+                                                  iconKey={service.icon}
+                                                  className="h-3.5 w-3.5"
+                                                />
+                                              </span>
+                                              <div className="min-w-0">
+                                                <p className="text-[12.5px] font-semibold leading-tight truncate">
+                                                  {service.title}
+                                                </p>
+                                                <p className="text-[10.5px] text-slate-500 truncate mt-0.5">
+                                                  {service.verificationPoints[0]}
+                                                </p>
+                                              </div>
+                                            </div>
+                                            <ArrowRight
+                                              size={13}
+                                              className="shrink-0 text-slate-300 opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-[#2563EB]"
+                                            />
+                                          </Link>
+                                        );
+                                      })}
+                                    </div>
+                                  </div>
                                 );
                               })}
                             </div>
+
+                            {/* Live Hover Summary & Quick Enquiry Strip */}
+                            {(() => {
+                              const previewService = hoveredServiceSlug
+                                ? services.find((s) => s.slug === hoveredServiceSlug)
+                                : null;
+                              return (
+                                <div className="flex items-center justify-between gap-4 border-t border-slate-100 bg-[#F4F8FD] px-6 py-3">
+                                  <p className="text-xs text-[#1D2F4F]/85 truncate">
+                                    {previewService ? (
+                                      <>
+                                        <span className="font-bold text-[#0B1D3A]">
+                                          {previewService.shortTitle}:
+                                        </span>{" "}
+                                        {previewService.tagline}
+                                      </>
+                                    ) : (
+                                      <>
+                                        <span className="font-bold text-[#0B1D3A]">
+                                          Combined Assignments:
+                                        </span>{" "}
+                                        Multiple verification lines can be scoped together on a single claim file.
+                                      </>
+                                    )}
+                                  </p>
+                                  <Link
+                                    href="/contact"
+                                    onClick={() => {
+                                      beginNav("/contact");
+                                      setServicesOpen(false);
+                                    }}
+                                    className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-[#2563EB] hover:text-[#0B1D3A] transition-colors"
+                                  >
+                                    <span>Initiate Enquiry</span>
+                                    <ArrowRight size={12} />
+                                  </Link>
+                                </div>
+                              );
+                            })()}
                           </motion.div>
                         </div>
                       )}
@@ -467,9 +565,10 @@ export default function Header() {
                       </div>
 
                       {mobileServicesExpanded && (
-                        <div className="ml-3 space-y-1 border-l-2 border-[#5B7CF0]/30 pl-3 py-1">
+                        <div className="ml-3 space-y-1.5 border-l-2 border-[#5B7CF0]/30 pl-3 py-1.5">
                           {services.map((service) => {
                             const serviceHref = `/services/${service.slug}`;
+                            const activeService = currentPath === serviceHref;
                             return (
                               <Link
                                 key={service.slug}
@@ -479,13 +578,16 @@ export default function Header() {
                                   setOpenOnPath(null);
                                 }}
                                 className={cn(
-                                  "block rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors",
-                                  currentPath === serviceHref
+                                  "flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium transition-colors",
+                                  activeService
                                     ? "bg-[#EAF3FD] font-semibold text-[#0B1D3A]"
                                     : "text-slate-600 hover:bg-slate-50"
                                 )}
                               >
-                                {service.title}
+                                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#EEF5FC] text-[#2563EB]">
+                                  <ServiceIcon iconKey={service.icon} className="h-3.5 w-3.5" />
+                                </span>
+                                <span>{service.title}</span>
                               </Link>
                             );
                           })}

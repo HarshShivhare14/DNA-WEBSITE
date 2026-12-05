@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { DnaContactHero } from "@/components/dna/DnaContactHero";
 import { DnaContactForm } from "@/components/dna/DnaContactForm";
 import { DnaFaqAccordion } from "@/components/dna/DnaFaqAccordion";
-import CityLandscapeSection from "@/components/CityLandscapeSection";
 import { contactPageContent } from "@/data/dna/contactContent";
 import { getAllServices } from "@/data/dna/servicesData";
 import { publicEnv } from "@/lib/env";
@@ -72,14 +71,6 @@ export default function ContactPage() {
           <DnaFaqAccordion items={contactPageContent.faqs} />
         </div>
       </section>
-
-      {/* 4. CTA */}
-      <CityLandscapeSection
-        title="Explore Our Nine Specialized Investigation Services"
-        description="Review scope checklists, primary-source methodologies, and compliance frameworks across all lines of claim verification."
-        primaryLabel="Browse All Services"
-        primaryHref="/services"
-      />
 
       {/* Global Halden Cyan Bowl Glow */}
       <div className="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">

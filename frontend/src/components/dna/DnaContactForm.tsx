@@ -23,7 +23,7 @@ interface DnaContactFormProps {
 }
 
 const pillInputBase =
-  "w-full bg-white border hover:border-slate-300 focus:outline-none focus:ring-2 rounded-full px-5 py-3.5 text-[#0B1D3A] placeholder:text-slate-400 transition-all duration-200 text-sm";
+  "w-full bg-white border hover:border-slate-300 focus:outline-none focus:ring-2 rounded-full px-5 py-3.5 text-[#0B1D3A] font-medium placeholder:text-slate-400 placeholder:font-normal transition-all duration-200 text-sm";
 
 function pillInputStyle(hasError: boolean) {
   return cn(
@@ -177,9 +177,9 @@ export function DnaContactForm({ serviceOptions }: DnaContactFormProps) {
   }
 
   return (
-    <div className="bg-slate-50/75 border border-slate-200/80 shadow-[0_4px_24px_rgba(11,29,58,0.03)] rounded-3xl p-6 sm:p-10">
+    <div className="bg-slate-50/90 border border-slate-300/75 shadow-[0_8px_30px_rgba(11,29,58,0.06)] rounded-3xl p-6 sm:p-10">
       <div className="rounded-2xl">
-        <h2 className="font-editorial-serif font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#0B1D3A] mb-8">
+        <h2 className="font-editorial-serif font-serif text-3xl sm:text-[2.25rem] font-extrabold tracking-tight text-[#0B1D3A] mb-8">
           Send Us Message
         </h2>
 
@@ -227,7 +227,7 @@ export function DnaContactForm({ serviceOptions }: DnaContactFormProps) {
               <div>
                 <label
                   htmlFor="enquiry-full-name"
-                  className="block text-xs uppercase tracking-wider text-[#1D2F4F]/75 mb-2 font-semibold"
+                  className="block text-xs uppercase tracking-wider text-[#0B1D3A]/85 mb-2 font-bold"
                 >
                   Full Name <span className="text-red-500">*</span>
                 </label>
@@ -250,7 +250,7 @@ export function DnaContactForm({ serviceOptions }: DnaContactFormProps) {
               <div>
                 <label
                   htmlFor="enquiry-email"
-                  className="block text-xs uppercase tracking-wider text-[#1D2F4F]/75 mb-2 font-semibold"
+                  className="block text-xs uppercase tracking-wider text-[#0B1D3A]/85 mb-2 font-bold"
                 >
                   Work Email <span className="text-red-500">*</span>
                 </label>
@@ -276,7 +276,7 @@ export function DnaContactForm({ serviceOptions }: DnaContactFormProps) {
               <div>
                 <label
                   htmlFor="enquiry-phone"
-                  className="block text-xs uppercase tracking-wider text-[#1D2F4F]/75 mb-2 font-semibold"
+                  className="block text-xs uppercase tracking-wider text-[#0B1D3A]/85 mb-2 font-bold"
                 >
                   Phone Number <span className="text-red-500">*</span>
                 </label>
@@ -412,7 +412,7 @@ export function DnaContactForm({ serviceOptions }: DnaContactFormProps) {
               <div>
                 <label
                   htmlFor="enquiry-organization"
-                  className="block text-xs uppercase tracking-wider text-[#1D2F4F]/75 mb-2 font-semibold"
+                  className="block text-xs uppercase tracking-wider text-[#0B1D3A]/85 mb-2 font-bold"
                 >
                   Organisation Name <span className="text-red-500">*</span>
                 </label>
@@ -438,7 +438,7 @@ export function DnaContactForm({ serviceOptions }: DnaContactFormProps) {
               <div>
                 <label
                   htmlFor="enquiry-service"
-                  className="block text-xs uppercase tracking-wider text-[#1D2F4F]/75 mb-2 font-semibold"
+                  className="block text-xs uppercase tracking-wider text-[#0B1D3A]/85 mb-2 font-bold"
                 >
                   Investigation Service <span className="text-red-500">*</span>
                 </label>
@@ -477,7 +477,7 @@ export function DnaContactForm({ serviceOptions }: DnaContactFormProps) {
               <div>
                 <label
                   htmlFor="enquiry-city"
-                  className="block text-xs uppercase tracking-wider text-[#1D2F4F]/75 mb-2 font-semibold"
+                  className="block text-xs uppercase tracking-wider text-[#0B1D3A]/85 mb-2 font-bold"
                 >
                   City / Jurisdiction <span className="text-red-500">*</span>
                 </label>
@@ -502,7 +502,7 @@ export function DnaContactForm({ serviceOptions }: DnaContactFormProps) {
             <div>
               <label
                 htmlFor="enquiry-message"
-                className="block text-xs uppercase tracking-wider text-[#1D2F4F]/75 mb-2 font-semibold"
+                className="block text-xs uppercase tracking-wider text-[#0B1D3A]/85 mb-2 font-bold"
               >
                 Message <span className="text-red-500">*</span>
               </label>
@@ -557,7 +557,7 @@ export function DnaContactForm({ serviceOptions }: DnaContactFormProps) {
             <button
               type="submit"
               disabled={isPending}
-              className="group w-full flex items-center justify-center gap-2 bg-[#0B1D3A] hover:bg-[#1D2F4F] text-white px-6 py-4 rounded-full text-sm font-semibold transition-all shadow-sm disabled:opacity-55 cursor-pointer"
+              className="group w-full flex items-center justify-center gap-2.5 bg-[#0B1D3A] hover:bg-[#1D2F4F] text-white px-6 py-4 rounded-full text-sm sm:text-[15px] font-bold tracking-wide transition-all shadow-md hover:shadow-lg disabled:opacity-55 cursor-pointer"
             >
               {isPending ? (
                 <>

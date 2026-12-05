@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import HeroVideoBackground from "@/components/common/HeroVideoBackground";
-import { DnaBreadcrumb, type BreadcrumbItem } from "@/components/dna/DnaBreadcrumb";
+import type { BreadcrumbItem } from "@/components/dna/DnaBreadcrumb";
 import { DIGI_EASE } from "@/components/common/RevealAnimation";
 
 interface HeroAction {
@@ -14,17 +14,14 @@ interface HeroAction {
 }
 
 export function DnaPageHero({
-  breadcrumbs,
-  eyebrow,
-  eyebrowIcon,
   title,
   description,
   primaryAction,
   secondaryAction,
   badgeExtra,
 }: {
-  breadcrumbs: BreadcrumbItem[];
-  eyebrow: string;
+  breadcrumbs?: BreadcrumbItem[];
+  eyebrow?: string;
   eyebrowIcon?: ReactNode;
   title: string;
   description: string;
@@ -43,26 +40,16 @@ export function DnaPageHero({
       />
 
       <div className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 lg:px-12 relative z-10 my-auto">
-        <div className="mb-4 flex flex-wrap items-center gap-3">
-          <DnaBreadcrumb items={breadcrumbs} />
-        </div>
-
         {/* Two-Column Diagonal Editorial Hero Matching Home Page */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-start">
-          {/* LEFT: EYEBROW + MAIN SERIF HEADLINE */}
+          {/* LEFT: MAIN SERIF HEADLINE */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0.85, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: DIGI_EASE }}
             className="lg:col-span-6 flex flex-col justify-start text-left"
           >
-            <div className="mb-4 flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/85 border border-[#CBDDF5] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#2563EB] shadow-2xs backdrop-blur-sm">
-                {eyebrowIcon}
-                <span>{eyebrow}</span>
-              </span>
-              {badgeExtra}
-            </div>
+            {badgeExtra && <div className="mb-4 flex flex-wrap items-center gap-3">{badgeExtra}</div>}
 
             <h1 className="font-editorial-serif font-serif text-4xl sm:text-5xl md:text-[3.5rem] lg:text-[3.85rem] xl:text-[4.35rem] font-bold text-[#0B1D3A] tracking-[-0.02em] leading-[1.1] text-left">
               {title}
