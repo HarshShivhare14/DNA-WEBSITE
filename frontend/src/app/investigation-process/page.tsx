@@ -87,17 +87,26 @@ export default function InvestigationProcessPage() {
         </div>
       </section>
 
-      {/* 2. Interactive 9-Stage Timeline */}
-      <section className="py-16 md:py-24 px-5 sm:px-8 lg:px-12 bg-white">
-        <div className="max-w-[1280px] mx-auto">
-          <div className="max-w-2xl mb-12">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#5B7CF0] mb-2">
+      {/* 2. Interactive 9-Stage Dark Navy Timeline Showcase */}
+      <section className="py-16 md:py-24 px-5 sm:px-8 lg:px-12 bg-[#0B1D3A] text-white relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/3 w-[560px] h-[260px] rounded-full bg-[#2FE0D0]/10 blur-[120px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 right-1/4 w-[480px] h-[240px] rounded-full bg-[#5B7CF0]/12 blur-[120px]"
+        />
+
+        <div className="max-w-[1280px] mx-auto relative z-10">
+          <div className="max-w-2xl mb-10">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2FE0D0] mb-2">
               End-to-End Execution
             </p>
-            <h2 className="text-3xl md:text-4xl font-medium tracking-tight text-[#0B1D3A]">
+            <h2 className="font-editorial-serif font-serif text-3xl md:text-5xl font-bold tracking-tight text-white">
               Step-by-Step Verification Workflow
             </h2>
-            <p className="mt-3 text-base text-slate-600 leading-relaxed">
+            <p className="mt-3 text-base text-slate-300 leading-relaxed">
               Filter by operational phase or walk chronologically through all nine stages of our field and documentation protocol.
             </p>
           </div>

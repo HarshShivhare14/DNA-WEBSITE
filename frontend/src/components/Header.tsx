@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { getAllServices, type ServiceCategory } from "@/data/dna/servicesData";
 import { publicEnv } from "@/lib/env";
@@ -20,6 +20,18 @@ const SERVICE_CATEGORY_COLUMNS: Array<{
   { category: "Verification & Records", subtitle: "Identity & Registry Audits" },
 ];
 
+const SERVICE_MENU_SUMMARIES: Record<string, string> = {
+  "medical-claim-investigation": "IPD/OPD records, admissions & medical bills",
+  "hospital-verification": "Facility infrastructure, licensing & activity",
+  "death-claim-investigation": "Municipal filings, hospital & nominee checks",
+  "motor-claim-investigation": "Workshop inspection, driver & spot facts",
+  "accident-investigation": "Site coordinates, witnesses & FIR timelines",
+  "field-investigation": "On-site inspections & timestamped exhibits",
+  "address-verification": "Physical premises, landmarks & occupancy",
+  "employment-verification": "Employer legitimacy, HR tenure & income",
+  "document-verification": "Issuing-desk provenance & metadata audit",
+};
+
 const NAV_LINKS = [
   { name: "HOME", href: "/" },
   { name: "ABOUT", href: "/about" },
@@ -32,6 +44,7 @@ const NAV_LINKS = [
 export default function Header() {
   const pathname = usePathname() || "/";
   const router = useRouter();
+  const shouldReduceMotion = useReducedMotion();
   const hasPrefetchedServicesRef = useRef(false);
   const [scrolled, setScrolled] = useState(false);
   const [openOnPath, setOpenOnPath] = useState<string | null>(null);
@@ -130,8 +143,9 @@ export default function Header() {
     }
     closeTimeoutRef.current = window.setTimeout(() => {
       setServicesOpen(false);
+      setHoveredServiceSlug(null);
       closeTimeoutRef.current = null;
-    }, 180);
+    }, 200);
   }
 
   function handleTriggerKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>) {
@@ -244,13 +258,16 @@ export default function Header() {
                         aria-label="Toggle Services submenu"
                         onClick={() => setServicesOpen((prev) => !prev)}
                         onKeyDown={handleTriggerKeyDown}
-                        className="text-[#1D2F4F]/70 hover:text-[#0B1D3A] transition-colors cursor-pointer"
+                        className={cn(
+                          "transition-colors duration-200 cursor-pointer",
+                          servicesOpen ? "text-[#2563EB]" : "text-[#1D2F4F]/70 hover:text-[#0B1D3A]"
+                        )}
                       >
                         <ChevronDown
-                          size={13}
+                          size={14}
                           className={cn(
-                            "transition-transform duration-200",
-                            servicesOpen && "rotate-180"
+                            "transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                            servicesOpen && "rotate-180 text-[#2563EB]"
                           )}
                         />
                       </button>
@@ -267,28 +284,45 @@ export default function Header() {
                     {/* Symmetric 3-Column Categorized Services Mega-Dropdown */}
                     <AnimatePresence>
                       {servicesOpen && (
-                        <div className="absolute left-1/2 top-full z-50 w-[820px] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-3">
+                        <div className="absolute left-1/2 top-full z-50 w-[900px] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-3">
                           <motion.div
                             id={dropdownId}
                             role="menu"
                             aria-label="Claim Investigation Services"
-                            initial={{ opacity: 0, y: 10, scale: 0.98 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                            style={{ transformOrigin: "top center", willChange: "transform, opacity" }}
+                            initial={
+                              shouldReduceMotion
+                                ? { opacity: 0 }
+                                : { opacity: 0, y: 12, scale: 0.975 }
+                            }
+                            animate={
+                              shouldReduceMotion
+                                ? { opacity: 1 }
+                                : { opacity: 1, y: 0, scale: 1 }
+                            }
+                            exit={
+                              shouldReduceMotion
+                                ? { opacity: 0 }
+                                : { opacity: 0, y: 6, scale: 0.985 }
+                            }
+                            transition={
+                              shouldReduceMotion
+                                ? { duration: 0.12 }
+                                : { type: "spring", stiffness: 360, damping: 28, mass: 0.85 }
+                            }
                             onMouseLeave={() => setHoveredServiceSlug(null)}
-                            className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-[0_28px_70px_-15px_rgba(11,29,58,0.28)]"
+                            className="overflow-hidden rounded-[26px] border border-[#0B1D3A]/12 bg-white shadow-[0_32px_80px_-15px_rgba(11,29,58,0.28),0_0_0_1px_rgba(11,29,58,0.04)]"
                           >
                             {/* Top Dark Navy Header Bar */}
-                            <div className="flex items-center justify-between gap-4 bg-[#0B1D3A] px-6 py-4 text-white">
-                              <div className="flex items-center gap-3">
-                                <span className="inline-flex h-2 w-2 rounded-full bg-[#2FE0D0] animate-pulse shrink-0" />
+                            <div className="flex items-center justify-between gap-4 bg-gradient-to-r from-[#0B1D3A] via-[#0F274D] to-[#132F5C] px-7 py-4.5 text-white">
+                              <div className="flex items-center gap-3.5">
+                                <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#2FE0D0] shadow-[0_0_10px_rgba(47,224,208,0.85)] animate-pulse shrink-0" />
                                 <div>
-                                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#2FE0D0]">
+                                  <p className="text-[11.5px] font-bold uppercase tracking-[0.18em] text-[#2FE0D0]">
                                     9 Claim Investigation Disciplines
                                   </p>
-                                  <p className="mt-0.5 text-xs text-slate-300">
-                                    Select a specialized verification line to inspect field scope and reporting.
+                                  <p className="mt-0.5 text-[13.5px] leading-snug text-slate-200">
+                                    Select a specialized verification line to inspect field scope, primary sources, and reporting.
                                   </p>
                                 </div>
                               </div>
@@ -303,37 +337,61 @@ export default function Header() {
                                   setServicesOpen(false);
                                 }}
                                 onKeyDown={(e) => handleMenuItemKeyDown(services.length, e)}
-                                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-[#0B1D3A] transition hover:bg-[#2FE0D0]"
+                                className="group/cta inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-4.5 py-2 text-[13px] font-bold text-[#0B1D3A] shadow-sm transition-all duration-200 hover:bg-[#2FE0D0] hover:shadow-[0_4px_16px_rgba(47,224,208,0.35)]"
                               >
                                 <span>All 9 Services</span>
-                                <ArrowRight size={13} />
+                                <ArrowRight
+                                  size={14}
+                                  className="transition-transform duration-200 group-hover/cta:translate-x-0.5"
+                                />
                               </Link>
                             </div>
 
                             {/* Symmetric 3-Column Body */}
-                            <div className="grid grid-cols-3 gap-5 p-5 bg-white">
-                              {SERVICE_CATEGORY_COLUMNS.map((group) => {
+                            <div className="grid grid-cols-3 gap-5 p-6 bg-white">
+                              {SERVICE_CATEGORY_COLUMNS.map((group, colIdx) => {
                                 const groupServices = services.filter(
                                   (item) => item.category === group.category
                                 );
                                 return (
-                                  <div key={group.category} className="flex flex-col">
-                                    <div className="mb-2.5 border-b border-slate-100 pb-2 px-1.5">
-                                      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#2563EB]">
+                                  <motion.div
+                                    key={group.category}
+                                    initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={
+                                      shouldReduceMotion
+                                        ? { duration: 0.08 }
+                                        : {
+                                            duration: 0.26,
+                                            delay: 0.04 + colIdx * 0.045,
+                                            ease: [0.16, 1, 0.3, 1],
+                                          }
+                                    }
+                                    className="flex flex-col"
+                                  >
+                                    <div className="mb-3 border-b border-slate-200/80 pb-2.5 px-2">
+                                      <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#1D4ED8]">
                                         {group.category}
                                       </p>
-                                      <p className="text-[10.5px] text-slate-400 font-medium mt-0.5">
+                                      <p className="mt-0.5 text-[12px] font-medium text-[#475569]">
                                         {group.subtitle}
                                       </p>
                                     </div>
 
-                                    <div className="space-y-1">
+                                    <div className="space-y-1.5">
                                       {groupServices.map((service) => {
                                         const flatIdx = services.findIndex(
                                           (s) => s.slug === service.slug
                                         );
                                         const serviceHref = `/services/${service.slug}`;
                                         const serviceActive = currentPath === serviceHref;
+                                        const isHighlighted =
+                                          hoveredServiceSlug === service.slug ||
+                                          (!hoveredServiceSlug && serviceActive);
+                                        const summaryText =
+                                          SERVICE_MENU_SUMMARIES[service.slug] ??
+                                          service.verificationPoints[0];
+
                                         return (
                                           <Link
                                             key={service.slug}
@@ -352,44 +410,74 @@ export default function Header() {
                                             }}
                                             onKeyDown={(e) => handleMenuItemKeyDown(flatIdx, e)}
                                             className={cn(
-                                              "group flex items-center justify-between gap-2 rounded-2xl border px-3 py-2.5 transition-all",
-                                              serviceActive
-                                                ? "border-[#5B7CF0]/35 bg-[#EAF3FD] text-[#0B1D3A]"
-                                                : "border-transparent text-[#1D2F4F] hover:border-slate-200/80 hover:bg-[#F8FBFF] hover:text-[#0B1D3A]"
+                                              "group relative flex items-center justify-between gap-2.5 rounded-2xl px-3 py-2.5 transition-colors duration-200",
+                                              serviceActive || isHighlighted
+                                                ? "text-[#0B1D3A]"
+                                                : "text-[#1D2F4F] hover:text-[#0B1D3A]"
                                             )}
                                           >
-                                            <div className="flex items-center gap-2.5 min-w-0">
+                                            {isHighlighted && (
+                                              <motion.span
+                                                layoutId="servicesMenuHoverPill"
+                                                aria-hidden="true"
+                                                transition={
+                                                  shouldReduceMotion
+                                                    ? { duration: 0.08 }
+                                                    : { type: "spring", stiffness: 460, damping: 34 }
+                                                }
+                                                className={cn(
+                                                  "absolute inset-0 rounded-2xl border",
+                                                  serviceActive
+                                                    ? "border-[#3B82F6]/35 bg-[#E8F1FE] shadow-[0_6px_18px_-8px_rgba(37,99,235,0.28)]"
+                                                    : "border-[#5B7CF0]/25 bg-[#F2F7FF] shadow-[0_6px_18px_-8px_rgba(11,29,58,0.12)]"
+                                                )}
+                                              />
+                                            )}
+
+                                            <div className="relative z-10 flex items-center gap-3 min-w-0">
                                               <span
                                                 className={cn(
-                                                  "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition-all duration-200",
+                                                  "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-all duration-200 ease-out",
                                                   serviceActive
-                                                    ? "border-[#5B7CF0] bg-[#2563EB] text-white"
-                                                    : "border-slate-200 bg-slate-50 text-[#2563EB] group-hover:border-[#2563EB] group-hover:bg-[#0B1D3A] group-hover:text-[#2FE0D0]"
+                                                    ? "border-[#1D4ED8] bg-[#1D4ED8] text-white shadow-xs"
+                                                    : isHighlighted
+                                                      ? "border-[#0B1D3A] bg-[#0B1D3A] text-[#2FE0D0] scale-105 shadow-xs"
+                                                      : "border-[#DBEAFE] bg-[#F1F6FD] text-[#1D4ED8]"
                                                 )}
                                               >
                                                 <ServiceIcon
                                                   iconKey={service.icon}
-                                                  className="h-3.5 w-3.5"
+                                                  className="h-4 w-4"
                                                 />
                                               </span>
                                               <div className="min-w-0">
-                                                <p className="text-[12.5px] font-semibold leading-tight truncate">
+                                                <p className="text-[14.5px] font-semibold leading-snug text-[#0B1D3A] transition-colors duration-150">
                                                   {service.title}
                                                 </p>
-                                                <p className="text-[10.5px] text-slate-500 truncate mt-0.5">
-                                                  {service.verificationPoints[0]}
+                                                <p
+                                                  className={cn(
+                                                    "mt-0.5 text-[12px] leading-snug transition-colors duration-150",
+                                                    isHighlighted ? "text-[#334155]" : "text-[#475569]"
+                                                  )}
+                                                >
+                                                  {summaryText}
                                                 </p>
                                               </div>
                                             </div>
                                             <ArrowRight
-                                              size={13}
-                                              className="shrink-0 text-slate-300 opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-[#2563EB]"
+                                              size={14}
+                                              className={cn(
+                                                "relative z-10 shrink-0 transition-all duration-200 ease-out",
+                                                isHighlighted
+                                                  ? "opacity-100 translate-x-0 text-[#1D4ED8]"
+                                                  : "opacity-0 -translate-x-1.5 text-slate-300"
+                                              )}
                                             />
                                           </Link>
                                         );
                                       })}
                                     </div>
-                                  </div>
+                                  </motion.div>
                                 );
                               })}
                             </div>
@@ -400,34 +488,48 @@ export default function Header() {
                                 ? services.find((s) => s.slug === hoveredServiceSlug)
                                 : null;
                               return (
-                                <div className="flex items-center justify-between gap-4 border-t border-slate-100 bg-[#F4F8FD] px-6 py-3">
-                                  <p className="text-xs text-[#1D2F4F]/85 truncate">
-                                    {previewService ? (
-                                      <>
-                                        <span className="font-bold text-[#0B1D3A]">
-                                          {previewService.shortTitle}:
-                                        </span>{" "}
-                                        {previewService.tagline}
-                                      </>
-                                    ) : (
-                                      <>
-                                        <span className="font-bold text-[#0B1D3A]">
-                                          Combined Assignments:
-                                        </span>{" "}
-                                        Multiple verification lines can be scoped together on a single claim file.
-                                      </>
-                                    )}
-                                  </p>
+                                <div className="flex items-center justify-between gap-4 border-t border-[#0B1D3A]/8 bg-[#F3F8FE] px-7 py-3.5">
+                                  <div className="min-w-0 flex-1">
+                                    <AnimatePresence mode="wait">
+                                      <motion.p
+                                        key={previewService ? previewService.slug : "default"}
+                                        initial={shouldReduceMotion ? false : { opacity: 0, y: 3 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        exit={shouldReduceMotion ? undefined : { opacity: 0, y: -3 }}
+                                        transition={{ duration: 0.14, ease: "easeOut" }}
+                                        className="text-[13px] leading-snug text-[#334155] truncate"
+                                      >
+                                        {previewService ? (
+                                          <>
+                                            <span className="font-bold text-[#0B1D3A]">
+                                              {previewService.shortTitle}:
+                                            </span>{" "}
+                                            {previewService.tagline}
+                                          </>
+                                        ) : (
+                                          <>
+                                            <span className="font-bold text-[#0B1D3A]">
+                                              Combined Assignments:
+                                            </span>{" "}
+                                            Multiple verification lines can be scoped together on a single claim file.
+                                          </>
+                                        )}
+                                      </motion.p>
+                                    </AnimatePresence>
+                                  </div>
                                   <Link
                                     href="/contact"
                                     onClick={() => {
                                       beginNav("/contact");
                                       setServicesOpen(false);
                                     }}
-                                    className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-[#2563EB] hover:text-[#0B1D3A] transition-colors"
+                                    className="group/inq inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-bold text-[#1D4ED8] transition-colors duration-200 hover:bg-[#E0ECFD] hover:text-[#0B1D3A]"
                                   >
                                     <span>Initiate Enquiry</span>
-                                    <ArrowRight size={12} />
+                                    <ArrowRight
+                                      size={13}
+                                      className="transition-transform duration-200 group-hover/inq:translate-x-0.5"
+                                    />
                                   </Link>
                                 </div>
                               );
@@ -564,35 +666,52 @@ export default function Header() {
                         </button>
                       </div>
 
-                      {mobileServicesExpanded && (
-                        <div className="ml-3 space-y-1.5 border-l-2 border-[#5B7CF0]/30 pl-3 py-1.5">
-                          {services.map((service) => {
-                            const serviceHref = `/services/${service.slug}`;
-                            const activeService = currentPath === serviceHref;
-                            return (
-                              <Link
-                                key={service.slug}
-                                href={serviceHref}
-                                onClick={() => {
-                                  beginNav(serviceHref);
-                                  setOpenOnPath(null);
-                                }}
-                                className={cn(
-                                  "flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium transition-colors",
-                                  activeService
-                                    ? "bg-[#EAF3FD] font-semibold text-[#0B1D3A]"
-                                    : "text-slate-600 hover:bg-slate-50"
-                                )}
-                              >
-                                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#EEF5FC] text-[#2563EB]">
-                                  <ServiceIcon iconKey={service.icon} className="h-3.5 w-3.5" />
-                                </span>
-                                <span>{service.title}</span>
-                              </Link>
-                            );
-                          })}
-                        </div>
-                      )}
+                      <AnimatePresence initial={false}>
+                        {mobileServicesExpanded && (
+                          <motion.div
+                            initial={shouldReduceMotion ? false : { height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={shouldReduceMotion ? undefined : { height: 0, opacity: 0 }}
+                            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                            className="overflow-hidden"
+                          >
+                            <div className="ml-3 space-y-1.5 border-l-2 border-[#3B82F6]/30 pl-3 py-1.5">
+                              {services.map((service) => {
+                                const serviceHref = `/services/${service.slug}`;
+                                const activeService = currentPath === serviceHref;
+                                return (
+                                  <Link
+                                    key={service.slug}
+                                    href={serviceHref}
+                                    onClick={() => {
+                                      beginNav(serviceHref);
+                                      setOpenOnPath(null);
+                                    }}
+                                    className={cn(
+                                      "flex items-center gap-3 rounded-xl px-3 py-2 text-[13.5px] font-medium transition-colors duration-200",
+                                      activeService
+                                        ? "bg-[#E8F1FE] font-semibold text-[#0B1D3A]"
+                                        : "text-[#334155] hover:bg-[#F3F8FE] hover:text-[#0B1D3A]"
+                                    )}
+                                  >
+                                    <span
+                                      className={cn(
+                                        "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors",
+                                        activeService
+                                          ? "bg-[#1D4ED8] text-white"
+                                          : "bg-[#EEF5FC] text-[#1D4ED8]"
+                                      )}
+                                    >
+                                      <ServiceIcon iconKey={service.icon} className="h-3.5 w-3.5" />
+                                    </span>
+                                    <span>{service.title}</span>
+                                  </Link>
+                                );
+                              })}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
                   );
                 }
